@@ -533,7 +533,8 @@ async function refreshRateLibrary() {
 
 function rateBasis(row, result) {
   const origin = row.rate_origin || (Object.hasOwn(comparableSettings(result.settings).rate_overrides, row.rate_code ?? row.code) ? 'override' : result.rate_library ? 'library' : 'legacy');
-  return [origin === 'override' ? 'Override' : origin === 'library' ? 'Library' : 'Saved legacy rate', row.rate_source, row.rate_effective_date].filter(Boolean).join(' | ');
+  const text = [origin === 'override' ? 'Override' : origin === 'library' ? 'Library' : 'Saved legacy rate', row.rate_source, row.rate_effective_date].filter(Boolean).join(' | ');
+  return { text, isOverride: origin === 'override' };
 }
 
 function renderBOQ(result) {
@@ -542,7 +543,9 @@ function renderBOQ(result) {
   const line = row => {
     const tr = document.createElement('tr');
     tr.append(itemCodeCell(row.code));
-    const values = [row.description, number(row.net_quantity ?? row.quantity, 3), `${number(row.wastage_percent ?? 0)}%`, number(row.gross_quantity ?? row.quantity, 3), row.unit, number(row.rate), rateBasis(row, result), number(row.amount)];
+    const basis = rateBasis(row, result);
+    if (basis.isOverride) tr.classList.add('has-rate-override');
+    const values = [row.description, number(row.net_quantity ?? row.quantity, 3), `${number(row.wastage_percent ?? 0)}%`, number(row.gross_quantity ?? row.quantity, 3), row.unit, number(row.rate), basis.text, number(row.amount)];
     for (const value of values) { const td = document.createElement('td'); td.textContent = String(value ?? ''); tr.append(td); }
     body.append(tr);
   };
