@@ -739,6 +739,8 @@ b, strong, th, h1, h2, h3, h4, h5, h6 { font-weight: 600; }
 #nsw-brick-catalogue th:nth-child(5),
 .quote-allowance-table th:nth-child(n+3):nth-child(-n+5) { text-align: right; }
 .purchasing-table th:last-child { text-align: left; }
+.boq-table tbody tr:not(.table-total) td:nth-child(2),
+.purchasing-table td p { overflow-wrap: anywhere; }
 .boq-table td:nth-child(8) { text-wrap: balance; }
 .boq-table .has-rate-override td:is(:nth-child(7), :nth-child(8)) {
   background: var(--accent-soft);
