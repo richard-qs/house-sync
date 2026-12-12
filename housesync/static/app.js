@@ -885,9 +885,12 @@ function renderComparison(result) {
     }
     if (item.element_ids?.length) { const ids = document.createElement('small'); ids.textContent = `Elements: ${item.element_ids.join(', ')}`; description.append(ids); }
     if (item.before_rate_origin || item.after_rate_origin) {
-      const provenance = document.createElement('small');
-      provenance.textContent = `Rate A: ${item.before_rate_origin || 'legacy'} | ${item.before_rate_source || 'source not recorded'} | ${item.before_rate_effective_date || 'date not recorded'}. Rate B: ${item.after_rate_origin || 'legacy'} | ${item.after_rate_source || 'source not recorded'} | ${item.after_rate_effective_date || 'date not recorded'}.`;
-      description.append(provenance);
+      const rateA = document.createElement('small');
+      const rateB = document.createElement('small');
+      rateA.className = rateB.className = 'comparison-rate';
+      rateA.textContent = `Rate A: ${item.before_rate_origin || 'legacy'} | ${item.before_rate_source || 'source not recorded'} | ${item.before_rate_effective_date || 'date not recorded'}. `;
+      rateB.textContent = `Rate B: ${item.after_rate_origin || 'legacy'} | ${item.after_rate_source || 'source not recorded'} | ${item.after_rate_effective_date || 'date not recorded'}.`;
+      description.append(rateA, rateB);
     }
     if (item.library_rate_effect !== undefined || item.override_rate_effect !== undefined) {
       const effects = document.createElement('small'); effects.textContent = `Library rate effect ${signedMoney(item.library_rate_effect, currency)}; override rate effect ${signedMoney(item.override_rate_effect, currency)}.`; description.append(effects);
