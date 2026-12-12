@@ -354,6 +354,12 @@ b, strong, th, h1, h2, h3, h4, h5, h6 { font-weight: 600; }
   font-size: var(--size-caption);
   font-weight: 600;
 }
+.data-table tbody tr:has(> :nth-child(2)):not(.table-total) {
+  &:focus-within { background: var(--accent-soft); }
+  @media (hover: hover) {
+    &:hover { background: var(--accent-soft); }
+  }
+}
 .data-table :is(tfoot, .table-total) :is(th, td) {
   border-top: 1px solid var(--line-strong);
   background: var(--surface);
