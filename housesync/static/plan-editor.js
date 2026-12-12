@@ -517,7 +517,7 @@ export class PlanEditor {
   renderCanvas() {
     if (!this.draft) return;
     const settings = this.displaySettings(); const L = settings.length_mm, W = settings.width_mm, t = settings.wall_thickness_mm;
-    const rect = this.svg.getBoundingClientRect(); const unit = this.view.width / (rect.width || 800); const font = 11 * unit;
+    const rect = this.svg.getBoundingClientRect(); const unit = this.view.width / (rect.width || 800); const font = 12 * unit;
     this.svg.replaceChildren(); this.applyView();
     const definitions = svgNode('defs'); const spacing = Math.max(this.spacing || 100, 50, Math.ceil(unit * 8 / 50) * 50);
     const pattern = svgNode('pattern', { id: this.uid + '-grid', width: spacing, height: spacing, patternUnits: 'userSpaceOnUse' });
@@ -534,7 +534,7 @@ export class PlanEditor {
         const [x, y] = room.label_point_mm;
         const group = svgNode('g', { 'data-pe-kind': 'room', 'data-pe-id': room.id, class: 'pe-room-label' });
         group.append(svgNode('text', { x, y: -y, 'text-anchor': 'middle', 'font-size': font * 1.15, fill: '#315c41', 'font-weight': 600 }, room.name));
-        group.append(svgNode('text', { x, y: -y + font * 1.7, 'text-anchor': 'middle', 'font-size': font * .9, fill: '#64806a' }, fmt(room.area_m2, 3) + ' m2'));
+        group.append(svgNode('text', { x, y: -y + font * 1.7, 'text-anchor': 'middle', 'font-size': font, fill: '#64806a' }, fmt(room.area_m2, 3) + ' m2'));
         this.svg.append(group);
       }
     }
@@ -604,13 +604,13 @@ export class PlanEditor {
       }
       group.append(svgNode('line', { x1: segment.start.x + outside.x, y1: -segment.start.y - outside.y, x2: segment.end.x + outside.x, y2: -segment.end.y - outside.y, stroke: 'transparent', 'stroke-width': Math.max(openingThickness, unit * 16), class: 'pe-opening-hit' }));
       const labelOffset = opening.kind === 'door' ? Math.max(350, opening.width_mm * .6) : 350;
-      group.append(svgNode('text', { x: segment.center.x + normal.x * labelOffset, y: -segment.center.y - normal.y * labelOffset, 'text-anchor': 'middle', 'dominant-baseline': 'middle', fill: colour, 'font-size': font, 'font-weight': selected ? 700 : 500 }, opening.id));
+      group.append(svgNode('text', { x: segment.center.x + normal.x * labelOffset, y: -segment.center.y - normal.y * labelOffset, 'text-anchor': 'middle', 'dominant-baseline': 'middle', fill: colour, 'font-size': font, 'font-weight': selected ? 600 : 500 }, opening.id));
       if (selected) group.append(svgNode('circle', { cx: segment.center.x + outside.x, cy: -segment.center.y - outside.y, r: unit * 5, fill: '#fff', stroke: colour, 'stroke-width': 2, 'vector-effect': 'non-scaling-stroke' }));
       this.svg.append(group);
     }
     const label = (x, y, text, attributes = {}) => this.svg.append(svgNode('text', { x, y, 'font-size': font, fill: '#6a8175', 'text-anchor': 'middle', ...attributes }, text));
     if (!this.partitions(settings).length && !this.rooms().length) {
-    label(L / 2, -W / 2 - font * .4, 'CLEAR INTERNAL PLAN', { 'font-size': font * .9, 'letter-spacing': font * .13 });
+    label(L / 2, -W / 2 - font * .4, 'CLEAR INTERNAL PLAN', { 'letter-spacing': font * .13 });
     label(L / 2, -W / 2 + font * 1.3, fmt(L / 1000, 2) + ' × ' + fmt(W / 1000, 2) + ' m', { 'font-size': font * 1.5, fill: '#254d3d' });
     label(L / 2, -W / 2 + font * 3.1, fmt(L * W / 1e6, 2) + ' m² clear floor area');
     }
@@ -624,15 +624,15 @@ export class PlanEditor {
     for (const [id, x, y, title] of [['east', L + t + unit * 18, -W / 2, 'Resize east wall / internal length'], ['north', L / 2, -W - t - unit * 18, 'Resize north wall / internal width'], ['corner', L + t + unit * 18, -W - t - unit * 18, 'Resize length and width']]) {
       const handle = svgNode('rect', { x: x - unit * 6, y: y - unit * 6, width: unit * 12, height: unit * 12, rx: unit * 2, fill: '#fff', stroke: '#0c776b', 'stroke-width': 2, 'vector-effect': 'non-scaling-stroke', 'data-pe-kind': 'resize', 'data-pe-id': id, class: 'pe-resize pe-resize-' + id }); handle.append(svgNode('title', {}, title)); this.svg.append(handle);
     }
-    label(-t - unit * 8, t + unit * 17, '0,0', { 'text-anchor': 'end', 'font-size': font * .85 });
+    label(-t - unit * 8, t + unit * 17, '0,0', { 'text-anchor': 'end' });
     this.svg.append(svgNode('circle', { cx: 0, cy: 0, r: unit * 3, fill: '#194c43', 'pointer-events': 'none' }));
     const northX = this.view.x + this.view.width - unit * 26, northY = this.view.y + unit * 34;
-    this.svg.append(svgNode('path', { d: 'M ' + northX + ' ' + (northY + unit * 15) + ' L ' + northX + ' ' + (northY - unit * 5) + ' M ' + (northX - unit * 4) + ' ' + northY + ' L ' + northX + ' ' + (northY - unit * 5) + ' L ' + (northX + unit * 4) + ' ' + northY, fill: 'none', stroke: '#547265', 'stroke-width': 1.5, 'vector-effect': 'non-scaling-stroke', 'pointer-events': 'none' })); label(northX, northY - unit * 12, 'N', { 'font-size': font * .85 });
+    this.svg.append(svgNode('path', { d: 'M ' + northX + ' ' + (northY + unit * 15) + ' L ' + northX + ' ' + (northY - unit * 5) + ' M ' + (northX - unit * 4) + ' ' + northY + ' L ' + northX + ' ' + (northY - unit * 5) + ' L ' + (northX + unit * 4) + ' ' + northY, fill: 'none', stroke: '#547265', 'stroke-width': 1.5, 'vector-effect': 'non-scaling-stroke', 'pointer-events': 'none' })); label(northX, northY - unit * 12, 'N');
     if (this.measurement?.start) {
       const start = this.measurement.start, end = this.measurement.end || this.measurement.preview;
       if (end) {
         this.svg.append(svgNode('line', { x1: start.x, y1: -start.y, x2: end.x, y2: -end.y, stroke: '#aa6c2b', 'stroke-width': 2, 'stroke-dasharray': '5 4', 'vector-effect': 'non-scaling-stroke', 'pointer-events': 'none' }));
-        label((start.x + end.x) / 2, -(start.y + end.y) / 2 - unit * 10, fmt(Math.hypot(end.x - start.x, end.y - start.y), 1) + ' mm', { fill: '#975e21', 'font-weight': 700, 'pointer-events': 'none' });
+        label((start.x + end.x) / 2, -(start.y + end.y) / 2 - unit * 10, fmt(Math.hypot(end.x - start.x, end.y - start.y), 1) + ' mm', { fill: '#975e21', 'font-weight': 600, 'pointer-events': 'none' });
       }
     }
     this.svg.classList.toggle('pe-invalid', this.audit().length > 0);
