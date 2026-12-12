@@ -371,16 +371,18 @@ input,select{width:100%;min-width:0;border:1px solid #d4dfe0;border-radius:7px;p
 .allowance-heading {
   display: flex;
   justify-content: space-between;
-  gap: 8px;
+  gap: var(--space-8);
   align-items: center;
   font-size: var(--size-caption);
-  margin: 20px 0 12px;
+  margin: var(--space-16) 0 var(--space-8);
 }
 
 .allowance-heading > div {
   display: flex;
-  gap: 12px;
+  flex: none;
+  gap: var(--space-4);
 }
+.allowance-heading .btn { padding-inline: var(--space-4); }
 
 .allowance-editor {
   border: 1px solid #dce7df;
