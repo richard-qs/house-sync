@@ -229,6 +229,10 @@ function syncDrawingPreview(settings) {
   if (drawingPreview.key === key) return;
   resetDrawingPreview(key);
   function displayImage(src, caption) {
+    // Reserve the previous sheet's space until the new SVG has its own dimensions.
+    if (image.naturalWidth && image.naturalHeight) {
+      image.style.aspectRatio = `auto ${image.naturalWidth} / ${image.naturalHeight}`;
+    }
     image.src = src;
     image.hidden = false;
     image.style.visibility = '';
