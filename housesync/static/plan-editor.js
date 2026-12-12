@@ -502,6 +502,7 @@ export class PlanEditor {
   renderAudit() {
     if (!this.draft) return;
     const issues = this.audit(); const section = this.root.querySelector('.pe-audit'); section.classList.toggle('pe-audit-failed', issues.length > 0);
+    section.classList.toggle('pe-audit-pending', this.layoutPending && issues.length === 1);
     this.root.querySelector('.pe-audit-count').textContent = issues.length ? issues.length + ' to resolve' : 'Passed';
     const list = this.root.querySelector('.pe-audit-list'); list.replaceChildren();
     for (const issue of issues.length ? issues : ['Current geometry and room access checks passed.']) list.append(htmlNode('li', '', issue));
