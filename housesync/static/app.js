@@ -482,6 +482,7 @@ function renderBOQ(result) {
       tr.append(title); body.append(tr);
       for (const row of grouped.get(group.id) ?? []) line(row);
       const subtotal = document.createElement('tr');
+      subtotal.className = 'table-total';
       const label = document.createElement('th'); label.colSpan = 8; label.textContent = group.name + ' subtotal';
       const value = document.createElement('td'); value.textContent = money(group.subtotal, result.settings.currency);
       subtotal.append(label, value); body.append(subtotal);
