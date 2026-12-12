@@ -339,7 +339,30 @@ input::placeholder, textarea::placeholder { color: var(--text-3); opacity: 1; }
 }
 
 .view-tabs { gap: var(--space-4); }
-.view-tab[aria-selected="true"], #plan-editor button[aria-pressed="true"] {
+.view-tabs .view-tab {
+  height: 40px;
+  flex: none;
+  padding-inline: var(--space-12);
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  color: var(--text-2);
+  font-size: var(--size-body-sm);
+}
+.view-tabs .view-tab[aria-selected="true"] {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+.tab-group-start { position: relative; margin-inline-start: var(--space-12); }
+.tab-group-start::before {
+  content: "";
+  position: absolute;
+  inset-block: var(--space-12);
+  inset-inline-start: calc(-1 * var(--space-8));
+  width: 1px;
+  background: var(--line-strong);
+}
+#plan-editor button[aria-pressed="true"] {
   --btn-fill: var(--accent-soft);
   --btn-line: var(--accent);
 }
