@@ -162,16 +162,17 @@ input,select{width:100%;min-width:0;border:1px solid #d4dfe0;border-radius:7px;p
   border-color: var(--line-strong);
   box-shadow: var(--shadow-panel);
 }
-.viewport-controls label {
+.viewport-toolbar .viewport-controls label {
   display: flex;
   align-items: center;
   gap: var(--space-8);
   padding-inline: var(--space-12);
-  font-size: var(--size-body-sm);
+  font: var(--type-body-sm);
+  font-weight: 500;
   cursor: pointer;
   border-radius: var(--radius-control) 0 0 var(--radius-control);
 }
-.viewport-controls label:is(:hover, :has(:checked)) {
+.viewport-controls label:is(:hover, :has(:checked, :focus-visible)) {
   background: var(--accent-soft);
   color: var(--accent-strong);
 }
@@ -1211,7 +1212,7 @@ body.busy .status-dot, body:has(.sync-badge.pending, #save-settings:disabled) .s
   border-radius: 50%;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .viewport-hint, .custom-swatch,
+  .viewport-hint, .viewport-controls label, .custom-swatch,
   :is(button, .btn, .download-link):not(:disabled, [aria-disabled="true"], .disabled, :has(input:disabled)) {
     transition-property: background-color, border-color, color;
     transition-duration: 150ms;
