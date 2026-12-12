@@ -933,6 +933,13 @@ input::placeholder, textarea::placeholder { color: var(--text-3); opacity: 1; }
   border: 1px solid var(--line-strong);
   border-radius: 50%;
 }
+@media (forced-colors: active) {
+  /* Preserve actual finish samples while the controls and checkmarks use system colours. */
+  .paint-swatch::before, .spec-colour {
+    forced-color-adjust: none;
+    border-color: CanvasText;
+  }
+}
 .paint-swatch.active::after { position: absolute; width: 16px; }
 .paint-presets:not(:has(.paint-swatch.active)) .custom-swatch {
   &::before { border-style: solid; border-color: var(--line-strong); }
