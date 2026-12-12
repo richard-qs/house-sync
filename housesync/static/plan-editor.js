@@ -486,7 +486,10 @@ export class PlanEditor {
     if (this.selected?.kind === 'wall') {
       form.append(htmlNode('p', 'pe-small-note', this.selected.id + ': ' + HOST_LABELS[this.selected.id] + '. Change the house span above. Use the east and north grips to resize the rectangular shell.'));
     }
-    const apply = htmlNode('button', 'pe-property-apply', 'Apply to draft'); apply.type = 'submit'; apply.dataset.action = 'properties'; form.append(apply);
+    const applyRow = htmlNode('div', 'pe-apply-row');
+    const apply = htmlNode('button', 'pe-property-apply', 'Apply to draft');
+    apply.type = 'submit'; apply.dataset.action = 'properties';
+    applyRow.append(apply); form.append(applyRow);
     if (this.selected?.kind === 'partition') { const remove = htmlNode('button', 'pe-remove', 'Remove partition and hosted openings'); remove.type = 'button'; remove.addEventListener('click', () => this.deletePartition()); form.append(remove); }
     if (this.selected?.kind === 'opening') { const remove = htmlNode('button', 'pe-remove', 'Remove opening'); remove.type = 'button'; remove.addEventListener('click', () => this.deleteOpening()); form.append(remove); }
     this.renderControls();

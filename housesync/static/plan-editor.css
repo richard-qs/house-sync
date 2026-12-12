@@ -79,6 +79,16 @@
   background: var(--surface);
   box-shadow: var(--shadow-panel);
 }
+@media (min-width: 1280px) {
+  .pe-inspector { scroll-padding-block-end: 68px; }
+  .pe-apply-row {
+    position: sticky;
+    bottom: calc(-1 * var(--space-12));
+    background: var(--surface);
+    padding-bottom: var(--space-12);
+  }
+  .pe-apply-row:last-child { margin-bottom: calc(-1 * var(--space-12)); }
+}
 .pe-inspector h4 {
   font: var(--type-heading-sm);
   color: var(--text);
