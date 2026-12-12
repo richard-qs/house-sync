@@ -428,7 +428,8 @@ export class PlanEditor {
   renderInspector() {
     if (!this.draft) return;
     const form = this.inspector;
-    const restoreSelectorFocus = form.querySelector('select') === document.activeElement;
+    const previousSelector = form.querySelector('select');
+    const restoreSelectorFocus = previousSelector === document.activeElement;
     form.replaceChildren();
     const header = htmlNode('h4', '', 'Plan properties'); form.append(header);
     const selection = htmlNode('label', 'pe-field', 'Selected element'); const select = document.createElement('select'); select.setAttribute('aria-label', 'Selected plan element');
@@ -499,6 +500,10 @@ export class PlanEditor {
     this.renderControls();
     // The element picker is rebuilt along with the selected element's fields.
     if (restoreSelectorFocus) select.focus({ preventScroll: true });
+    // Show the new selection's fields without losing scroll on same-element updates.
+    if (previousSelector && previousSelector.value !== select.value) {
+      form.closest('.pe-inspector').scrollTop = 0;
+    }
   }
 
   numberField(name, label, value, min, max) {
