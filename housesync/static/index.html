@@ -134,12 +134,12 @@
         <div class="sidebar-action">
           <button id="build-button" type="submit" class="primary-button btn btn-primary"><span class="button-icon" aria-hidden="true">↻</span><span id="build-label">Update house &amp; documents</span></button>
           <p id="form-status" class="form-status" aria-live="polite">Loading your house…</p>
-          <p id="error-message" class="error-message" role="alert" hidden></p>
+          <p id="error-message" class="error-message notice notice-danger" role="alert" hidden></p>
         </div>
       </form>
     </aside>
     <section class="workspace" aria-label="House design workspace">
-      <div class="workspace-heading"><div><span class="eyebrow">DESIGN WORKSPACE</span><h2 id="project-title">My first house</h2></div><span id="sync-status" class="sync-badge">Building your first design</span></div>
+      <div class="workspace-heading"><div><span class="eyebrow">DESIGN WORKSPACE</span><h2 id="project-title">My first house</h2></div><span id="sync-status" class="sync-badge notice notice-warning">Building your first design</span></div>
       <nav class="view-tabs" aria-label="Project views" role="tablist">
         <button class="view-tab active btn btn-tertiary" id="tab-plan" data-panel="plan" role="tab" aria-selected="true" aria-controls="panel-plan">Plan editor</button>
         <button class="view-tab btn btn-tertiary" id="tab-model" data-panel="model" role="tab" aria-selected="false" aria-controls="panel-model">3D model</button>
@@ -185,8 +185,8 @@
         </details>
         <p id="rate-library-hash" class="library-fingerprint">Current server library has not been loaded.</p>
         <p id="rate-library-saved" class="library-fingerprint">No saved revision loaded.</p>
-        <p id="rate-library-difference" class="library-message" aria-live="polite"></p>
-        <p id="rate-library-error" class="error-message" role="alert" hidden></p>
+        <p id="rate-library-difference" class="library-message notice notice-info" aria-live="polite"></p>
+        <p id="rate-library-error" class="error-message notice notice-danger" role="alert" hidden></p>
         <div class="table-scroll"><table class="rates-table data-table"><thead><tr><th>Item code</th><th>Description</th><th>Unit</th><th>Library rate</th><th>Currency</th><th>Source</th><th>Effective date</th><th>Notes</th><th>Design override</th><th>Reset</th></tr></thead><tbody id="rate-library-body"></tbody></table></div>
         <p class="document-note">The bundled seed contains illustrative AUD rates, not a tender estimate. User-maintained rates retain their own sources, dates and currency. Blank override fields use the library; zero is explicit. Refreshing does not rewrite saved revision documents.</p>
       </div>
@@ -202,7 +202,7 @@
             <button id="repricing-submit" class="compare-button btn btn-primary" disabled>Re-price and prepare POs</button>
           </form>
           <p id="repricing-status" class="comparison-status" role="status">Choose a date to check current costs against the saved BOQ. Values exclude GST.</p>
-          <p id="repricing-error" class="error-message" role="alert" hidden></p>
+          <p id="repricing-error" class="error-message notice notice-danger" role="alert" hidden></p>
           <details id="surcharge-settings" class="repricing-details">
             <summary>Surcharge history and new surcharges</summary>
             <p class="field-note">A surcharge applies only to its selected component, from its start date through its end date. Surcharges apply in the order listed.</p>
@@ -220,7 +220,7 @@
               <button id="surcharge-submit" class="compare-button btn btn-secondary">Add surcharge</button>
             </form>
             <p id="surcharge-save-status" class="comparison-status" role="status"></p>
-            <p id="surcharge-error" class="error-message" role="alert" hidden></p>
+            <p id="surcharge-error" class="error-message notice notice-danger" role="alert" hidden></p>
           </details>
           <details id="repricing-order-settings" class="repricing-details">
             <summary>Record purchase order status</summary>
@@ -231,7 +231,7 @@
               <button id="repricing-order-submit" class="compare-button btn btn-secondary" disabled>Save order status</button>
             </form>
             <p id="repricing-order-status-note" class="comparison-status" role="status"></p>
-            <p id="repricing-order-error" class="error-message" role="alert" hidden></p>
+            <p id="repricing-order-error" class="error-message notice notice-danger" role="alert" hidden></p>
           </details>
           <div id="repricing-result" hidden>
             <div class="comparison-metrics" aria-label="Re-priced BOQ subtotals excluding GST">
@@ -261,8 +261,8 @@
           <button id="compare-button" type="button" class="compare-button btn btn-primary" disabled>Compare revisions</button>
         </div>
         <p id="comparison-status" class="comparison-status" aria-live="polite">Save two designs to capture a change from A to B.</p>
-        <p id="comparison-error" class="error-message" role="alert" hidden></p>
-        <p id="comparison-draft-note" class="comparison-draft-note" hidden>Current edits have not been saved. This comparison uses the selected saved revisions.</p>
+        <p id="comparison-error" class="error-message notice notice-danger" role="alert" hidden></p>
+        <p id="comparison-draft-note" class="comparison-draft-note notice notice-warning" hidden>Current edits have not been saved. This comparison uses the selected saved revisions.</p>
         <div class="variation-export" aria-label="Variation order PDF">
           <div><span class="variation-draft-label">SAVED A-TO-B EXPORTS</span><p id="variation-export-note">Client quote and internal itemised breakdown are separate documents for the selected saved revisions.</p></div>
           <a id="export-variation-pdf" data-change-file="internal_breakdown_pdf" class="variation-export-button disabled btn btn-secondary" aria-disabled="true" aria-describedby="variation-export-note" tabindex="-1"><span aria-hidden="true">PDF</span> Internal itemised breakdown PDF</a>
