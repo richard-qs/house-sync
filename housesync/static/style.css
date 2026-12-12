@@ -394,6 +394,39 @@ input,select{width:100%;min-width:0;border:1px solid #d4dfe0;border-radius:7px;p
 .repricing-controls .field:first-child { flex-basis: 210px; }
 .repricing-controls .compare-button, .surcharge-controls .compare-button { grid-column: auto; }
 .repricing-controls input, .repricing-controls select, .surcharge-controls input, .surcharge-controls select { min-height: 37px; }
+@media (min-width: 900px) {
+  #repricing-form .field-note {
+    order: 1;
+    margin: 0;
+    font-weight: 400;
+  }
+  #repricing-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) auto;
+    gap: var(--space-8) var(--space-16);
+  }
+  #repricing-form .field {
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+    min-width: 0;
+    gap: var(--space-4);
+  }
+  #repricing-form .field:first-child {
+    grid-column: 1 / -1;
+    grid-row: span 2;
+  }
+  #repricing-submit {
+    grid-column: -2 / -1;
+    grid-row: 4;
+    align-self: center;
+  }
+}
+@media (min-width: 1600px) {
+  #repricing-form { grid-template-columns: minmax(0, 1fr) 192px 240px auto; }
+  #repricing-form .field:first-child { grid-column: auto; grid-row: span 3; }
+  #repricing-submit { grid-row: 2; }
+}
 .repricing-panel .comparison-status { margin: 10px 0; }
 .repricing-panel .comparison-status:empty, .surcharge-list:empty { display: none; }
 .repricing-details { border-top: 1px solid var(--line); padding: 10px 0; }
