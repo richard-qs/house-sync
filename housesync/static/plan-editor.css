@@ -252,6 +252,11 @@
   padding: 2px var(--space-4);
   white-space: nowrap;
 }
+.plan-editor:has(.pe-canvas:focus-visible) .pe-shortcuts kbd {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+}
 .pe-audit-count {
   padding: var(--space-4) var(--space-8);
   border-radius: var(--radius-pill);

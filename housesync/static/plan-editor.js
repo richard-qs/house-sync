@@ -48,6 +48,8 @@ export class PlanEditor {
       '</p>' +
       '<div class="pe-bottom"><section class="pe-audit" aria-label="Geometry checks"><h4>Geometry checks <span class="pe-audit-count"></span></h4><ul class="pe-audit-list"></ul><p>Containment and spacing checks for this model. Engineering and regulatory review are separate.</p></section><section class="pe-review"><h4>Review draft changes <span class="pe-review-revision"></span></h4><ul class="pe-review-list"></ul><div class="pe-review-actions"><button type="button" data-action="review-saved" class="btn btn-tertiary">View saved change & cost</button><button type="button" class="pe-apply btn btn-secondary" data-action="apply">Update house &amp; documents</button></div><p>The plan is a draft until updated. The model, BOQ, specification and drawings then share one saved revision.</p></section></div>';
     this.svg = this.root.querySelector('.pe-canvas'); this.inspector = this.root.querySelector('.pe-property-form');
+    // The shortcut strip may be below the viewport when the drawing receives focus.
+    this.svg.setAttribute('aria-description', this.root.querySelector('.pe-shortcuts').textContent);
     this.feedback = this.root.querySelector('.pe-feedback');
     this.feedback.textContent = LOADING_HINT;
     this.root.querySelectorAll('[data-tool]').forEach(button => button.addEventListener('click', () => this.setTool(button.dataset.tool)));
