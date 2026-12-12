@@ -192,18 +192,14 @@ function drawingSettings(settings) {
   return Object.fromEntries(fields.map(field => [field, settings[field]]));
 }
 
-function syncDrawingPreview(settings) {
-  const result = state.result;
-  if ($('#panel-drawings').hidden) return;
-  const file = downloadURL(result?.files?.drawings_svg);
-  if (!file) return;
-  const image = $('#drawing-preview');
+function drawingStatus(text, phase) {
   const status = $('#drawing-status');
-  const draft = drawingSettings(settings);
-  const draftKey = stableSettings(draft);
-  const saved = draftKey === stableSettings(drawingSettings(comparableSettings(result.settings)));
-  const key = saved ? result.revision : draftKey;
-  if (drawingPreview.key === key) return;
+  status.textContent = text;
+  status.classList.toggle('empty-state', phase !== 'ready');
+  status.classList.toggle('is-loading', phase === 'loading');
+}
+
+function resetDrawingPreview(key) {
   clearTimeout(drawingPreview.timer);
   drawingPreview.controller?.abort();
   drawingPreview.key = key;
@@ -211,18 +207,54 @@ function syncDrawingPreview(settings) {
     URL.revokeObjectURL(drawingPreview.objectURL);
     drawingPreview.objectURL = null;
   }
+}
+
+function syncDrawingPreview(settings) {
+  const result = state.result;
+  if ($('#panel-drawings').hidden) return;
+  const file = downloadURL(result?.files?.drawings_svg);
+  if (!file) {
+    if (result) {
+      resetDrawingPreview(null);
+      $('#drawing-preview').hidden = true;
+      drawingStatus('No drawing is available for this revision.', 'empty');
+    }
+    return;
+  }
+  const image = $('#drawing-preview');
+  const draft = drawingSettings(settings);
+  const draftKey = stableSettings(draft);
+  const saved = draftKey === stableSettings(drawingSettings(comparableSettings(result.settings)));
+  const key = saved ? result.revision : draftKey;
+  if (drawingPreview.key === key) return;
+  resetDrawingPreview(key);
+  function displayImage(src, caption) {
+    image.src = src;
+    image.hidden = false;
+    image.style.visibility = '';
+    if (!image.decode || (image.complete && image.naturalWidth)) {
+      drawingStatus(caption, 'ready');
+      return;
+    }
+    drawingStatus('Preparing drawings.', 'loading');
+    image.decode().then(() => {
+      if (drawingPreview.key === key) drawingStatus(caption, 'ready');
+    }, () => {
+      if (drawingPreview.key !== key) return;
+      image.hidden = true;
+      drawingPreview.key = null;
+      drawingStatus('The drawing could not be displayed.', 'empty');
+    });
+  }
   if (saved) {
     const url = new URL(file);
     url.searchParams.set('revision', result.revision);
-    image.src = url.href;
-    image.hidden = false;
-    image.style.visibility = '';
-    status.textContent = `Drawings from saved revision ${result.revision}.`;
+    displayImage(url.href, `Drawings from saved revision ${result.revision}.`);
     return;
   }
   // Keep the sheet's height while loading so a reader on the rear elevations stays in place.
   image.style.visibility = 'hidden';
-  status.textContent = 'Updating draft drawings…';
+  drawingStatus('Updating draft drawings…', 'loading');
   const controller = new AbortController();
   drawingPreview.controller = controller;
   drawingPreview.timer = setTimeout(async () => {
@@ -236,14 +268,11 @@ function syncDrawingPreview(settings) {
       const svg = await response.blob();
       if (controller.signal.aborted) return;
       drawingPreview.objectURL = URL.createObjectURL(svg);
-      image.src = drawingPreview.objectURL;
-      image.hidden = false;
-      image.style.visibility = '';
-      status.textContent = 'Draft drawings. Update house & documents to save and download this set.';
+      displayImage(drawingPreview.objectURL, 'Draft drawings. Update house & documents to save and download this set.');
     } catch (error) {
       if (controller.signal.aborted) return;
       drawingPreview.key = null;
-      status.textContent = `Draft drawings unavailable. ${error.message}`;
+      drawingStatus(`Draft drawings unavailable. ${error.message}`, 'empty');
     }
   }, 120);
 }
@@ -331,7 +360,10 @@ function renderPurchasing(result) {
   const body = $('#purchasing-body'); body.replaceChildren();
   $('#purchasing-revision').textContent = result?.revision ? `Source revision ${result.revision}` : 'No saved revision';
   $('#purchasing-count').textContent = `${rows.length} draft purchase order${rows.length === 1 ? '' : 's'}`;
-  $('#purchasing-empty').hidden = Boolean(rows.length);
+  const empty = $('#purchasing-empty');
+  empty.hidden = Boolean(rows.length);
+  empty.classList.toggle('is-loading', false);
+  empty.textContent = 'No saved BOQ items are available for purchase orders.';
   $('#purchasing-total').textContent = rows.length ? recordedMoney(result?.totals?.subtotal) : '\u2014';
   $('#purchase-orders-all').dataset.sourceRevision = result?.revision || '';
   for (const row of rows) {
@@ -472,7 +504,14 @@ function renderBOQ(result) {
     for (const value of values) { const td = document.createElement('td'); td.textContent = String(value ?? ''); tr.append(td); }
     body.append(tr);
   };
-  if (result.boq_groups?.length) {
+  if (!result.boq?.length) {
+    const row = document.createElement('tr');
+    const cell = document.createElement('td');
+    cell.colSpan = 9;
+    cell.className = 'empty-state';
+    cell.textContent = 'This revision has no BOQ items.';
+    row.append(cell); body.append(row);
+  } else if (result.boq_groups?.length) {
     const grouped = new Map(result.boq_groups.map(group => [group.id, []]));
     for (const row of result.boq) grouped.get(row.group_id)?.push(row);
     for (const group of result.boq_groups) {
@@ -1157,7 +1196,8 @@ function initializeViewer() {
     resetCamera();
   } catch (error) {
     viewer.renderer = null;
-    $('#viewer-message').textContent = '3D display is unavailable in this browser. You can still edit the house and use the drawings and documents.';
+    $('#viewer-message').classList.remove('is-loading');
+    $('#viewer-message').textContent = '3D display is unavailable in this browser.';
     console.error('House Sync viewer:', error);
   }
 }
@@ -1289,7 +1329,10 @@ function renderModel(mesh) {
     viewer.controls.target.copy(viewer.target);
     viewer.controls.update();
   }
-  $('#viewer-message').hidden = Boolean(viewer.parts.length);
+  const message = $('#viewer-message');
+  message.classList.remove('is-loading');
+  message.textContent = 'No model geometry is available for this revision.';
+  message.hidden = Boolean(viewer.parts.length);
   $('#selected-element').textContent = 'Select an element to inspect';
 }
 
@@ -1377,5 +1420,13 @@ initialFormLoading(true);
 initializeViewer();
 setBusy(true);
 try { resultReceived(await fetchJSON('/api/state'), true); }
-catch (error) { errorMessage(error.message); $('#form-status').textContent = 'Use Update house & documents to try generating your house.'; $('#sync-status').textContent = 'Ready to generate'; }
+catch (error) {
+  errorMessage(error.message);
+  $('#form-status').textContent = 'Use Update house & documents to try generating your house.';
+  $('#sync-status').textContent = 'Ready to generate';
+  for (const message of document.querySelectorAll('.empty-state.is-loading')) {
+    message.classList.remove('is-loading');
+    message.textContent = 'No saved revision is available.';
+  }
+}
 finally { initialFormLoading(false); setBusy(false); }

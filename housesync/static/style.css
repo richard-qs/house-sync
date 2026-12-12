@@ -497,3 +497,39 @@ body.busy .status-dot, body:has(.sync-badge.pending, #save-settings:disabled) .s
   overflow-wrap: anywhere;
   white-space: normal;
 }
+
+.view-panel .empty-state {
+  padding: var(--space-16);
+  border-radius: var(--radius-control);
+  background: var(--surface-2);
+  color: var(--text-3);
+  font: var(--type-body-sm);
+  text-align: center;
+}
+.empty-state.is-loading::before {
+  content: "";
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-inline-end: var(--space-8);
+  vertical-align: -2px;
+  border: 2px solid var(--line-strong);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .empty-state.is-loading::before { animation: spin 1s linear infinite; }
+}
+#panel-drawings:has(#drawing-status.empty-state) {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: var(--space-12);
+}
+#panel-drawings:has(#drawing-status.empty-state) :is(.document-heading, .document-heading > div) {
+  display: contents;
+}
+#drawing-status.empty-state, #panel-drawings:has(#drawing-status.empty-state) .drawing-sheet {
+  grid-area: 2 / 1 / 3 / -1;
+}
+#drawing-status.empty-state { z-index: 1; justify-self: center; margin: 0; }
