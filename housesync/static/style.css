@@ -608,6 +608,11 @@ body.busy .status-dot, body:has(.sync-badge.pending, #save-settings:disabled) .s
   border-radius: 50%;
 }
 @media (prefers-reduced-motion: no-preference) {
+  :is(button, .btn, .download-link):not(:disabled, [aria-disabled="true"], .disabled, :has(input:disabled)) {
+    transition-property: background-color, border-color, color;
+    transition-duration: 150ms;
+    transition-timing-function: ease-out;
+  }
   .empty-state.is-loading::before { animation: spin 1s linear infinite; }
 }
 #panel-drawings:has(#drawing-status.empty-state) {
