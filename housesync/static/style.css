@@ -1044,7 +1044,21 @@ body.busy .status-dot, body:has(.sync-badge.pending, #save-settings:disabled) .s
   margin: 0;
   overflow-wrap: anywhere;
 }
-#drawing-status.empty-state:not(.is-loading) {
+/* A browser without WebGL has no model to inspect or orbit. */
+.model-panel:has(#viewport:empty + #viewer-message:not([hidden], .is-loading)) {
+  height: auto;
+  padding: var(--space-16);
+
+  & :is(.viewport-toolbar, .viewport-hint) { display: none; }
+  & .viewer-message, & .model-corner-label {
+    position: static;
+    width: fit-content;
+    transform: none;
+  }
+  & .viewer-message { margin: var(--space-24) auto; }
+  & .model-corner-label { margin-inline-start: auto; }
+}
+#viewer-message.empty-state:not(.is-loading), #drawing-status.empty-state:not(.is-loading) {
   background: var(--warning-soft);
   color: var(--cost-up);
 }
