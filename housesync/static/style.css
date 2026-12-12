@@ -601,6 +601,17 @@ input,select{width:100%;min-width:0;border:1px solid #d4dfe0;border-radius:7px;p
 label:not(.custom-swatch, .btn), .pe-options label { font-size: var(--size-caption); font-weight: 600; }
 .field, .rate-field label, .pe-field { line-height: 1.3; }
 input, select, textarea { font-weight: 400; }
+
+/* Wait for native validation feedback before marking a field or its closed section. */
+:is(input, select, textarea):enabled:user-invalid {
+  border-color: var(--danger);
+  box-shadow: inset 0 0 0 1px var(--danger);
+  background-color: var(--danger-soft);
+}
+details:not([open]):has(:user-invalid) > summary {
+  color: var(--danger);
+  box-shadow: inset 0 -2px var(--danger);
+}
 b, strong, th, h1, h2, h3, h4, h5, h6 { font-weight: 600; }
 
 
