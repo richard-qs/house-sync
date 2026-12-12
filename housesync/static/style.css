@@ -580,13 +580,23 @@ body.busy .status-dot, body:has(.sync-badge.pending, #save-settings:disabled) .s
 }
 
 .sidebar-fields { position: relative; padding: var(--sidebar-inset); }
+.sidebar-heading h1 { margin-block: var(--space-4); }
+.sidebar-heading p { margin-bottom: var(--space-16); }
+@media (min-width: 741px) and (max-height: 840px) {
+  .sidebar-fields { padding-top: var(--space-16); }
+}
 .field-section { border-top: 1px solid var(--line); }
 .field-section > summary {
-  padding-block: var(--space-16);
+  padding-block: var(--space-12);
   cursor: pointer;
   font: var(--type-heading-sm);
 }
 .field-section > summary::marker { color: var(--accent); }
+.field-section > .section-heading { margin: var(--space-16) 0 var(--space-12); }
+.field-section > summary + .section-heading { margin-top: 0; }
+.field-section > .field-grid .field { margin-bottom: var(--space-12); }
+.field-section > .field:has(+ .paint-presets) { margin-bottom: var(--space-8); }
+.field-section > .field-note:last-child { margin: 0 0 var(--space-12); }
 .field-section > .rate-details { margin-top: 0; border-bottom: 0; }
 .sidebar-action {
   position: sticky;
