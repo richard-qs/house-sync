@@ -269,6 +269,8 @@ export class PlanEditor {
       this.addOpening(this.tool, host, point); return;
     }
     if (kind === 'dimension') {
+      // Keep the browser's subsequent mouse down from refocusing the SVG.
+      event.preventDefault();
       this.selected = { kind: 'wall', id: id === 'length_mm' ? 'W2' : 'W3' }; this.renderInspector(); this.renderCanvas();
       const input = this.inspector.querySelector('[name="' + id + '"]'); input?.focus(); input?.select(); return;
     }
