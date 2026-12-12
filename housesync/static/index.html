@@ -249,8 +249,10 @@
           <div class="client-quote-export"><a id="export-client-quote" data-change-file="client_quote_pdf" data-client-quote="true" class="variation-export-button disabled btn btn-secondary" aria-disabled="true" tabindex="-1">Client variation quote PDF</a><p id="client-quote-export-note">Compare saved AUD revisions to prepare a client quote. Pending edits must be saved first.</p></div>
           <section id="client-quote-summary" class="client-quote-summary" hidden aria-label="Client variation quote summary">
             <div class="document-heading"><p id="quote-saved-revisions"></p><span class="snapshot-label">DRAFT</span></div>
-            <p id="quote-reference"></p><p id="quote-builder"></p><p id="quote-description"></p><ul id="quote-scope"></ul>
-            <p id="quote-credit-policy"></p><p id="quote-dates"></p>
+            <div class="quote-context">
+              <p id="quote-reference"></p><p id="quote-builder"></p><p id="quote-description"></p><ul id="quote-scope"></ul>
+              <p id="quote-credit-policy"></p><p id="quote-dates"></p>
+            </div>
             <dl id="quote-waterfall" class="quote-waterfall"></dl>
             <h4>PC / PS allowance movements</h4><p id="quote-no-allowances">No allowance movements.</p><div class="table-scroll"><table class="quote-allowance-table data-table"><thead><tr><th>Type / ID</th><th>Description</th><th>A</th><th>B</th><th>Movement</th><th>Note</th></tr></thead><tbody id="quote-allowance-lines"></tbody></table></div>
           </section>

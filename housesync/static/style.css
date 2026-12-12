@@ -318,13 +318,24 @@ input,select{width:100%;min-width:0;border:1px solid #d4dfe0;border-radius:7px;p
   background: #fcfefa;
 }
 
-.client-quote-summary > p, .client-quote-summary > ul {
+.client-quote-summary > p, .quote-context > :is(p, ul) {
   font-size: var(--size-caption);
   line-height: 1.8;
   color: var(--text-2);
   margin: 9px 0;
 }
 
+.quote-context { overflow-wrap: anywhere; }
+@media (min-width: 1440px) {
+  .client-quote-summary {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+    column-gap: var(--space-24);
+    align-items: start;
+  }
+  .client-quote-summary > :not(.quote-context, .quote-waterfall) { grid-column: 1 / -1; }
+  .client-quote-summary .quote-waterfall { margin: 0; }
+}
 .client-quote-summary h4 {
   font-size: var(--size-caption);
   color: #4b7054;
