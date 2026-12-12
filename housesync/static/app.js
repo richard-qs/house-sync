@@ -1205,6 +1205,7 @@ async function buildHouse(event) {
   if (planIssues.length) { errorMessage('Plan needs attention: ' + planIssues.join(' ')); showView('plan'); return; }
   errorMessage('');
   const submitted = settingsFromForm();
+  const restoreFocus = rememberButtonFocus(':is(#build-button, .pe-apply)');
   setBusy(true);
   try {
     const result = await fetchJSON('/api/build', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(submitted) });
@@ -1216,7 +1217,10 @@ async function buildHouse(event) {
     $('#form-status').textContent = 'The previous revision is preserved. Check the values and try again.';
     $('#sync-status').textContent = 'Update needs attention';
     $('#sync-status').classList.add('pending');
-  } finally { setBusy(false); }
+  } finally {
+    setBusy(false);
+    restoreFocus();
+  }
 }
 
 function initializeViewer() {
