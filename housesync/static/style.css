@@ -61,6 +61,7 @@
 *{box-sizing:border-box}body{margin:0;background:var(--bg);font-size:var(--size-body)}button,input,select{font:inherit}button,a,label,input,summary{-webkit-tap-highlight-color:transparent}button{cursor:pointer}a{color:inherit;text-decoration:none}button:disabled{cursor:wait;color:var(--text-2);background-color:var(--surface-2);opacity:1}
 :is(button, a, input, select, textarea, summary):focus-visible,
 .table-scroll:focus-visible,
+.surcharge-list:focus-visible,
 #error-message:focus-visible,
 .custom-swatch:has(input:focus-visible) {
   outline: 2px solid var(--focus);
@@ -670,7 +671,19 @@ input,select{width:100%;min-width:0;border:1px solid #d4dfe0;border-radius:7px;p
 .repricing-panel .comparison-status:empty, .surcharge-list:empty { display: none; }
 .repricing-details[open] { padding-bottom: var(--space-8); }
 .repricing-details .field-note { margin: 8px 0; }
-.surcharge-list { padding-left: 20px; font-size: var(--size-caption); color: var(--text-2); line-height: 1.7; }
+.surcharge-list {
+  max-block-size: 32vh;
+  overflow: auto;
+  margin-block: var(--space-12) var(--space-16);
+  padding-inline: 5ch var(--space-12);
+  font: var(--type-body-sm);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-2);
+  overflow-wrap: anywhere;
+}
+.surcharge-list li { padding-block: var(--space-8); }
+.surcharge-list li + li { border-top: 1px solid var(--line); }
+.surcharge-list li::marker { color: var(--text-3); font-weight: 600; }
 #repricing-result { margin-top: 12px; }
 #repricing-result > .table-scroll { margin-top: 12px; }
 .repricing-table :is(th, td):is(:first-child, :last-child) { min-width: 144px; }
@@ -776,12 +789,14 @@ b, strong, th, h1, h2, h3, h4, h5, h6 { font-weight: 600; }
 }
 
 /* Shared schedule styling; each schedule retains its own column layout. */
-.table-scroll:has(> .data-table) {
-  max-block-size: 48vh;
+.table-scroll:has(> .data-table), .surcharge-list {
   /* The local background covers the lower edge cue at the end of the rows. */
   background:
     linear-gradient(transparent, var(--surface) 50%) bottom / 100% var(--space-32) no-repeat local,
     linear-gradient(transparent, rgb(23 49 58 / 8%)) bottom / 100% var(--space-16) no-repeat scroll;
+}
+.table-scroll:has(> .data-table) {
+  max-block-size: 48vh;
   /* Allow for two header lines, cell padding and the focus ring. */
   scroll-padding-block-start: calc(3 * var(--size-caption) + var(--space-32));
   scroll-padding-block-end: var(--space-8);
