@@ -996,12 +996,19 @@ body.busy .status-dot, body:has(.sync-badge.pending, #save-settings:disabled) .s
   position: sticky;
   bottom: 0;
   z-index: 1;
-  padding: var(--space-12) var(--space-16);
+  padding: var(--space-8) var(--space-16);
   border-top: 1px solid var(--line);
   background: var(--surface);
 }
 .sidebar-action .primary-button { margin: 0; }
-.sidebar-action .form-status { margin: var(--space-8) 0 0; }
+.sidebar-action .form-status {
+  display: grid;
+  align-items: center;
+  line-height: 1.4;
+  min-block-size: 2lh;
+  margin: var(--space-4) 0 0;
+  text-wrap: balance;
+}
 .sidebar-action .error-message {
   margin-top: var(--space-8);
   max-block-size: min(25dvh, 240px);
