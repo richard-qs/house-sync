@@ -437,11 +437,6 @@ export class PlanEditor {
     select.addEventListener('change', () => { const [kind, id] = select.value.split(':'); this.selected = id ? { kind, id } : null; this.renderInspector(); this.renderCanvas(); });
     selection.append(select); form.append(selection);
     form.append(htmlNode('p', 'pe-small-note', 'Select elements above for keyboard editing.'));
-    const caption = htmlNode('h5', '', 'House geometry · mm'); form.append(caption);
-    const grid = htmlNode('div', 'pe-field-grid');
-    for (const [field, label, min, max] of [['length_mm', 'Internal length', 3000, 30000], ['width_mm', 'Internal width', 3000, 30000], ['height_mm', 'Wall height', 2400, 5000], ['wall_thickness_mm', 'Wall thickness', 100, 500]]) grid.append(this.numberField(field, label, this.draft[field], min, max));
-    grid.append(this.numberField('min_room_width_mm', 'Minimum clear room width', this.draft.min_room_width_mm ?? 900, 300, 10000));
-    form.append(grid);
     if (this.selected?.kind === 'partition') {
       const partition = this.partitions().find(item => item.id === this.selected.id);
       if (partition) {
@@ -482,7 +477,13 @@ export class PlanEditor {
         const offsetInput = offsetField.querySelector('input'); const disableOffset = () => { offsetInput.disabled = checkbox.checked || this.busy; offsetInput.dataset.centredDisabled = String(checkbox.checked); }; checkbox.addEventListener('change', disableOffset); disableOffset();
         form.append(htmlNode('p', 'pe-small-note', 'Start follows the wall direction shown in plan. A fixed start stays fixed when the shell is resized.'));
       }
-    } else if (this.selected?.kind === 'wall') {
+    }
+    const caption = htmlNode('h5', '', 'House geometry · mm'); form.append(caption);
+    const grid = htmlNode('div', 'pe-field-grid');
+    for (const [field, label, min, max] of [['length_mm', 'Internal length', 3000, 30000], ['width_mm', 'Internal width', 3000, 30000], ['height_mm', 'Wall height', 2400, 5000], ['wall_thickness_mm', 'Wall thickness', 100, 500]]) grid.append(this.numberField(field, label, this.draft[field], min, max));
+    grid.append(this.numberField('min_room_width_mm', 'Minimum clear room width', this.draft.min_room_width_mm ?? 900, 300, 10000));
+    form.append(grid);
+    if (this.selected?.kind === 'wall') {
       form.append(htmlNode('p', 'pe-small-note', this.selected.id + ': ' + HOST_LABELS[this.selected.id] + '. Change the house span above. Use the east and north grips to resize the rectangular shell.'));
     }
     const apply = htmlNode('button', 'pe-property-apply', 'Apply to draft'); apply.type = 'submit'; apply.dataset.action = 'properties'; form.append(apply);
