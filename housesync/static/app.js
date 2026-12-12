@@ -104,7 +104,16 @@ function addAllowance(kind) {
 
 function removeAllowance(id) {
   if (state.busy) return;
+  const focusIndex = document.activeElement?.matches('.allowance-remove:focus-visible')
+    ? draftAllowances.findIndex(item => item.id === id)
+    : -1;
   draftAllowances = draftAllowances.filter(item => item.id !== id); renderAllowances(); setDirty();
+  if (focusIndex >= 0) {
+    const list = $('#quote-allowances');
+    const neighbour = list.children[focusIndex] ?? list.lastElementChild;
+    neighbour?.scrollIntoView({ block: 'nearest' });
+    (neighbour?.querySelector('[data-allowance-field="kind"]') ?? $('#add-pc-allowance')).focus();
+  }
 }
 
 for (const entry of document.querySelectorAll('#brick-catalogue-products tr')) {
