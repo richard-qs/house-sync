@@ -469,14 +469,16 @@ input,select{width:100%;min-width:0;border:1px solid #d4dfe0;border-radius:7px;p
   font: var(--type-body-sm);
   font-weight: 500;
 }
-.purchasing-table .download-link[href] {
+.purchasing-table .download-link[href],
+#nsw-brick-catalogue a[href] {
   color: var(--accent);
   text-decoration: underline;
   text-underline-offset: 3px;
-}
-.purchasing-table .download-link[href]:hover {
-  color: var(--accent-strong);
-  text-decoration-thickness: 2px;
+
+  &:hover {
+    color: var(--accent-strong);
+    text-decoration-thickness: 2px;
+  }
 }
 
 
