@@ -489,6 +489,10 @@ input,select{width:100%;min-width:0;border:1px solid #d4dfe0;border-radius:7px;p
   text-align: left;
 }
 
+.quote-allowance-table td:first-child { white-space: nowrap; }
+.quote-allowance-table td:nth-child(2) { overflow-wrap: anywhere; }
+.quote-allowance-table td:last-child { min-width: 12ch; }
+
 .quote-allowance-table td:nth-child(n+3):nth-child(-n+5) {
   text-align: right;
   white-space: nowrap;
