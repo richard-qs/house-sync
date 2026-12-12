@@ -385,6 +385,7 @@ function renderPurchasing(result) {
   $('#purchase-orders-all').dataset.sourceRevision = result?.revision || '';
   for (const row of rows) {
     const tr = document.createElement('tr');
+    tr.classList.toggle('has-rate-override', row.rate_origin === 'override');
     const item = document.createElement('td'); const code = document.createElement('strong'); code.textContent = row.code || 'Item code not recorded'; item.append(code);
     const description = document.createElement('p'); description.textContent = row.description || 'Description not recorded'; item.append(description);
     if (row.group_name) { const scope = document.createElement('small'); scope.textContent = 'Scope: ' + row.group_name; item.append(scope); }

@@ -783,6 +783,11 @@ b, strong, th, h1, h2, h3, h4, h5, h6 { font-weight: 600; }
 }
 #panel-boq:has(.empty-state:not(.is-loading)) { min-height: 0; }
 .boq-table td:nth-child(8) { text-wrap: balance; }
+.purchasing-table .has-rate-override td small:last-child {
+  color: var(--accent-strong);
+  font-weight: 600;
+}
+.purchasing-table .has-rate-override td:nth-child(4),
 .boq-table .has-rate-override td:is(:nth-child(7), :nth-child(8)) {
   background: var(--accent-soft);
   color: var(--accent-strong);
