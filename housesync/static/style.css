@@ -219,7 +219,20 @@ input,select{width:100%;min-width:0;border:1px solid #d4dfe0;border-radius:7px;p
 .variation-export{display:flex;align-items:center;justify-content:space-between;gap:18px;border:1px solid #cfdfd6;border-radius:7px;background:#f5f9f6;padding:17px;margin:0 0 20px}.variation-draft-label{display:block;color:var(--text-2);font-size:var(--size-caption);font-weight:600;letter-spacing:1px;margin-bottom:7px}.variation-export p{font-size:var(--size-caption);color:var(--text-3);line-height:1.7;max-width:380px}.variation-export-button{white-space:nowrap}.variation-export-button>span{font-size:var(--size-caption);font-weight:600;letter-spacing:.5px;border:1px solid var(--line-strong);border-radius:3px;padding:2px 4px}.variation-export-button.disabled{pointer-events:none}@media(max-width:1200px){.variation-export{align-items:flex-start;flex-direction:column;gap:13px}.variation-export p{max-width:none}}@media(max-width:740px){.variation-export{padding:14px}.variation-export-button{white-space:normal;width:100%}}
 
 /* Shared library rates and per-design overrides */
-.override-item{margin:12px 0 16px}.override-item .rate-field{flex-wrap:wrap;gap:6px;margin-bottom:4px}.override-item .rate-field label{flex-basis:100%;font-weight:600}.override-item .rate-field input{flex:1;min-width:90px;width:0}.override-library{font-size:var(--size-caption);line-height:1.5;color:var(--text-3)}.rate-details .field{margin-top:16px}.library-fingerprint{font-family:ui-monospace,monospace;font-size:var(--size-caption);line-height:1.7;overflow-wrap:anywhere;color:var(--text-3);margin:6px 0}.library-message{margin:14px 0 20px}.rates-table{min-width:820px}.rates-table th,.rates-table td{text-align:left}.rates-table td:nth-child(2){min-width:150px}.rates-table td:nth-child(6),.rates-table td:nth-child(8){min-width:180px}.rates-table td:nth-child(4){text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.rates-table td:nth-child(7){white-space:nowrap}.boq-table td:nth-child(8){white-space:normal;text-align:left;min-width:180px;font-size:var(--size-body-sm);overflow-wrap:anywhere}.boq-table th:nth-child(8){text-align:left}
+.override-item{margin:12px 0 16px}.override-item .rate-field{flex-wrap:wrap;gap:6px;margin-bottom:4px}.override-item .rate-field label{flex-basis:100%;font-weight:600}
+.override-item .rate-field input {
+  flex: 1;
+  min-width: min(144px, 100%);
+  width: 0;
+  height: 36px;
+  padding-inline: var(--space-4);
+}
+.override-item .reset-rate { padding-inline: var(--space-8); }
+@media (max-width: 1100px) {
+  .override-item .reset-rate { padding-inline: var(--space-4); }
+  .override-item input::placeholder { font-size: var(--size-body-sm); }
+}
+.override-library{font-size:var(--size-caption);line-height:1.5;color:var(--text-3)}.rate-details .field{margin-top:16px}.library-fingerprint{font-family:ui-monospace,monospace;font-size:var(--size-caption);line-height:1.7;overflow-wrap:anywhere;color:var(--text-3);margin:6px 0}.library-message{margin:14px 0 20px}.rates-table{min-width:820px}.rates-table th,.rates-table td{text-align:left}.rates-table td:nth-child(2){min-width:150px}.rates-table td:nth-child(6),.rates-table td:nth-child(8){min-width:180px}.rates-table td:nth-child(4){text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.rates-table td:nth-child(7){white-space:nowrap}.boq-table td:nth-child(8){white-space:normal;text-align:left;min-width:180px;font-size:var(--size-body-sm);overflow-wrap:anywhere}.boq-table th:nth-child(8){text-align:left}
 
 .library-override-cell{min-width:130px}.library-override-cell input{font-size:var(--size-body);max-width:145px;padding:7px}.library-override-currency{display:block;font-size:var(--size-caption);color:var(--text-3);margin-top:5px}.rates-table th:last-child,.rates-table td:last-child{white-space:nowrap}.rate-effect-split{margin-top:12px}
 
