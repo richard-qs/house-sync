@@ -60,6 +60,7 @@
 }
 *{box-sizing:border-box}body{margin:0;background:var(--bg);font-size:var(--size-body)}button,input,select{font:inherit}button,a,label,input,summary{-webkit-tap-highlight-color:transparent}button{cursor:pointer}a{color:inherit;text-decoration:none}button:disabled{cursor:wait;color:var(--text-2);background-color:var(--surface-2);opacity:1}
 :is(button, a, input, select, textarea, summary):focus-visible,
+#error-message:focus-visible,
 .custom-swatch:has(input:focus-visible) {
   outline: 2px solid var(--focus);
   outline-offset: 2px;
@@ -813,6 +814,11 @@ body.busy .status-dot, body:has(.sync-badge.pending, #save-settings:disabled) .s
 }
 .sidebar-action .primary-button { margin: 0; }
 .sidebar-action .form-status { margin: var(--space-8) 0 0; }
+.sidebar-action .error-message {
+  margin-top: var(--space-8);
+  max-block-size: min(25dvh, 240px);
+  overflow-y: auto;
+}
 
 @media (min-width: 741px) {
   html { scroll-padding-top: 56px; }
