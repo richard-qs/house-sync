@@ -512,7 +512,17 @@ function renderRates() {
   syncRatePanelOverrides();
 }
 
+// Temporarily disabling a button can leave keyboard focus on the page body.
+function rememberButtonFocus(selector) {
+  const button = document.activeElement;
+  const hadFocus = button?.matches(selector + ':focus-visible');
+  return () => {
+    if (hadFocus && document.activeElement === document.body) button.focus({ preventScroll: true });
+  };
+}
+
 async function refreshRateLibrary() {
+  const restoreFocus = rememberButtonFocus('#refresh-rate-library');
   const request = ++rateLibraryState.request;
   rateLibraryState.busy = true; renderRates();
   try {
@@ -527,6 +537,7 @@ async function refreshRateLibrary() {
     if (request === rateLibraryState.request) {
       rateLibraryState.busy = false; renderRates(); updateOverrideHints();
       if (state.result) setDirty(false);
+      restoreFocus();
     }
   }
 }
@@ -804,6 +815,7 @@ async function refreshComparisons(result, previousRevision, fromBuild = false) {
 async function compareSavedRevisions() {
   const pair = comparisonPair();
   if (!pair.before || !pair.after) return;
+  const restoreFocus = rememberButtonFocus('#compare-button');
   const request = ++comparison.request;
   comparison.busy = true;
   $('#comparison-result').hidden = true; $('#client-quote-summary').hidden = true;
@@ -825,7 +837,10 @@ async function compareSavedRevisions() {
     $('#comparison-status').textContent = 'Comparison needs attention.';
     comparisonError(error.message);
   } finally {
-    if (request === comparison.request) { comparison.busy = false; setComparisonDownloads(); }
+    if (request === comparison.request) {
+      comparison.busy = false; setComparisonDownloads();
+      restoreFocus();
+    }
   }
 }
 
