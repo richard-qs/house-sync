@@ -491,6 +491,8 @@ function renderRates() {
   $('#rate-library-error').hidden = !rateLibraryState.error;
   $('#rate-library-error').textContent = rateLibraryState.error;
   $('#refresh-rate-library').disabled = rateLibraryState.busy || state.busy;
+  $('#refresh-rate-library').setAttribute('aria-busy', String(rateLibraryState.busy));
+  $('#rate-library-difference').classList.toggle('is-loading', rateLibraryState.busy);
   const body = $('#rate-library-body'); body.replaceChildren();
   for (const row of Object.values(library?.rows || {})) {
     const tr = document.createElement('tr');

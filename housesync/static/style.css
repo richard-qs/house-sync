@@ -768,6 +768,9 @@ b, strong, th, h1, h2, h3, h4, h5, h6 { font-weight: 600; }
 .rates-table th:nth-child(4), #brick-catalogue-products td:nth-child(5),
 #nsw-brick-catalogue th:nth-child(5),
 .quote-allowance-table th:nth-child(n+3):nth-child(-n+5) { text-align: right; }
+.rates-panel:has(.library-message.is-loading, #rate-library-error:not([hidden])) .table-scroll:has(#rate-library-body:empty) {
+  display: none;
+}
 #rate-library-body td { padding-block: var(--space-8); }
 #rate-library-body td:nth-child(8) {
   font: var(--type-caption);
@@ -1132,7 +1135,7 @@ body.busy .status-dot, body:has(.sync-badge.pending, #save-settings:disabled) .s
   font: var(--type-body-sm);
   text-align: center;
 }
-.empty-state.is-loading::before {
+:is(.empty-state, .library-message).is-loading::before {
   content: "";
   display: inline-block;
   width: 12px;
@@ -1150,7 +1153,7 @@ body.busy .status-dot, body:has(.sync-badge.pending, #save-settings:disabled) .s
     transition-duration: 150ms;
     transition-timing-function: ease-out;
   }
-  .empty-state.is-loading::before { animation: spin 1s linear infinite; }
+  :is(.empty-state, .library-message).is-loading::before { animation: spin 1s linear infinite; }
 }
 #panel-drawings:has(#drawing-status.empty-state) {
   display: grid;
