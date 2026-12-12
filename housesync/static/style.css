@@ -1072,6 +1072,7 @@ body.busy .status-dot, body:has(.sync-badge.pending, #save-settings:disabled) .s
 
 .download-bar {
   display: flex;
+  justify-content: space-between;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-12);
@@ -1082,11 +1083,15 @@ body.busy .status-dot, body:has(.sync-badge.pending, #save-settings:disabled) .s
   border-radius: var(--radius-panel);
   box-shadow: var(--shadow-panel);
 }
-.download-meta { display: contents; }
+.download-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-12);
+}
 .download-heading { font: var(--type-heading-sm); }
 .download-meta .badge { margin: 0; white-space: normal; overflow-wrap: anywhere; }
 .download-bar .download-links {
-  flex: 1 0 100%;
   flex-wrap: wrap;
   gap: var(--space-8);
 }
@@ -1120,6 +1125,7 @@ body.busy .status-dot, body:has(.sync-badge.pending, #save-settings:disabled) .s
 
 /* Mirror the existing form messages while the links are unavailable. */
 .download-bar:has(.disabled)::after {
+  flex-basis: 100%;
   color: var(--text-3);
   font: var(--type-body-sm);
   content: var(--download-reason, "Available after the house has been generated.");
