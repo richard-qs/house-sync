@@ -461,6 +461,15 @@ input,select{width:100%;min-width:0;border:1px solid #d4dfe0;border-radius:7px;p
 
 .change-table:has(.no-boq-changes) thead { display: none; }
 .change-table:has(.no-boq-changes) tfoot td { width: 1%; }
+#comparison-items td:first-child { overflow-wrap: anywhere; }
+#comparison-items td:is(:nth-child(2), :nth-child(3)) {
+  white-space: normal;
+  text-wrap: balance;
+}
+@media (max-width: 1279px) {
+  .change-cost-section thead th { white-space: nowrap; }
+  #comparison-items td:nth-child(n+4), #comparison-table-total { white-space: normal; }
+}
 #comparison-items .no-boq-changes {
   padding: var(--space-12);
   text-align: center;
