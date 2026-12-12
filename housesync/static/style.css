@@ -587,8 +587,13 @@ input,select{width:100%;min-width:0;border:1px solid #d4dfe0;border-radius:7px;p
 .surcharge-list { padding-left: 20px; font-size: var(--size-caption); color: var(--text-2); line-height: 1.7; }
 #repricing-result { margin-top: 12px; }
 #repricing-result > .table-scroll { margin-top: 12px; }
-.repricing-table td:last-child, .repricing-table th:last-child { text-align: left; white-space: normal; min-width: 200px; }
+.repricing-table :is(th, td):is(:first-child, :last-child) { min-width: 144px; }
+.repricing-table td:first-child { overflow-wrap: anywhere; }
+.repricing-table :is(th, td):last-child { text-align: left; white-space: normal; }
 .repricing-table td:last-child { white-space: pre-line; overflow-wrap: anywhere; }
+@media (max-width: 1279px) {
+  .repricing-table td:nth-child(n+2):nth-child(-n+5) { white-space: normal; }
+}
 .repricing-groups { min-width: 420px; margin-top: 8px; }
 .repricing-groups td:first-child, .repricing-groups th:first-child { min-width: 130px; }
 
