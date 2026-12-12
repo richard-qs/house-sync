@@ -738,6 +738,11 @@ b, strong, th, h1, h2, h3, h4, h5, h6 { font-weight: 600; }
 .quote-allowance-table th:nth-child(n+3):nth-child(-n+5) { text-align: right; }
 .purchasing-table th:last-child { text-align: left; }
 .boq-table td:nth-child(8) { text-wrap: balance; }
+.boq-table.data-table tfoot :is(th, td) {
+  border-top: 2px solid var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+}
 
 /* Keep dense schedules inside the workspace on smaller laptops. */
 @media (min-width: 741px) and (max-width: 1599px) {
