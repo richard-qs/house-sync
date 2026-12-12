@@ -111,7 +111,11 @@
   outline: 2px solid var(--focus);
 }
 .pe-canvas:focus:not(:focus-visible) { outline: none; }
-.pe-canvas.pe-pan-tool{cursor:grab}.pe-canvas.pe-pan-tool:active{cursor:grabbing}.pe-canvas.pe-add-tool{cursor:crosshair}.pe-canvas.pe-invalid{box-shadow:inset 0 0 0 2px #bc8168}.pe-wall{cursor:pointer}.pe-opening{cursor:grab}.pe-opening:active{cursor:grabbing}.pe-opening:focus-visible{outline:none;filter:drop-shadow(0 0 3px var(--focus))}.pe-resize-east{cursor:ew-resize}.pe-resize-north{cursor:ns-resize}.pe-resize-corner{cursor:nesw-resize}.pe-canvas-status{display:flex;align-items:center;gap:13px;padding:10px 15px;border-top:1px solid #e4ece3;background:#f4f8f2;font-size:var(--size-caption);color:var(--text-2);min-height:31px;flex-wrap:wrap}.pe-pointer{font-variant-numeric:tabular-nums;min-width:105px}.pe-canvas-status>span:last-child{margin-left:auto}.pe-legend{display:flex;align-items:center;gap:5px}.pe-legend i{display:block;width:13px;border-top:2px dashed #bd8b3e}.pe-feedback{font-size:var(--size-caption);line-height:1.65;color:var(--text-3);background:#fbfdf9;border-top:1px solid #e8eee4;padding:10px 15px;min-height:38px}
+/* Holding Space temporarily pans even while a placement tool is selected. */
+.pe-canvas.pe-add-tool { cursor: crosshair; }
+.pe-canvas.pe-pan-tool { cursor: grab; }
+.pe-canvas.pe-pan-tool:active { cursor: grabbing; }
+.pe-canvas.pe-invalid{box-shadow:inset 0 0 0 2px #bc8168}.pe-wall{cursor:pointer}.pe-opening{cursor:grab}.pe-opening:active{cursor:grabbing}.pe-opening:focus-visible{outline:none;filter:drop-shadow(0 0 3px var(--focus))}.pe-resize-east{cursor:ew-resize}.pe-resize-north{cursor:ns-resize}.pe-resize-corner{cursor:nesw-resize}.pe-canvas-status{display:flex;align-items:center;gap:13px;padding:10px 15px;border-top:1px solid #e4ece3;background:#f4f8f2;font-size:var(--size-caption);color:var(--text-2);min-height:31px;flex-wrap:wrap}.pe-pointer{font-variant-numeric:tabular-nums;min-width:105px}.pe-canvas-status>span:last-child{margin-left:auto}.pe-legend{display:flex;align-items:center;gap:5px}.pe-legend i{display:block;width:13px;border-top:2px dashed #bd8b3e}.pe-feedback{font-size:var(--size-caption);line-height:1.65;color:var(--text-3);background:#fbfdf9;border-top:1px solid #e8eee4;padding:10px 15px;min-height:38px}
 .pe-layout { background: var(--canvas); }
 .pe-inspector {
   margin: var(--space-12);
@@ -281,6 +285,7 @@
   paint-order: stroke fill;
 }
 
+.pe-canvas:is(.pe-pan-tool, .pe-add-tool) * { cursor: inherit; }
 .pe-canvas:not(.pe-pan-tool, .pe-add-tool) .pe-dimension {
   cursor: pointer;
   fill: var(--accent);
