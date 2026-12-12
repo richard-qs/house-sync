@@ -938,6 +938,13 @@ body.busy .status-dot, body:has(.sync-badge.pending, #save-settings:disabled) .s
 .metric small { font: var(--type-body-sm); color: var(--text-3); }
 .cost-metric > strong { color: var(--accent-strong); }
 
+#metric-openings { text-wrap: balance; }
+@media (min-width: 1100px) and (max-width: 1439px) {
+  .metrics-row {
+    grid-template-columns: repeat(2, minmax(0, 8fr)) minmax(0, 15fr) minmax(0, 13fr);
+  }
+  .metric { padding-inline: var(--space-12); }
+}
 @media (width < 1100px) {
   .metrics-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
