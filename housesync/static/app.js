@@ -493,7 +493,12 @@ function renderRates() {
   $('#refresh-rate-library').disabled = rateLibraryState.busy || state.busy;
   $('#refresh-rate-library').setAttribute('aria-busy', String(rateLibraryState.busy));
   $('#rate-library-difference').classList.toggle('is-loading', rateLibraryState.busy);
-  const body = $('#rate-library-body'); body.replaceChildren();
+  const body = $('#rate-library-body');
+  // Keep the active editor connected during refresh so even a partial decimal and caret survive.
+  let editing = document.activeElement?.closest('#rate-library-body tr');
+  if (editing) {
+    for (const row of [...body.rows]) if (row !== editing) row.remove();
+  } else body.replaceChildren();
   for (const row of Object.values(library?.rows || {})) {
     const tr = document.createElement('tr');
     tr.append(itemCodeCell(row.code));
@@ -502,6 +507,12 @@ function renderRates() {
     }
     if (Object.hasOwn(overrideFields, row.code)) {
       const key = row.code.toLowerCase().replaceAll('_', '-');
+      if (editing?.querySelector('input')?.id === 'rates-override-' + key) {
+        // Replace the library cells only. syncRatePanelOverrides updates the controls below.
+        [...tr.cells].forEach((cell, index) => editing.cells[index].replaceWith(cell));
+        editing = null;
+        continue;
+      }
       const overrideCell = document.createElement('td'); overrideCell.className = 'library-override-cell';
       const input = document.createElement('input'); input.id = 'rates-override-' + key; input.type = 'number'; input.min = '0'; input.max = '1000000'; input.step = 'any'; input.placeholder = 'Use library'; input.value = $(overrideFields[row.code]).value;
       input.setAttribute('aria-label', row.code + ' design override rate'); input.addEventListener('input', () => setRateOverrideValue(row.code, input.value));
@@ -510,8 +521,10 @@ function renderRates() {
       const resetCell = document.createElement('td');
       const button = document.createElement('button'); button.id = 'rates-reset-' + key; button.type = 'button'; button.className = 'reset-rate'; button.textContent = 'Use library'; button.setAttribute('aria-label', 'Reset ' + row.code + ' to library'); button.addEventListener('click', () => resetRateOverride(row.code)); resetCell.append(button); tr.append(resetCell);
     }
-    body.append(tr);
+    if (editing) editing.before(tr);
+    else body.append(tr);
   }
+  editing?.remove(); // The refreshed library no longer includes this row.
   syncRatePanelOverrides();
 }
 
