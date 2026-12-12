@@ -4,7 +4,13 @@
   "private": true,
   "description": "Local browser viewer for House Sync",
   "license": "MIT",
+  "scripts": {
+    "ui:shots": "node tools/ui-screenshots.mjs"
+  },
   "dependencies": {
     "three": "0.187.0"
+  },
+  "devDependencies": {
+    "playwright": "1.66.0"
   }
 }
