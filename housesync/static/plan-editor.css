@@ -136,7 +136,19 @@
 .pe-canvas-status > span:last-child { margin-left: auto; }
 .pe-legend { display: flex; align-items: center; gap: var(--space-4); }
 .pe-legend i { display: block; width: var(--space-16); border-top: 2px dashed #bd8b3e; }
-.pe-feedback{font-size:var(--size-caption);line-height:1.65;color:var(--text-3);background:#fbfdf9;border-top:1px solid #e8eee4;padding:10px 15px;min-height:38px}
+
+.pe-feedback {
+  order: -1;
+  min-height: 38px;
+  padding: 10px var(--space-16);
+  border-bottom: 1px solid var(--line);
+  font-size: var(--size-caption);
+  line-height: 1.65;
+  color: var(--text-2);
+  background: var(--surface);
+  overflow-wrap: anywhere;
+}
+
 .pe-layout { background: var(--canvas); }
 .pe-inspector {
   margin: var(--space-12);
