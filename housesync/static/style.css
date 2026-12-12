@@ -243,6 +243,7 @@ input,select{width:100%;min-width:0;border:1px solid #d4dfe0;border-radius:7px;p
   color: var(--text-2);
   font-variant-numeric: tabular-nums;
 }
+.spec-section p { text-wrap: balance; }
 .spec-section p + p { margin-top: var(--space-4); }
 .spec-section ul { margin: 0; padding-left: var(--space-16); }
 .spec-trade {
