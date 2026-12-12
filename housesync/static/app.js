@@ -1413,7 +1413,10 @@ planEditor = new PlanEditor($('#plan-editor'), {
   }),
   onChange(settings) { if (state.busy) return; fillForm(settings); setDirty(false); },
   onApply() { void buildHouse(); },
-  onReviewSaved() { showView('changes'); },
+  onReviewSaved() {
+    showView('changes');
+    $('#compare-before').focus();
+  },
 });
 planEditor.setDraft(settingsFromForm(), { resetHistory: true });
 initialFormLoading(true);
