@@ -767,6 +767,12 @@ b, strong, th, h1, h2, h3, h4, h5, h6 { font-weight: 600; }
 .rates-table th:nth-child(4), #brick-catalogue-products td:nth-child(5),
 #nsw-brick-catalogue th:nth-child(5),
 .quote-allowance-table th:nth-child(n+3):nth-child(-n+5) { text-align: right; }
+#rate-library-body td { padding-block: var(--space-8); }
+#rate-library-body td:nth-child(8) {
+  font: var(--type-caption);
+  color: var(--text-3);
+  overflow-wrap: anywhere;
+}
 .purchasing-table th:last-child { text-align: left; }
 .boq-table tbody tr:not(.table-total) td:nth-child(2),
 .purchasing-table td p { overflow-wrap: anywhere; }
