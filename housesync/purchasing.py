@@ -25,6 +25,7 @@ TEAL = colors.HexColor("#1B6D65")
 PALE = colors.HexColor("#EAF3F7")
 GREY = colors.HexColor("#586973")
 LINE = colors.HexColor("#C9D9DE")
+HEADING_SIZE = 10.5
 CODE = re.compile(r"[A-Z][A-Z0-9_]{0,79}")
 REVISION = re.compile(r"[A-Za-z0-9][A-Za-z0-9_-]{0,95}")
 ORDER_STATUSES = frozenset({"draft", "issued", "accepted"})
@@ -179,6 +180,30 @@ def reprice_purchase_orders(saved: dict, repriced: dict, order_statuses: dict | 
     }
 
 
+class _OrderHeading(Flowable):
+    """Keep the draft status and order type together on the title line."""
+
+    def __init__(self, variation: bool):
+        super().__init__()
+        self.title = "PURCHASE ORDER VARIATION" if variation else "PURCHASE ORDER"
+        self.height = 25
+        self.spaceAfter = 5
+
+    def draw(self) -> None:
+        pdf: Canvas = self.canv
+        pdf.setFillColor(colors.HexColor("#FCF1DB"))
+        pdf.roundRect(0, 1, 56, 23, 6, fill=1, stroke=0)
+        heading = pdf.beginText(10, 9)
+        heading.setFillColor(colors.HexColor("#864B13"))
+        heading.setFont("Helvetica-Bold", 10)
+        heading.textOut("DRAFT ")
+        heading.setTextOrigin(66, 5)
+        heading.setFillColor(INK)
+        heading.setFont("Helvetica-Bold", 21)
+        heading.textOut(self.title)
+        pdf.drawText(heading)
+
+
 class _OrderFields(Flowable):
     """A single-page block of editable buyer-supplied commercial particulars."""
 
@@ -192,7 +217,7 @@ class _OrderFields(Flowable):
         pdf.setStrokeColor(LINE)
         pdf.line(0, self.height, self.width, self.height)
         pdf.setFillColor(TEAL)
-        pdf.setFont("Helvetica-Bold", 11)
+        pdf.setFont("Helvetica-Bold", HEADING_SIZE)
         pdf.drawString(0, self.height - 17, "Order particulars - complete before issue")
         y = self.height - 36
 
@@ -203,7 +228,7 @@ class _OrderFields(Flowable):
             for index, (name, label, multiline) in enumerate(fields):
                 x = index * (width + gutter)
                 pdf.setFillColor(INK)
-                pdf.setFont("Helvetica", 8)
+                pdf.setFont("Helvetica", 9)
                 pdf.drawString(x, y, label)
                 form.textfield(name=name, tooltip=label, x=x, y=y - height - 5, width=width, height=height,
                                value="", relative=True, fontName="Helvetica", fontSize=9, textColor=colors.black,
@@ -253,8 +278,7 @@ def purchase_order_pdf(result: dict, code: str, *, repricing: dict | None = None
         raise ValueError("Saved rate library metadata must be an object")
 
     styles = {
-        "title": ParagraphStyle("POTitle", fontName="Helvetica-Bold", fontSize=21, leading=25, textColor=INK, spaceAfter=5),
-        "heading": ParagraphStyle("POHeading", fontName="Helvetica-Bold", fontSize=10.5, leading=14, textColor=TEAL, spaceBefore=6, spaceAfter=4),
+        "heading": ParagraphStyle("POHeading", fontName="Helvetica-Bold", fontSize=HEADING_SIZE, leading=14, textColor=TEAL, spaceBefore=6, spaceAfter=4),
         "body": ParagraphStyle("POBody", fontName="Helvetica", fontSize=9, leading=12, textColor=INK, spaceAfter=4),
         "small": ParagraphStyle("POSmall", fontName="Helvetica", fontSize=7.5, leading=10, textColor=GREY, spaceAfter=4),
         "header": ParagraphStyle("POHeader", fontName="Helvetica-Bold", fontSize=8, leading=10, textColor=colors.white),
@@ -266,8 +290,7 @@ def purchase_order_pdf(result: dict, code: str, *, repricing: dict | None = None
     if result.get("partitions") and row.get("group_name"):
         description = f"{row['group_name']} — {description}"
     width = A4[0] - 72
-    subject = "DRAFT PURCHASE ORDER VARIATION" if variation else "DRAFT PURCHASE ORDER"
-    story: list[Any] = [paragraph(subject, "title"),
+    story: list[Any] = [_OrderHeading(variation),
                         paragraph("Saved BOQ reference - pending commercial completion and approval", "small"),
                         paragraph(f"Project: {settings.get('project_name') or 'Not recorded'}"),
                         paragraph(f"Reference: {reference} | Saved design revision: {revision}", "small"),
