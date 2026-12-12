@@ -334,6 +334,29 @@ label:not(.custom-swatch, .btn), .pe-options label { font-size: var(--size-capti
 input, select, textarea { font-weight: 400; }
 b, strong, th, h1, h2, h3, h4, h5, h6 { font-weight: 600; }
 
+.fine-print {
+  margin-top: var(--space-16);
+  border-top: 1px solid var(--line);
+}
+.fine-print > summary {
+  padding-block: var(--space-8);
+  color: var(--accent);
+  font: var(--type-body-sm);
+  font-weight: 500;
+  cursor: pointer;
+}
+.fine-print > summary:hover { text-decoration: underline; }
+.fine-print > p {
+  max-width: 90ch;
+  margin: var(--space-8) 0 0;
+  padding: 0;
+  border: 0;
+  font-size: var(--size-body-sm);
+  line-height: 1.5;
+  color: var(--text-2);
+  overflow-wrap: anywhere;
+}
+
 /* Shared schedule styling; each schedule retains its own column layout. */
 .table-scroll:has(> .data-table) { max-block-size: 48vh; }
 .data-table {
