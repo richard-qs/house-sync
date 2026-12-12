@@ -84,6 +84,14 @@ input,select{width:100%;min-width:0;border:1px solid #d4dfe0;border-radius:7px;p
 }
 .sync-badge{font-size:var(--size-caption);padding:6px 9px;border-radius:5px;background:#e9f2ed;color:var(--text-2);white-space:nowrap}.view-tabs{display:flex;gap:24px;border-bottom:1px solid var(--line);margin-bottom:18px;overflow-x:auto;white-space:nowrap}.view-panel{border:1px solid var(--line);border-radius:11px;background:#fff;box-shadow:var(--shadow);overflow:hidden}.model-panel{height:clamp(340px,46vh,570px);position:relative;background:linear-gradient(135deg,#f7faf8,#eaf1ee)}#viewport{width:100%;height:100%;position:absolute;inset:0}#viewport canvas{display:block;width:100%;height:100%;touch-action:none}
 .model-panel { isolation: isolate; }
+
+@media (hover: hover) {
+  .model-panel:has(canvas:hover) .viewport-hint {
+    background: var(--accent-soft);
+    color: var(--accent-strong);
+    border-color: var(--accent);
+  }
+}
 .viewport-toolbar {
   position: absolute;
   inset: var(--space-16) var(--space-16) auto;
@@ -883,6 +891,7 @@ body.busy .status-dot, body:has(.sync-badge.pending, #save-settings:disabled) .s
   border-radius: 50%;
 }
 @media (prefers-reduced-motion: no-preference) {
+  .viewport-hint,
   :is(button, .btn, .download-link):not(:disabled, [aria-disabled="true"], .disabled, :has(input:disabled)) {
     transition-property: background-color, border-color, color;
     transition-duration: 150ms;

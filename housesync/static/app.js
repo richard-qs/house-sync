@@ -1175,6 +1175,7 @@ function initializeViewer() {
     const grid = new THREE.GridHelper(150, 150, 0xc5d4cc, 0xdbe5df); grid.rotation.x = Math.PI / 2; grid.position.z = -.20; grid.material.transparent = true; grid.material.opacity = .28; viewer.scene.add(grid);
     const ground = new THREE.Mesh(new THREE.PlaneGeometry(160, 160), new THREE.ShadowMaterial({ opacity: .12 })); ground.position.z = -.17; ground.receiveShadow = true; viewer.scene.add(ground);
     viewer.controls = new OrbitControls(viewer.camera, viewer.renderer.domElement);
+    viewer.controls.cursorStyle = 'grab';
     viewer.controls.enableDamping = true; viewer.controls.dampingFactor = .08; viewer.controls.maxPolarAngle = Math.PI / 2 - .02;
     viewer.controls.minDistance = 2; viewer.controls.maxDistance = 160;
     const resize = () => { const width = viewport.clientWidth, height = viewport.clientHeight; if (width && height) { viewer.renderer.setSize(width, height); viewer.camera.aspect = width / height; viewer.camera.updateProjectionMatrix(); } };
