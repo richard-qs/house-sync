@@ -374,6 +374,15 @@ input,select{width:100%;min-width:0;border:1px solid #d4dfe0;border-radius:7px;p
   color: var(--accent-strong);
 }
 
+.change-table:has(.no-boq-changes) thead { display: none; }
+.change-table:has(.no-boq-changes) tfoot td { width: 1%; }
+#comparison-items .no-boq-changes {
+  padding: var(--space-12);
+  text-align: center;
+  background: var(--surface-2);
+  border-bottom: 0;
+}
+
 #quote-no-allowances:not([hidden]) + .table-scroll {
   display: none;
 }
