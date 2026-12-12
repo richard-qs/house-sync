@@ -841,6 +841,29 @@ input::placeholder, textarea::placeholder { color: var(--text-3); opacity: 1; }
   border-radius: 50%;
 }
 .paint-swatch.active::after { position: absolute; width: 16px; }
+.paint-presets:not(:has(.paint-swatch.active)) .custom-swatch {
+  border: 1px solid var(--line-strong);
+
+  & input {
+    inset: 0;
+    opacity: 1;
+    appearance: none;
+    border: 0;
+    padding: 0;
+  }
+  & input::-webkit-color-swatch-wrapper { padding: 0; }
+  & input::-webkit-color-swatch { border: 0; }
+  & input::-moz-color-swatch { border: 0; }
+  & span {
+    position: relative;
+    width: 16px;
+    line-height: 16px;
+    text-align: center;
+    background: var(--surface);
+    color: var(--accent-strong);
+    border-radius: 50%;
+  }
+}
 
 .brand-icon { flex: none; color: var(--accent-strong); }
 .badge {
