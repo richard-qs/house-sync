@@ -389,7 +389,13 @@ export class PlanEditor {
   keyDown(event) {
     if (event.target.closest('input,select,textarea,[contenteditable="true"]')) return;
     if (event.code === 'Space') { if (event.target.closest('button,a')) return; event.preventDefault(); this.spaceDown = true; this.renderControls(); return; }
-    if (event.key === 'Escape') { event.preventDefault(); this.cancelGesture(); this.measurement = null; this.partitionStart = null; this.partitionPreview = null; this.tool = 'select'; this.renderControls(); this.renderCanvas(); return; }
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      // An active drag has its own cancellation message.
+      if (this.tool !== 'select' && !this.busy && !this.gesture) this.feedback.textContent = TOOL_HINTS.select;
+      this.cancelGesture(); this.measurement = null; this.partitionStart = null; this.partitionPreview = null;
+      this.tool = 'select'; this.renderControls(); this.renderCanvas(); return;
+    }
     if (this.busy || !this.draft) return;
     if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'z') { event.preventDefault(); this.action(event.shiftKey ? 'redo' : 'undo'); return; }
     if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'y') { event.preventDefault(); this.action('redo'); return; }
