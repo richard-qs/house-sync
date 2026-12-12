@@ -264,7 +264,17 @@ input,select{width:100%;min-width:0;border:1px solid #d4dfe0;border-radius:7px;p
 
 .cost-effects { border-bottom: 1px solid var(--line); }
 .cost-effects[open] { padding-bottom: var(--space-12); }
-.cost-effects p{font-size:var(--size-caption);line-height:1.7;color:var(--text-3);margin:10px 0}.cost-effects>div{display:flex;gap:20px;flex-wrap:wrap;font-size:var(--size-caption);color:var(--text-3)}.cost-effects strong{font-weight:600;margin-left:6px;color:var(--text-2)}.change-report-downloads{display:flex;align-items:center;justify-content:space-between;gap:16px;border:1px solid #dce8db;border-radius:7px;padding:15px 17px;background:#f5f9f2;margin-top:23px}.change-report-downloads>div:first-child{display:flex;flex-direction:column;gap:6px}.change-report-downloads strong{font-size:var(--size-caption);font-weight:600;color:var(--text-2)}.change-report-downloads span{font-size:var(--size-caption);color:var(--text-3)}.change-report-downloads .download-links{gap:18px}.comparison-notes{font-size:var(--size-caption);line-height:1.7;color:var(--text-3);padding-left:15px;margin:16px 0 0}.comparison-basis{font-size:var(--size-caption);color:var(--text-3);line-height:1.8;margin-top:19px;padding-top:15px;border-top:1px solid #e6ece3}
+.cost-effects p{font-size:var(--size-caption);line-height:1.7;color:var(--text-3);margin:10px 0}.cost-effects>div{display:flex;gap:20px;flex-wrap:wrap;font-size:var(--size-caption);color:var(--text-3)}.cost-effects strong{font-weight:600;margin-left:6px;color:var(--text-2)}.change-report-downloads{display:flex;align-items:center;justify-content:space-between;gap:16px;border:1px solid #dce8db;border-radius:7px;padding:15px 17px;background:#f5f9f2;margin-top:23px}.change-report-downloads>div:first-child{display:flex;flex-direction:column;gap:6px}.change-report-downloads strong{font-size:var(--size-caption);font-weight:600;color:var(--text-2)}.change-report-downloads span{font-size:var(--size-caption);color:var(--text-3)}
+.change-report-downloads .download-links {
+  flex-wrap: wrap;
+  gap: var(--space-4) var(--space-16);
+}
+.change-report-downloads .download-link {
+  min-height: 36px;
+  font: var(--type-body-sm);
+  font-weight: 500;
+}
+.comparison-notes{font-size:var(--size-caption);line-height:1.7;color:var(--text-3);padding-left:15px;margin:16px 0 0}.comparison-basis{font-size:var(--size-caption);color:var(--text-3);line-height:1.8;margin-top:19px;padding-top:15px;border-top:1px solid #e6ece3}
 @media(max-width:1200px){.comparison-controls{grid-template-columns:minmax(0,1fr) 16px minmax(0,1fr)}.compare-button{grid-column:1/-1;justify-self:end}.comparison-metrics strong{font-size:19px}.comparison-metrics>div{padding:15px 12px}.comparison-credits{gap:10px}.comparison-credits>span:last-child{width:100%;margin-left:0}.change-table-heading{align-items:flex-start;flex-direction:column;gap:0}.change-table-heading>span{margin:-5px 0 11px}.change-report-downloads{flex-direction:column;align-items:flex-start;gap:14px}}
 @media(max-width:740px){.comparison-controls{padding:12px;gap:9px}.comparison-controls select{font-size:var(--size-body)}.comparison-metrics{grid-template-columns:1fr 1fr}.comparison-metrics>div:nth-child(2){border-right:0}.comparison-metrics>div:last-child{grid-column:1/-1;border-top:1px solid #e4ebe5}.comparison-metrics strong{font-size:21px}.snapshot-label{display:none}.change-report-downloads{padding:14px}.cost-effects>div{flex-direction:column;gap:8px}.comparison-credits{margin-bottom:20px}.change-summary li{font-size:var(--size-caption)}}
 
@@ -550,7 +560,6 @@ input,select{width:100%;min-width:0;border:1px solid #d4dfe0;border-radius:7px;p
 .repricing-table td:last-child { white-space: pre-line; overflow-wrap: anywhere; }
 .repricing-groups { min-width: 420px; margin-top: 8px; }
 .repricing-groups td:first-child, .repricing-groups th:first-child { min-width: 130px; }
-#repricing-result .download-links { flex-wrap: wrap; }
 
 /* Draft purchase orders from the displayed saved BOQ */
 .purchasing-summary{display:flex;align-items:center;flex-wrap:wrap;gap:10px 18px;font-size:var(--size-caption);color:var(--text-2);margin-bottom:12px}.purchasing-summary strong{font-weight:600;color:#4a6b57}.purchasing-instructions{font-size:var(--size-caption);line-height:1.8;color:var(--text-3);margin:14px 0 20px}.purchasing-empty{font-size:var(--size-caption);line-height:1.7;background:#f4f8f0;color:var(--text-3);padding:14px;border-radius:5px;margin:16px 0}.purchasing-table{min-width:780px}.purchasing-table th,.purchasing-table td{text-align:right;font-variant-numeric:tabular-nums}.purchasing-table th:first-child,.purchasing-table td:first-child{text-align:left;min-width:230px;max-width:420px}.purchasing-table td:not(:first-child){white-space:nowrap}.purchasing-table td:first-child strong{color:#476a53;font-size:var(--size-body-sm)}
@@ -585,6 +594,7 @@ input,select{width:100%;min-width:0;border:1px solid #d4dfe0;border-radius:7px;p
   font: var(--type-body-sm);
   font-weight: 500;
 }
+.change-report-downloads .download-link[href],
 .purchasing-table .download-link[href],
 #nsw-brick-catalogue a[href] {
   color: var(--accent);
