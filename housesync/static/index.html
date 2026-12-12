@@ -25,105 +25,118 @@
   </header>
   <main class="app-layout">
     <aside class="sidebar">
-      <div class="sidebar-heading"><span class="eyebrow">YOUR PROJECT</span><h1>Make it your home.</h1><p>Edit from the plan. Keep every output in step.</p></div>
       <form id="house-form">
-        <label class="field">Project name<input id="project-name" name="project_name" maxlength="120" value="My first house" required></label>
-        <div class="section-heading"><h2>Dimensions</h2><span>metres</span></div>
-        <div class="field-grid">
-          <label class="field">Internal length<div class="input-unit"><input id="length" type="number" min="3" max="30" step="0.001" value="10" required><span>m</span></div></label>
-          <label class="field">Internal width<div class="input-unit"><input id="width" type="number" min="3" max="30" step="0.001" value="8" required><span>m</span></div></label>
-          <label class="field">Wall height<div class="input-unit"><input id="height" type="number" min="2.4" max="5" step="0.001" value="3" required><span>m</span></div></label>
-          <label class="field">Wall thickness<div class="input-unit"><input id="thickness" type="number" min="0.1" max="0.5" step="0.001" value="0.2" required><span>m</span></div></label>
+        <div class="sidebar-fields">
+          <div class="sidebar-heading"><span class="eyebrow">YOUR PROJECT</span><h1>Make it your home.</h1><p>Edit from the plan. Keep every output in step.</p></div>
+          <details class="field-section" open>
+            <summary>Shell and dimensions</summary>
+            <label class="field">Project name<input id="project-name" name="project_name" maxlength="120" value="My first house" required></label>
+            <div class="section-heading"><h2>Dimensions</h2><span>metres</span></div>
+            <div class="field-grid">
+              <label class="field">Internal length<div class="input-unit"><input id="length" type="number" min="3" max="30" step="0.001" value="10" required><span>m</span></div></label>
+              <label class="field">Internal width<div class="input-unit"><input id="width" type="number" min="3" max="30" step="0.001" value="8" required><span>m</span></div></label>
+              <label class="field">Wall height<div class="input-unit"><input id="height" type="number" min="2.4" max="5" step="0.001" value="3" required><span>m</span></div></label>
+              <label class="field">Wall thickness<div class="input-unit"><input id="thickness" type="number" min="0.1" max="0.5" step="0.001" value="0.2" required><span>m</span></div></label>
+            </div>
+            <p class="field-note">Shell dimensions are clear inside the exterior walls. Partitions reduce individual room areas.</p>
+          </details>
+          <details class="field-section" open>
+            <summary>Finishes</summary>
+            <div class="section-heading"><h2>External brick leaf</h2><span>outside</span></div>
+            <label class="field">External finish<select id="exterior-kind"><option value="facebrick">Exposed facebrick</option><option value="rendered_paint">Render and paint</option></select></label>
+            <div class="paint-presets" data-side="outside" role="group" aria-label="External colour presets">
+              <button class="paint-swatch btn btn-tertiary" type="button" data-colour="#AD684F" data-name="Terracotta facebrick" aria-label="Terracotta" title="Terracotta" aria-pressed="false" style="--swatch:#AD684F"></button>
+              <button class="paint-swatch btn btn-tertiary" type="button" data-colour="#C99480" data-name="Rose" aria-label="Rose" title="Rose" aria-pressed="false" style="--swatch:#C99480"></button>
+              <button class="paint-swatch btn btn-tertiary" type="button" data-colour="#D5BD99" data-name="Sandstone" aria-label="Sandstone" title="Sandstone" aria-pressed="false" style="--swatch:#D5BD99"></button>
+              <button class="paint-swatch btn btn-tertiary" type="button" data-colour="#795746" data-name="Umber" aria-label="Umber" title="Umber" aria-pressed="false" style="--swatch:#795746"></button>
+              <button class="paint-swatch btn btn-tertiary" type="button" data-colour="#575656" data-name="Charcoal" aria-label="Charcoal" title="Charcoal" aria-pressed="false" style="--swatch:#575656"></button>
+              <label class="custom-swatch" title="Choose external colour"><input id="exterior-hex" type="color" value="#ad684f" aria-label="Custom external colour"><span aria-hidden="true">+</span></label>
+            </div>
+            <label class="field">External finish description<input id="exterior-name" list="brick-product-names" maxlength="80" value="Terracotta facebrick" required></label>
+            <datalist id="brick-product-names"></datalist>
+            <p class="field-note" id="brick-catalogue-note">The NSW brick names come from the Rates catalogue. Choose a preview colour separately.</p>
+            <div class="section-heading"><h2>Internal brick leaf</h2><span>room side</span></div>
+            <label class="field">Internal finish<select id="inner-leaf-finish"><option value="plaster_paint">Plaster and paint</option><option value="bare_brick">Bare brick, ready for finishes</option></select></label>
+            <div id="bare-brick-controls" hidden>
+              <label class="field">Bare brick colour<input id="inner-brick-hex" type="color" value="#b88465"></label>
+              <p class="field-note">Plaster and paint are omitted from the inner brick leaf. Internal partitions keep their room finishes.</p>
+            </div>
+            <div id="interior-paint-controls">
+            <div class="paint-presets" data-side="inside" role="group" aria-label="Internal paint colour presets">
+              <button class="paint-swatch active btn btn-tertiary" type="button" data-colour="#ADD8E6" data-name="Light blue" title="Light blue" aria-label="Light blue" aria-pressed="true" style="--swatch:#ADD8E6"></button>
+              <button class="paint-swatch btn btn-tertiary" type="button" data-colour="#F3EDE0" data-name="Warm white" title="Warm white" aria-label="Warm white" aria-pressed="false" style="--swatch:#F3EDE0"></button>
+              <button class="paint-swatch btn btn-tertiary" type="button" data-colour="#A7B5A1" data-name="Sage green" title="Sage green" aria-label="Sage green" aria-pressed="false" style="--swatch:#A7B5A1"></button>
+              <button class="paint-swatch btn btn-tertiary" type="button" data-colour="#D5B1A0" data-name="Soft terracotta" title="Soft terracotta" aria-label="Soft terracotta" aria-pressed="false" style="--swatch:#D5B1A0"></button>
+              <button class="paint-swatch btn btn-tertiary" type="button" data-colour="#B6BCC3" data-name="Cool grey" title="Cool grey" aria-label="Cool grey" aria-pressed="false" style="--swatch:#B6BCC3"></button>
+              <label class="custom-swatch" title="Choose custom colour"><input id="paint-hex" type="color" value="#add8e6" aria-label="Custom paint colour"><span aria-hidden="true">+</span></label>
+            </div>
+            <label class="field">Internal paint description<input id="paint-colour" maxlength="80" value="Light blue" required></label>
+            </div>
+            <label class="field" id="paint-coats-field">Paint coats<input id="paint-coats" type="number" min="1" max="10" step="1" value="2" required></label>
+            <p class="field-note" id="paint-coats-note">The coat count applies to all painted faces.</p>
+          </details>
+          <details class="field-section">
+            <summary>Pricing</summary>
+            <details class="rate-details">
+              <summary>Rate overrides <span>blank = library</span></summary>
+              <p class="field-note">The shared CSV supplies rates. Enter an optional design override below, or choose Use library to reset one item. Zero is an explicit override.</p>
+              <label class="field">Design currency<select id="currency"><option selected>AUD</option><option>SGD</option><option>MYR</option><option>USD</option><option>GBP</option></select></label>
+              <p class="field-note">No currency conversion. A design in a different currency from the library needs an override for every item, including doors and windows separately.</p>
+              <div class="override-item"><div class="rate-field"><label for="override-floor">Floor slab / m2</label><input id="override-floor" type="number" min="0" max="1000000" step="any" value="" placeholder="Use library" aria-describedby="library-rate-floor"><button id="reset-floor" type="button" class="reset-rate btn btn-secondary" data-reset-override="FLOOR" disabled>Use library</button></div><p id="library-rate-floor" class="override-library">Library not loaded.</p></div>
+              <div class="override-item"><div class="rate-field"><label for="override-wall">Wall construction / m3</label><input id="override-wall" type="number" min="0" max="1000000" step="any" value="" placeholder="Use library" aria-describedby="library-rate-wall"><button id="reset-wall" type="button" class="reset-rate btn btn-secondary" data-reset-override="WALL" disabled>Use library</button></div><p id="library-rate-wall" class="override-library">Library not loaded.</p></div>
+              <div class="override-item"><div class="rate-field"><label for="override-roof">Roof / m2</label><input id="override-roof" type="number" min="0" max="1000000" step="any" value="" placeholder="Use library" aria-describedby="library-rate-roof"><button id="reset-roof" type="button" class="reset-rate btn btn-secondary" data-reset-override="ROOF" disabled>Use library</button></div><p id="library-rate-roof" class="override-library">Library not loaded.</p></div>
+              <div class="override-item"><div class="rate-field"><label for="override-paint">Paint per coat / m2</label><input id="override-paint" type="number" min="0" max="1000000" step="any" value="" placeholder="Use library" aria-describedby="library-rate-paint"><button id="reset-paint" type="button" class="reset-rate btn btn-secondary" data-reset-override="PAINT" disabled>Use library</button></div><p id="library-rate-paint" class="override-library">Library not loaded.</p></div>
+              <div class="override-item"><div class="rate-field"><label for="override-door">Doors / each</label><input id="override-door" type="number" min="0" max="1000000" step="any" value="" placeholder="Use library" aria-describedby="library-rate-door"><button id="reset-door" type="button" class="reset-rate btn btn-secondary" data-reset-override="DOOR" disabled>Use library</button></div><p id="library-rate-door" class="override-library">Library not loaded.</p></div>
+              <div class="override-item"><div class="rate-field"><label for="override-window">Windows / each</label><input id="override-window" type="number" min="0" max="1000000" step="any" value="" placeholder="Use library" aria-describedby="library-rate-window"><button id="reset-window" type="button" class="reset-rate btn btn-secondary" data-reset-override="WINDOW" disabled>Use library</button></div><p id="library-rate-window" class="override-library">Library not loaded.</p></div>
+              <div class="override-item"><div class="rate-field"><label for="override-floor-finish">Floor finish / m2</label><input id="override-floor-finish" type="number" min="0" max="1000000" step="any" value="" placeholder="Use library" aria-describedby="library-rate-floor-finish"><button id="reset-floor-finish" type="button" class="reset-rate btn btn-secondary" data-reset-override="FLOOR_FINISH" disabled>Use library</button></div><p id="library-rate-floor-finish" class="override-library">Library not loaded.</p></div>
+              <div class="override-item"><div class="rate-field"><label for="override-ceiling">Ceiling / m2</label><input id="override-ceiling" type="number" min="0" max="1000000" step="any" value="" placeholder="Use library" aria-describedby="library-rate-ceiling"><button id="reset-ceiling" type="button" class="reset-rate btn btn-secondary" data-reset-override="CEILING" disabled>Use library</button></div><p id="library-rate-ceiling" class="override-library">Library not loaded.</p></div>
+              <div class="override-item"><div class="rate-field"><label for="override-skirting">Skirting / m</label><input id="override-skirting" type="number" min="0" max="1000000" step="any" value="" placeholder="Use library" aria-describedby="library-rate-skirting"><button id="reset-skirting" type="button" class="reset-rate btn btn-secondary" data-reset-override="SKIRTING" disabled>Use library</button></div><p id="library-rate-skirting" class="override-library">Library not loaded.</p></div>
+              <div class="override-item"><div class="rate-field"><label for="override-internal-plaster">Internal plaster/render / m2</label><input id="override-internal-plaster" type="number" min="0" max="1000000" step="any" value="" placeholder="Use library" aria-describedby="library-rate-internal-plaster"><button id="reset-internal-plaster" type="button" class="reset-rate btn btn-secondary" data-reset-override="INTERNAL_PLASTER" disabled>Use library</button></div><p id="library-rate-internal-plaster" class="override-library">Library not loaded.</p></div>
+              <div class="override-item"><div class="rate-field"><label for="override-external-render">External render / m2</label><input id="override-external-render" type="number" min="0" max="1000000" step="any" value="" placeholder="Use library" aria-describedby="library-rate-external-render"><button id="reset-external-render" type="button" class="reset-rate btn btn-secondary" data-reset-override="EXTERNAL_RENDER" disabled>Use library</button></div><p id="library-rate-external-render" class="override-library">Library not loaded.</p></div>
+              <label class="field">Override source<input id="rate-source" maxlength="240" value="Illustrative AUD rates, not a tender estimate; no supplier quotes" required></label>
+              <label class="field">Override date<input id="rate-date" type="date" value="2026-11-17" required></label>
+            </details>
+            <details class="rate-details">
+              <summary>Item wastage <span>% of net quantity</span></summary>
+              <p class="field-note">Gross = net x (1 + wastage / 100). All amounts price the gross quantity. Paint defaults to 0% because coats are counted separately.</p>
+              <div class="rate-field"><label for="wastage-floor">Floor slab / %</label><input id="wastage-floor" type="number" min="0" max="100" step="any" value="0" required></div>
+              <div class="rate-field"><label for="wastage-wall">Walls / %</label><input id="wastage-wall" type="number" min="0" max="100" step="any" value="0" required></div>
+              <div class="rate-field"><label for="wastage-roof">Roof / %</label><input id="wastage-roof" type="number" min="0" max="100" step="any" value="0" required></div>
+              <div class="rate-field"><label for="wastage-paint">Paint / %</label><input id="wastage-paint" type="number" min="0" max="100" step="any" value="0" required></div>
+              <div class="rate-field"><label for="wastage-door">Doors / %</label><input id="wastage-door" type="number" min="0" max="100" step="any" value="0" required></div>
+              <div class="rate-field"><label for="wastage-window">Windows / %</label><input id="wastage-window" type="number" min="0" max="100" step="any" value="0" required></div>
+              <div class="rate-field"><label for="wastage-floor-finish">Floor finish / %</label><input id="wastage-floor-finish" type="number" min="0" max="100" step="any" value="10" required></div>
+              <div class="rate-field"><label for="wastage-ceiling">Ceiling / %</label><input id="wastage-ceiling" type="number" min="0" max="100" step="any" value="5" required></div>
+              <div class="rate-field"><label for="wastage-skirting">Skirting / %</label><input id="wastage-skirting" type="number" min="0" max="100" step="any" value="10" required></div>
+              <div class="rate-field"><label for="wastage-internal-plaster">Internal plaster/render / %</label><input id="wastage-internal-plaster" type="number" min="0" max="100" step="any" value="5" required></div>
+              <div class="rate-field"><label for="wastage-external-render">External render / %</label><input id="wastage-external-render" type="number" min="0" max="100" step="any" value="5" required></div>
+            </details>
+            <details class="rate-details quote-pricing-editor">
+              <summary>Variation quote pricing <span>revision B</span></summary>
+              <p class="field-note">Save these settings in the new house revision, then compare A to B. The client quote uses B's saved pricing.</p>
+              <label class="field">Builder name<input id="builder-name" maxlength="120" value=""></label>
+              <label class="field">Combined overhead and margin (%)<input id="quote-markup" type="number" min="0" max="1000" step="any" value="20" required></label>
+              <p class="field-note">A markup on cost, combining overhead and margin.</p>
+              <label class="field">Administration fee (AUD)<input id="quote-admin" type="number" min="0" max="1000000" step="0.01" value="0" required></label>
+              <label class="field">GST (%)<input id="quote-gst" type="number" value="10" readonly aria-readonly="true"></label>
+              <label class="field">Credit treatment<select id="quote-credit-treatment"><option value="at_cost">Credit at cost</option><option value="including_margin">Credit including margin</option></select></label>
+              <label class="field">Quote validity (days)<input id="quote-validity" type="number" min="1" max="365" step="1" value="14" required></label>
+              <label class="field">Plain-English client description<textarea id="client-description" rows="3" maxlength="2000" placeholder="Optional description of the requested change"></textarea></label>
+              <div class="allowance-heading"><strong>PC / PS allowances</strong><div><button id="add-pc-allowance" type="button" class="text-button btn btn-tertiary">Add PC</button><button id="add-ps-allowance" type="button" class="text-button btn btn-tertiary">Add PS</button></div></div>
+              <p class="field-note">Separate prime cost and provisional sum lines. Enter only the allowance and note actually agreed for this revision.</p>
+              <p id="allowances-empty" class="field-note">No PC or PS allowances.</p>
+              <div id="quote-allowances"></div>
+            </details>
+          </details>
+          <div class="settings-actions"><button id="save-settings" class="text-button btn btn-tertiary" type="button" disabled>Save design JSON ↓</button><label class="text-button import-label btn btn-tertiary">Open design JSON ↑<input id="load-settings" type="file" accept=".json,application/json"></label></div>
+          <div class="sidebar-footnote"><span class="tiny-house" aria-hidden="true">⌂</span><p>A simple, single-storey concept.<br>Powered by homespec.</p></div>
         </div>
-        <p class="field-note">Shell dimensions are clear inside the exterior walls. Partitions reduce individual room areas.</p>
-        <div class="section-heading"><h2>External brick leaf</h2><span>outside</span></div>
-        <label class="field">External finish<select id="exterior-kind"><option value="facebrick">Exposed facebrick</option><option value="rendered_paint">Render and paint</option></select></label>
-        <div class="paint-presets" data-side="outside" role="group" aria-label="External colour presets">
-          <button class="paint-swatch btn btn-tertiary" type="button" data-colour="#AD684F" data-name="Terracotta facebrick" aria-label="Terracotta" title="Terracotta" aria-pressed="false" style="--swatch:#AD684F"></button>
-          <button class="paint-swatch btn btn-tertiary" type="button" data-colour="#C99480" data-name="Rose" aria-label="Rose" title="Rose" aria-pressed="false" style="--swatch:#C99480"></button>
-          <button class="paint-swatch btn btn-tertiary" type="button" data-colour="#D5BD99" data-name="Sandstone" aria-label="Sandstone" title="Sandstone" aria-pressed="false" style="--swatch:#D5BD99"></button>
-          <button class="paint-swatch btn btn-tertiary" type="button" data-colour="#795746" data-name="Umber" aria-label="Umber" title="Umber" aria-pressed="false" style="--swatch:#795746"></button>
-          <button class="paint-swatch btn btn-tertiary" type="button" data-colour="#575656" data-name="Charcoal" aria-label="Charcoal" title="Charcoal" aria-pressed="false" style="--swatch:#575656"></button>
-          <label class="custom-swatch" title="Choose external colour"><input id="exterior-hex" type="color" value="#ad684f" aria-label="Custom external colour"><span aria-hidden="true">+</span></label>
+        <div class="sidebar-action">
+          <button id="build-button" type="submit" class="primary-button btn btn-primary"><span class="button-icon" aria-hidden="true">↻</span><span id="build-label">Update house &amp; documents</span></button>
+          <p id="form-status" class="form-status" aria-live="polite">Loading your house…</p>
+          <p id="error-message" class="error-message" role="alert" hidden></p>
         </div>
-        <label class="field">External finish description<input id="exterior-name" list="brick-product-names" maxlength="80" value="Terracotta facebrick" required></label>
-        <datalist id="brick-product-names"></datalist>
-        <p class="field-note" id="brick-catalogue-note">The NSW brick names come from the Rates catalogue. Choose a preview colour separately.</p>
-        <div class="section-heading"><h2>Internal brick leaf</h2><span>room side</span></div>
-        <label class="field">Internal finish<select id="inner-leaf-finish"><option value="plaster_paint">Plaster and paint</option><option value="bare_brick">Bare brick, ready for finishes</option></select></label>
-        <div id="bare-brick-controls" hidden>
-          <label class="field">Bare brick colour<input id="inner-brick-hex" type="color" value="#b88465"></label>
-          <p class="field-note">Plaster and paint are omitted from the inner brick leaf. Internal partitions keep their room finishes.</p>
-        </div>
-        <div id="interior-paint-controls">
-        <div class="paint-presets" data-side="inside" role="group" aria-label="Internal paint colour presets">
-          <button class="paint-swatch active btn btn-tertiary" type="button" data-colour="#ADD8E6" data-name="Light blue" title="Light blue" aria-label="Light blue" aria-pressed="true" style="--swatch:#ADD8E6"></button>
-          <button class="paint-swatch btn btn-tertiary" type="button" data-colour="#F3EDE0" data-name="Warm white" title="Warm white" aria-label="Warm white" aria-pressed="false" style="--swatch:#F3EDE0"></button>
-          <button class="paint-swatch btn btn-tertiary" type="button" data-colour="#A7B5A1" data-name="Sage green" title="Sage green" aria-label="Sage green" aria-pressed="false" style="--swatch:#A7B5A1"></button>
-          <button class="paint-swatch btn btn-tertiary" type="button" data-colour="#D5B1A0" data-name="Soft terracotta" title="Soft terracotta" aria-label="Soft terracotta" aria-pressed="false" style="--swatch:#D5B1A0"></button>
-          <button class="paint-swatch btn btn-tertiary" type="button" data-colour="#B6BCC3" data-name="Cool grey" title="Cool grey" aria-label="Cool grey" aria-pressed="false" style="--swatch:#B6BCC3"></button>
-          <label class="custom-swatch" title="Choose custom colour"><input id="paint-hex" type="color" value="#add8e6" aria-label="Custom paint colour"><span aria-hidden="true">+</span></label>
-        </div>
-        <label class="field">Internal paint description<input id="paint-colour" maxlength="80" value="Light blue" required></label>
-        </div>
-        <label class="field" id="paint-coats-field">Paint coats<input id="paint-coats" type="number" min="1" max="10" step="1" value="2" required></label>
-        <p class="field-note" id="paint-coats-note">The coat count applies to all painted faces.</p>
-        <details class="rate-details">
-          <summary>Rate overrides <span>blank = library</span></summary>
-          <p class="field-note">The shared CSV supplies rates. Enter an optional design override below, or choose Use library to reset one item. Zero is an explicit override.</p>
-          <label class="field">Design currency<select id="currency"><option selected>AUD</option><option>SGD</option><option>MYR</option><option>USD</option><option>GBP</option></select></label>
-          <p class="field-note">No currency conversion. A design in a different currency from the library needs an override for every item, including doors and windows separately.</p>
-          <div class="override-item"><div class="rate-field"><label for="override-floor">Floor slab / m2</label><input id="override-floor" type="number" min="0" max="1000000" step="any" value="" placeholder="Use library" aria-describedby="library-rate-floor"><button id="reset-floor" type="button" class="reset-rate btn btn-secondary" data-reset-override="FLOOR" disabled>Use library</button></div><p id="library-rate-floor" class="override-library">Library not loaded.</p></div>
-          <div class="override-item"><div class="rate-field"><label for="override-wall">Wall construction / m3</label><input id="override-wall" type="number" min="0" max="1000000" step="any" value="" placeholder="Use library" aria-describedby="library-rate-wall"><button id="reset-wall" type="button" class="reset-rate btn btn-secondary" data-reset-override="WALL" disabled>Use library</button></div><p id="library-rate-wall" class="override-library">Library not loaded.</p></div>
-          <div class="override-item"><div class="rate-field"><label for="override-roof">Roof / m2</label><input id="override-roof" type="number" min="0" max="1000000" step="any" value="" placeholder="Use library" aria-describedby="library-rate-roof"><button id="reset-roof" type="button" class="reset-rate btn btn-secondary" data-reset-override="ROOF" disabled>Use library</button></div><p id="library-rate-roof" class="override-library">Library not loaded.</p></div>
-          <div class="override-item"><div class="rate-field"><label for="override-paint">Paint per coat / m2</label><input id="override-paint" type="number" min="0" max="1000000" step="any" value="" placeholder="Use library" aria-describedby="library-rate-paint"><button id="reset-paint" type="button" class="reset-rate btn btn-secondary" data-reset-override="PAINT" disabled>Use library</button></div><p id="library-rate-paint" class="override-library">Library not loaded.</p></div>
-          <div class="override-item"><div class="rate-field"><label for="override-door">Doors / each</label><input id="override-door" type="number" min="0" max="1000000" step="any" value="" placeholder="Use library" aria-describedby="library-rate-door"><button id="reset-door" type="button" class="reset-rate btn btn-secondary" data-reset-override="DOOR" disabled>Use library</button></div><p id="library-rate-door" class="override-library">Library not loaded.</p></div>
-          <div class="override-item"><div class="rate-field"><label for="override-window">Windows / each</label><input id="override-window" type="number" min="0" max="1000000" step="any" value="" placeholder="Use library" aria-describedby="library-rate-window"><button id="reset-window" type="button" class="reset-rate btn btn-secondary" data-reset-override="WINDOW" disabled>Use library</button></div><p id="library-rate-window" class="override-library">Library not loaded.</p></div>
-          <div class="override-item"><div class="rate-field"><label for="override-floor-finish">Floor finish / m2</label><input id="override-floor-finish" type="number" min="0" max="1000000" step="any" value="" placeholder="Use library" aria-describedby="library-rate-floor-finish"><button id="reset-floor-finish" type="button" class="reset-rate btn btn-secondary" data-reset-override="FLOOR_FINISH" disabled>Use library</button></div><p id="library-rate-floor-finish" class="override-library">Library not loaded.</p></div>
-          <div class="override-item"><div class="rate-field"><label for="override-ceiling">Ceiling / m2</label><input id="override-ceiling" type="number" min="0" max="1000000" step="any" value="" placeholder="Use library" aria-describedby="library-rate-ceiling"><button id="reset-ceiling" type="button" class="reset-rate btn btn-secondary" data-reset-override="CEILING" disabled>Use library</button></div><p id="library-rate-ceiling" class="override-library">Library not loaded.</p></div>
-          <div class="override-item"><div class="rate-field"><label for="override-skirting">Skirting / m</label><input id="override-skirting" type="number" min="0" max="1000000" step="any" value="" placeholder="Use library" aria-describedby="library-rate-skirting"><button id="reset-skirting" type="button" class="reset-rate btn btn-secondary" data-reset-override="SKIRTING" disabled>Use library</button></div><p id="library-rate-skirting" class="override-library">Library not loaded.</p></div>
-          <div class="override-item"><div class="rate-field"><label for="override-internal-plaster">Internal plaster/render / m2</label><input id="override-internal-plaster" type="number" min="0" max="1000000" step="any" value="" placeholder="Use library" aria-describedby="library-rate-internal-plaster"><button id="reset-internal-plaster" type="button" class="reset-rate btn btn-secondary" data-reset-override="INTERNAL_PLASTER" disabled>Use library</button></div><p id="library-rate-internal-plaster" class="override-library">Library not loaded.</p></div>
-          <div class="override-item"><div class="rate-field"><label for="override-external-render">External render / m2</label><input id="override-external-render" type="number" min="0" max="1000000" step="any" value="" placeholder="Use library" aria-describedby="library-rate-external-render"><button id="reset-external-render" type="button" class="reset-rate btn btn-secondary" data-reset-override="EXTERNAL_RENDER" disabled>Use library</button></div><p id="library-rate-external-render" class="override-library">Library not loaded.</p></div>
-          <label class="field">Override source<input id="rate-source" maxlength="240" value="Illustrative AUD rates, not a tender estimate; no supplier quotes" required></label>
-          <label class="field">Override date<input id="rate-date" type="date" value="2026-11-17" required></label>
-        </details>
-        <details class="rate-details">
-          <summary>Item wastage <span>% of net quantity</span></summary>
-          <p class="field-note">Gross = net x (1 + wastage / 100). All amounts price the gross quantity. Paint defaults to 0% because coats are counted separately.</p>
-          <div class="rate-field"><label for="wastage-floor">Floor slab / %</label><input id="wastage-floor" type="number" min="0" max="100" step="any" value="0" required></div>
-          <div class="rate-field"><label for="wastage-wall">Walls / %</label><input id="wastage-wall" type="number" min="0" max="100" step="any" value="0" required></div>
-          <div class="rate-field"><label for="wastage-roof">Roof / %</label><input id="wastage-roof" type="number" min="0" max="100" step="any" value="0" required></div>
-          <div class="rate-field"><label for="wastage-paint">Paint / %</label><input id="wastage-paint" type="number" min="0" max="100" step="any" value="0" required></div>
-          <div class="rate-field"><label for="wastage-door">Doors / %</label><input id="wastage-door" type="number" min="0" max="100" step="any" value="0" required></div>
-          <div class="rate-field"><label for="wastage-window">Windows / %</label><input id="wastage-window" type="number" min="0" max="100" step="any" value="0" required></div>
-          <div class="rate-field"><label for="wastage-floor-finish">Floor finish / %</label><input id="wastage-floor-finish" type="number" min="0" max="100" step="any" value="10" required></div>
-          <div class="rate-field"><label for="wastage-ceiling">Ceiling / %</label><input id="wastage-ceiling" type="number" min="0" max="100" step="any" value="5" required></div>
-          <div class="rate-field"><label for="wastage-skirting">Skirting / %</label><input id="wastage-skirting" type="number" min="0" max="100" step="any" value="10" required></div>
-          <div class="rate-field"><label for="wastage-internal-plaster">Internal plaster/render / %</label><input id="wastage-internal-plaster" type="number" min="0" max="100" step="any" value="5" required></div>
-          <div class="rate-field"><label for="wastage-external-render">External render / %</label><input id="wastage-external-render" type="number" min="0" max="100" step="any" value="5" required></div>
-        </details>
-        <details class="rate-details quote-pricing-editor">
-          <summary>Variation quote pricing <span>revision B</span></summary>
-          <p class="field-note">Save these settings in the new house revision, then compare A to B. The client quote uses B's saved pricing.</p>
-          <label class="field">Builder name<input id="builder-name" maxlength="120" value=""></label>
-          <label class="field">Combined overhead and margin (%)<input id="quote-markup" type="number" min="0" max="1000" step="any" value="20" required></label>
-          <p class="field-note">A markup on cost, combining overhead and margin.</p>
-          <label class="field">Administration fee (AUD)<input id="quote-admin" type="number" min="0" max="1000000" step="0.01" value="0" required></label>
-          <label class="field">GST (%)<input id="quote-gst" type="number" value="10" readonly aria-readonly="true"></label>
-          <label class="field">Credit treatment<select id="quote-credit-treatment"><option value="at_cost">Credit at cost</option><option value="including_margin">Credit including margin</option></select></label>
-          <label class="field">Quote validity (days)<input id="quote-validity" type="number" min="1" max="365" step="1" value="14" required></label>
-          <label class="field">Plain-English client description<textarea id="client-description" rows="3" maxlength="2000" placeholder="Optional description of the requested change"></textarea></label>
-          <div class="allowance-heading"><strong>PC / PS allowances</strong><div><button id="add-pc-allowance" type="button" class="text-button btn btn-tertiary">Add PC</button><button id="add-ps-allowance" type="button" class="text-button btn btn-tertiary">Add PS</button></div></div>
-          <p class="field-note">Separate prime cost and provisional sum lines. Enter only the allowance and note actually agreed for this revision.</p>
-          <p id="allowances-empty" class="field-note">No PC or PS allowances.</p>
-          <div id="quote-allowances"></div>
-        </details>
-        <button id="build-button" type="submit" class="primary-button btn btn-primary"><span class="button-icon" aria-hidden="true">↻</span><span id="build-label">Update house &amp; documents</span></button>
-        <p id="form-status" class="form-status" aria-live="polite">Loading your house…</p>
-        <p id="error-message" class="error-message" role="alert" hidden></p>
       </form>
-      <div class="settings-actions"><button id="save-settings" class="text-button btn btn-tertiary" type="button" disabled>Save design JSON ↓</button><label class="text-button import-label btn btn-tertiary">Open design JSON ↑<input id="load-settings" type="file" accept=".json,application/json"></label></div>
-      <div class="sidebar-footnote"><span class="tiny-house" aria-hidden="true">⌂</span><p>A simple, single-storey concept.<br>Powered by homespec.</p></div>
     </aside>
     <section class="workspace" aria-label="House design workspace">
       <div class="workspace-heading"><div><span class="eyebrow">DESIGN WORKSPACE</span><h2 id="project-title">My first house</h2></div><span id="sync-status" class="sync-badge">Building your first design</span></div>
