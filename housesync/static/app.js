@@ -532,8 +532,10 @@ function renderRates() {
 function rememberButtonFocus(selector) {
   const button = document.activeElement;
   const hadFocus = button?.matches(selector + ':focus-visible');
-  return () => {
-    if (hadFocus && document.activeElement === document.body) button.focus({ preventScroll: true });
+  return (fallback = null) => {
+    if (!hadFocus || document.activeElement !== document.body) return;
+    const target = button.disabled && fallback ? fallback : button;
+    target.focus({ preventScroll: true });
   };
 }
 
@@ -1042,6 +1044,7 @@ async function repriceSavedRevision(event) {
   const asAt = $('#repricing-date').value;
   const before = $('#repricing-before').value;
   if (!revision || !asAt || repricing.busy || repricing.savingOrder || repricing.savingSurcharge) return;
+  const restoreFocus = rememberButtonFocus('#repricing-submit');
   clearRepriceResult('Applying dated rates and preparing draft purchase orders…');
   const request = repricing.request;
   repricing.busy = true;
@@ -1061,6 +1064,7 @@ async function repriceSavedRevision(event) {
     if (request === repricing.request) {
       repricing.busy = false;
       setRepriceButton();
+      restoreFocus();
     }
   }
 }
@@ -1118,6 +1122,7 @@ async function saveSurcharge(event) {
     type: $('#surcharge-type').value, amount: Number($('#surcharge-amount').value), component: $('#surcharge-component').value,
     scope: { type: scopeType, ...(scopeType === 'library' ? {} : { values }) },
   };
+  const restoreFocus = rememberButtonFocus('#surcharge-submit');
   repricing.savingSurcharge = true;
   $('#surcharge-submit').disabled = true;
   setRepriceButton();
@@ -1135,6 +1140,7 @@ async function saveSurcharge(event) {
     repricing.savingSurcharge = false;
     $('#surcharge-submit').disabled = false;
     setRepriceButton();
+    restoreFocus();
   }
 }
 
@@ -1193,6 +1199,7 @@ async function saveOrderStatus(event) {
   const status = $('#repricing-order-status').value;
   if (!revision || !code || repricing.savingOrder) return;
   const request = ++repricing.orderRequest;
+  const restoreFocus = rememberButtonFocus('#repricing-order-submit');
   repricing.savingOrder = true;
   $('#repricing-order-code').disabled = true;
   repriceError('#repricing-order-error');
@@ -1211,6 +1218,8 @@ async function saveOrderStatus(event) {
     $('#repricing-order-code').disabled = false;
     syncOrderStatus(false);
     setRepriceButton();
+    // Saving successfully leaves the submit button disabled until the status changes.
+    if (request === repricing.orderRequest) restoreFocus($('#repricing-order-status'));
   }
 }
 
