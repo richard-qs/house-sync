@@ -1235,7 +1235,8 @@ function initializeViewer() {
     const sun = new THREE.DirectionalLight(0xfff7e7, 3.1);
     sun.position.set(-9, -13, 19); sun.castShadow = true;
     sun.shadow.mapSize.set(2048, 2048); sun.shadow.camera.left = -40; sun.shadow.camera.right = 40; sun.shadow.camera.top = 40; sun.shadow.camera.bottom = -40;
-    sun.shadow.normalBias = .025; viewer.scene.add(sun);
+    // Keep flat wall finishes free of self-shadow stripes at this shadow map resolution.
+    sun.shadow.normalBias = .05; viewer.scene.add(sun);
     const fill = new THREE.DirectionalLight(0xc8e6ee, 1.25); fill.position.set(12, 8, 10); viewer.scene.add(fill);
     const grid = new THREE.GridHelper(150, 150, 0xc5d4cc, 0xdbe5df); grid.rotation.x = Math.PI / 2; grid.position.z = -.20; grid.material.transparent = true; grid.material.opacity = .28; viewer.scene.add(grid);
     const ground = new THREE.Mesh(new THREE.PlaneGeometry(160, 160), new THREE.ShadowMaterial({ opacity: .12 })); ground.position.z = -.17; ground.receiveShadow = true; viewer.scene.add(ground);
