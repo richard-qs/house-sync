@@ -633,7 +633,8 @@ function renderSpec(result, draft = null) {
   }
   for (const row of result.boq || []) if (trades.has(row.rate_code || row.code)) {
     const trade = (row.rate_code || row.code).replaceAll('_', ' ').toLowerCase();
-    section(row.group_name ? row.group_name + ' · ' + trade : trade, [row.description, `Net ${number(row.net_quantity, 3)} ${row.unit}; wastage ${number(row.wastage_percent)}%; gross ${number(row.gross_quantity, 3)} ${row.unit}.`]);
+    const detail = section(row.group_name ? row.group_name + ' · ' + trade : trade, [row.description, `Net ${number(row.net_quantity, 3)} ${row.unit}; wastage ${number(row.wastage_percent)}%; gross ${number(row.gross_quantity, 3)} ${row.unit}.`]);
+    detail.classList.add('spec-trade');
   }
   section('04 · Quantities & pricing', [result.measurement_rule || 'Quantities are derived from the compiled house geometry. Paint excludes openings and reveals.', `BOQ values use saved unit rates in ${settings.currency}, with each item recording its rate source and effective date. The subtotal covers only modelled scope. All issued files should retain design revision ${result.revision}.`]);
 }
