@@ -218,6 +218,24 @@ input,select{width:100%;min-width:0;border:1px solid #d4dfe0;border-radius:7px;p
 .library-override-cell{min-width:130px}.library-override-cell input{font-size:var(--size-body);max-width:145px;padding:7px}.library-override-currency{display:block;font-size:var(--size-caption);color:var(--text-3);margin-top:5px}.rates-table th:last-child,.rates-table td:last-child{white-space:nowrap}.rate-effect-split{margin-top:12px}
 
 /* Variation quote settings and allowances */
+.quote-pricing-editor .field:has(> input[readonly]) {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: var(--space-12);
+  border-radius: var(--radius-control);
+  background: var(--surface-2);
+}
+.quote-pricing-editor input[readonly] {
+  appearance: textfield;
+  width: 6ch;
+  text-align: right;
+  padding-inline: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text-2);
+}
+
 .field textarea {
   width: 100%;
   min-width: 0;
