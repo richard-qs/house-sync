@@ -427,6 +427,24 @@ input,select{width:100%;min-width:0;border:1px solid #d4dfe0;border-radius:7px;p
   #repricing-form .field:first-child { grid-column: auto; grid-row: span 3; }
   #repricing-submit { grid-row: 2; }
 }
+@media (min-width: 1024px) {
+  .surcharge-controls {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-16);
+  }
+  .surcharge-controls .field { min-width: 0; gap: var(--space-4); }
+  .surcharge-controls :is(input, select) { height: 44px; }
+  .surcharge-controls .compare-button {
+    grid-column: -2 / -1;
+    justify-self: end;
+    margin-bottom: var(--space-4);
+  }
+}
+@media (min-width: 1600px) {
+  .surcharge-controls { grid-template-columns: minmax(0, 1.5fr) repeat(4, minmax(0, 1fr)); }
+  #surcharge-values-field { grid-column: span 2; }
+}
 .repricing-panel .comparison-status { margin: 10px 0; }
 .repricing-panel .comparison-status:empty, .surcharge-list:empty { display: none; }
 .repricing-details { border-top: 1px solid var(--line); padding: 10px 0; }
