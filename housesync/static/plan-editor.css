@@ -173,3 +173,25 @@
   vector-effect: non-scaling-stroke;
   paint-order: stroke fill;
 }
+
+@media (min-width: 741px) and (max-width: 1279px) {
+  /* Keep both dimension labels inside the drawing when the inspector would crowd it. */
+  .pe-layout { grid-template-columns: minmax(0, 1fr); }
+  .pe-drawing { min-height: 580px; }
+  .pe-canvas { contain: size; }
+  .pe-inspector { max-height: none; padding: var(--space-16); }
+  .pe-property-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-16);
+  }
+  .pe-property-form > :is(h4, h5, .pe-small-note, .pe-field-grid, .pe-centre-check) {
+    grid-column: 1 / -1;
+  }
+  .pe-field-grid {
+    grid-template-columns: repeat(auto-fit, minmax(108px, 1fr));
+  }
+  .pe-field-grid > :last-child:nth-child(odd) { grid-column: auto; }
+  .pe-inspector h5 { margin-top: var(--space-4); }
+  .pe-inspector .pe-property-apply, .pe-inspector .pe-remove { margin-top: 0; }
+}

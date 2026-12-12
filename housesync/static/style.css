@@ -294,15 +294,21 @@ b, strong, th, h1, h2, h3, h4, h5, h6 { font-weight: 600; }
 .purchasing-table th:last-child { text-align: left; }
 
 /* Keep dense schedules inside the workspace on smaller laptops. */
-@media (min-width: 1100px) and (max-width: 1500px) {
+@media (min-width: 741px) and (max-width: 1599px) {
   .boq-table :is(th, td), .rates-table :is(th, td) {
     padding-inline: 6px;
   }
   .boq-table th:nth-child(n+3), .boq-table td:nth-child(8) { white-space: normal; }
-  .boq-table td:nth-child(2), .boq-table td:nth-child(8),
-  .rates-table td:nth-child(2), .rates-table td:nth-child(6), .rates-table td:nth-child(8),
-  .library-override-cell { min-width: 0; }
-  .boq-table td:first-child, .rates-table td:first-child { overflow-wrap: anywhere; }
+  .boq-table td:nth-child(8) { min-width: 90px; }
+  .boq-table td:nth-child(2),
+  .rates-table td:nth-child(2), .rates-table td:nth-child(6) { min-width: 0; }
+  .boq-table td:first-child, .rates-table td:first-child {
+    min-width: 84px;
+    overflow-wrap: anywhere;
+  }
+  .rates-table td:nth-child(8) { min-width: 140px; }
+  .library-override-cell { min-width: 116px; }
+  .rates-table .reset-rate { padding-inline: var(--space-8); }
 }
 
 input::placeholder, textarea::placeholder { color: var(--text-3); opacity: 1; }
@@ -444,15 +450,19 @@ body.busy .status-dot, body:has(.sync-badge.pending, #save-settings:disabled) .s
 .sidebar-action .form-status { margin: var(--space-8) 0 0; }
 
 @media (min-width: 741px) {
+  html { scroll-padding-top: 56px; }
+  .app-header { position: sticky; top: 0; z-index: 2; }
   .sidebar {
     position: sticky;
-    top: 0;
+    top: 56px;
     align-self: start;
     height: calc(100dvh - 56px);
   }
   #house-form { height: 100%; display: flex; flex-direction: column; }
   .sidebar-fields { flex: 1; min-height: 0; overflow-y: auto; }
   .sidebar-action { flex: none; }
+  .document-heading > .btn { flex-shrink: 0; }
+  .document-panel:has(> .table-scroll) { max-height: none; }
 }
 
 .metrics-row {
@@ -626,4 +636,21 @@ body:has(#error-message:not([hidden])) .workspace {
 }
 body.busy .download-bar {
   --download-reason: "Building geometry and generating your document set…";
+}
+
+@media (min-width: 741px) and (max-width: 1199px) {
+  .workspace { padding-inline: var(--space-16); }
+  .view-tabs { gap: 2px; }
+  .view-tabs .view-tab { padding-inline: 6px; }
+  .document-panel { padding: var(--space-16); }
+  .document-panel .data-table :is(th, td) { padding-inline: var(--space-4); }
+  .purchasing-table, .change-table, .quote-allowance-table, .rates-table { min-width: 0; }
+  .rates-table td:first-child { min-width: 62px; }
+  .rates-table td:nth-child(7) { white-space: normal; }
+  .rates-table td:nth-child(8), .library-override-cell { min-width: 104px; }
+  .library-override-cell input, .rates-table .reset-rate { padding-inline: var(--space-4); }
+  .rates-table .reset-rate { min-width: 54px; white-space: normal; }
+  .purchasing-table td:last-child { white-space: normal; }
+  .purchasing-table .download-link { min-width: 92px; }
+  .change-table th { white-space: normal; }
 }
