@@ -550,8 +550,7 @@ input,select{width:100%;min-width:0;border:1px solid #d4dfe0;border-radius:7px;p
 }
 .repricing-panel .comparison-status { margin: 10px 0; }
 .repricing-panel .comparison-status:empty, .surcharge-list:empty { display: none; }
-.repricing-details { border-top: 1px solid var(--line); padding: 10px 0; }
-.repricing-details summary { cursor: pointer; font-size: var(--size-caption); font-weight: 600; color: #496f5a; }
+.repricing-details[open] { padding-bottom: var(--space-8); }
 .repricing-details .field-note { margin: 8px 0; }
 .surcharge-list { padding-left: 20px; font-size: var(--size-caption); color: var(--text-2); line-height: 1.7; }
 #repricing-result { margin-top: 12px; }
@@ -626,8 +625,8 @@ details:not([open]):has(:user-invalid) > summary {
 b, strong, th, h1, h2, h3, h4, h5, h6 { font-weight: 600; }
 
 
-.fine-print, .cost-effects, .spec-sheet details {
-  margin-top: var(--space-16);
+.fine-print, .cost-effects, .spec-sheet details { margin-top: var(--space-16); }
+.fine-print, .cost-effects, .spec-sheet details, .repricing-details {
   border-top: 1px solid var(--line);
 
   & > summary {
@@ -997,9 +996,16 @@ body.busy .status-dot, body:has(.sync-badge.pending, #save-settings:disabled) .s
   color: var(--text);
   font: var(--type-heading-sm);
 }
-.change-step > summary { cursor: pointer; }
+.change-step > summary {
+  margin: calc(-1 * var(--space-16));
+  padding: var(--space-16);
+  border-radius: inherit;
+  cursor: pointer;
+}
+.change-step > summary:focus-visible { outline-offset: -4px; }
+.change-step > summary:hover h4 { color: var(--accent); }
 .change-step > summary h4 { display: inline; margin: 0; }
-.change-step[open] > summary { margin-bottom: var(--space-16); }
+.change-step[open] > summary { margin-bottom: 0; }
 .change-step > :is(.comparison-controls, .client-quote-export) {
   padding: 0;
   border: 0;
