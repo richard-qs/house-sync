@@ -877,6 +877,17 @@ input::placeholder, textarea::placeholder { color: var(--text-3); opacity: 1; }
   color: var(--accent);
   border-bottom-color: var(--accent);
 }
+@media (forced-colors: active) {
+  /* Forced colours make the transparent tab borders visible and remove the pressed tool fill. */
+  .view-tabs .view-tab {
+    border-bottom: 0;
+    padding-bottom: 2px;
+  }
+  .view-tab[aria-selected="true"], .pe-tools [aria-pressed="true"] {
+    text-decoration: underline 2px;
+    text-underline-offset: var(--space-4);
+  }
+}
 .tab-group-start { position: relative; margin-inline-start: var(--space-12); }
 .tab-group-start::before {
   content: "";
