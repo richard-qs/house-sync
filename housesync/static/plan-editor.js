@@ -427,7 +427,9 @@ export class PlanEditor {
 
   renderInspector() {
     if (!this.draft) return;
-    const form = this.inspector; form.replaceChildren();
+    const form = this.inspector;
+    const restoreSelectorFocus = form.querySelector('select') === document.activeElement;
+    form.replaceChildren();
     const header = htmlNode('h4', '', 'Plan properties'); form.append(header);
     const selection = htmlNode('label', 'pe-field', 'Selected element'); const select = document.createElement('select'); select.setAttribute('aria-label', 'Selected plan element');
     const empty = new Option('House geometry', ''); select.append(empty);
@@ -495,6 +497,8 @@ export class PlanEditor {
     if (this.selected?.kind === 'partition') { const remove = htmlNode('button', 'pe-remove', 'Remove partition and hosted openings'); remove.type = 'button'; remove.addEventListener('click', () => this.deletePartition()); form.append(remove); }
     if (this.selected?.kind === 'opening') { const remove = htmlNode('button', 'pe-remove', 'Remove opening'); remove.type = 'button'; remove.addEventListener('click', () => this.deleteOpening()); form.append(remove); }
     this.renderControls();
+    // The element picker is rebuilt along with the selected element's fields.
+    if (restoreSelectorFocus) select.focus({ preventScroll: true });
   }
 
   numberField(name, label, value, min, max) {
