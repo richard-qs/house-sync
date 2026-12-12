@@ -1223,6 +1223,21 @@ async function buildHouse(event) {
   }
 }
 
+const modelEdges = { color: 0x485e55, opacity: .18 };
+const selectedWallEdges = { color: 0x123f3d, opacity: 1 };
+
+function highlightModelPart(part, selected) {
+  part.material.emissive.set(selected ? 0x143d36 : 0x000000);
+  if (part.userData.kind !== 'wall') return;
+
+  // Keep the outline visible on its own wall while retaining occlusion by nearer objects.
+  part.material.polygonOffset = selected;
+  part.material.polygonOffsetFactor = selected ? 1 : 0;
+  part.material.polygonOffsetUnits = selected ? 1 : 0;
+  const edges = part.children.find(child => child.isLineSegments);
+  edges.material.setValues(selected ? selectedWallEdges : modelEdges);
+}
+
 function initializeViewer() {
   const viewport = $('#viewport');
   try {
@@ -1262,10 +1277,10 @@ function initializeViewer() {
       const rect = viewport.getBoundingClientRect();
       const ray = new THREE.Raycaster(); ray.setFromCamera(new THREE.Vector2((event.clientX - rect.left) / rect.width * 2 - 1, -(event.clientY - rect.top) / rect.height * 2 + 1), viewer.camera);
       const hit = ray.intersectObjects(viewer.parts.filter(part => part.visible), false)[0];
-      if (viewer.selected) viewer.selected.material.emissive.set(0x000000);
+      if (viewer.selected) highlightModelPart(viewer.selected, false);
       viewer.selected = hit?.object || null;
       viewer.selectedFace = hit?.faceIndex;
-      if (viewer.selected) viewer.selected.material.emissive.set(0x143d36);
+      if (viewer.selected) highlightModelPart(viewer.selected, true);
       describeSelectedElement(settingsFromForm());
     });
     resetCamera();
@@ -1391,7 +1406,7 @@ function renderModel(mesh) {
     else if (item.kind === 'wall' && (item.internal || item.partition_id)) Object.assign(part.userData, { partition: true, savedColour: item.colour });
     if (isRoom) part.position.z = .003;
     part.castShadow = !isGlass && !isRoom; part.receiveShadow = true;
-    const edges = new THREE.LineSegments(new THREE.EdgesGeometry(geometry, 35), new THREE.LineBasicMaterial({ color: 0x485e55, transparent: true, opacity: .18 })); part.add(edges);
+    const edges = new THREE.LineSegments(new THREE.EdgesGeometry(geometry, 35), new THREE.LineBasicMaterial({ ...modelEdges, transparent: true })); part.add(edges);
     viewer.parts.push(part); viewer.group.add(part);
   }
   viewer.scene.add(viewer.group);
