@@ -851,6 +851,28 @@ body.busy .status-dot, body:has(.sync-badge.pending, #save-settings:disabled) .s
   background: transparent;
 }
 .change-step > :is(.client-quote-export, .variation-export) { margin-bottom: 0; }
+@media (min-width: 900px) and (max-width: 1499px) {
+  .comparison-controls {
+    grid-template-columns: minmax(0, 1fr) 20px auto;
+    grid-template-areas: "before arrow action" "after arrow action";
+    align-items: center;
+    row-gap: var(--space-8);
+  }
+  .comparison-controls .field {
+    display: grid;
+    grid-template-columns: 80px minmax(0, 1fr);
+    align-items: center;
+  }
+  .comparison-controls .field:first-child { grid-area: before; }
+  .comparison-controls .field:last-of-type { grid-area: after; }
+  .comparison-arrow { grid-area: arrow; }
+  #compare-button { grid-area: action; }
+  @media (max-width: 1151px) {
+    .comparison-controls {
+      grid-template-areas: "before before before" "after after after" ". arrow action";
+    }
+  }
+}
 .change-step > .client-quote-summary {
   padding: var(--space-16) 0 0;
   margin: var(--space-16) 0 0;
