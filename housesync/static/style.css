@@ -1119,7 +1119,16 @@ body.busy .status-dot, body:has(.sync-badge.pending, #save-settings:disabled) .s
 }
 
 @media (min-width: 741px) {
-  html { scroll-padding-top: 56px; }
+  html {
+    --workspace-inset: calc(56px + 40px + 1px); /* Header, tabs and divider. */
+    scroll-padding-top: var(--workspace-inset);
+  }
+  .view-tabs {
+    position: sticky;
+    top: 56px;
+    z-index: 2;
+    background: var(--canvas);
+  }
   .app-header { position: sticky; top: 0; z-index: 2; }
   .sidebar {
     position: sticky;
@@ -1214,7 +1223,7 @@ body.busy .status-dot, body:has(.sync-badge.pending, #save-settings:disabled) .s
   #panel-drawings { overflow: clip; }
   #panel-drawings:not(:has(#drawing-status.empty-state)) .document-heading {
     position: sticky;
-    top: 56px; /* Below the app header. */
+    top: var(--workspace-inset);
     z-index: 1;
     margin-block: calc(-1 * var(--space-8)) var(--space-8);
     padding-block: var(--space-8);

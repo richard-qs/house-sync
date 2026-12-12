@@ -1461,6 +1461,10 @@ document.querySelectorAll('.paint-swatch').forEach(button => button.addEventList
   updateSwatches(); setDirty();
 }));
 function showView(name) {
+  // Reset before the next panel loads so a late drawing cannot anchor the page at its footer.
+  if ($('#panel-' + name).hidden && window.scrollY && getComputedStyle($('.view-tabs')).position === 'sticky') {
+    window.scrollTo(0, 0);
+  }
   document.querySelectorAll('.view-tab').forEach(tab => { const active = tab.dataset.panel === name; tab.classList.toggle('active', active); tab.setAttribute('aria-selected', String(active)); });
   document.querySelectorAll('.view-panel').forEach(panel => { panel.hidden = panel.id !== 'panel-' + name; });
   if (name === 'plan') planEditor?.focus();
