@@ -776,6 +776,11 @@ b, strong, th, h1, h2, h3, h4, h5, h6 { font-weight: 600; }
 .purchasing-table th:last-child { text-align: left; }
 .boq-table tbody tr:not(.table-total) td:nth-child(2),
 .purchasing-table td p { overflow-wrap: anywhere; }
+.boq-table:has(.empty-state) {
+  & thead { display: none; }
+  & #boq-total { width: 1%; min-width: 0; }
+}
+#panel-boq:has(.empty-state:not(.is-loading)) { min-height: 0; }
 .boq-table td:nth-child(8) { text-wrap: balance; }
 .boq-table .has-rate-override td:is(:nth-child(7), :nth-child(8)) {
   background: var(--accent-soft);
