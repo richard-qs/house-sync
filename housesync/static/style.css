@@ -697,8 +697,12 @@ b, strong, th, h1, h2, h3, h4, h5, h6 { font-weight: 600; }
   .boq-table td:nth-child(8) { min-width: 90px; }
   .boq-table td:nth-child(2),
   .rates-table td:nth-child(2), .rates-table td:nth-child(6) { min-width: 0; }
+  .item-code-part {
+    display: inline-block;
+    max-width: 100%;
+  }
   .boq-table td:first-child, .rates-table td:first-child {
-    min-width: 84px;
+    min-width: 88px;
     overflow-wrap: anywhere;
   }
   .rates-table td:nth-child(8) { min-width: 140px; }
@@ -1090,7 +1094,10 @@ body.busy .download-bar {
   .document-panel { padding: var(--space-16); }
   .document-panel .data-table :is(th, td) { padding-inline: var(--space-4); }
   .purchasing-table, .change-table, .quote-allowance-table, .rates-table { min-width: 0; }
-  .rates-table td:first-child { min-width: 62px; }
+  @media (max-width: 1055px) {
+    .rates-table td:first-child { min-width: 62px; }
+    .rates-table .item-code-part { display: inline; }
+  }
   .rates-table td:nth-child(7) { white-space: normal; }
   .rates-table td:nth-child(8), .library-override-cell { min-width: 104px; }
   .library-override-cell input, .rates-table .reset-rate { padding-inline: var(--space-4); }

@@ -442,6 +442,23 @@ function resetRateOverride(code) {
   setRateOverrideValue(code, '');
 }
 
+function itemCodeCell(value) {
+  const cell = document.createElement('td');
+  const code = String(value ?? '');
+  if (!code.includes('_')) {
+    cell.textContent = code;
+    return cell;
+  }
+  // Keep separators in the copied code while allowing breaks between its parts.
+  for (const part of code.split(/(?<=_)/)) {
+    const span = document.createElement('span');
+    span.className = 'item-code-part';
+    span.textContent = part;
+    cell.append(span);
+  }
+  return cell;
+}
+
 function renderRates() {
   const library = rateLibraryState.current;
   $('#rate-library-hash').textContent = library ? `${rateLibraryState.error ? 'Last successful read' : 'Current server library'}: ${library.sha256} (${library.currency})` : 'Current server library has not been loaded.';
@@ -453,7 +470,8 @@ function renderRates() {
   const body = $('#rate-library-body'); body.replaceChildren();
   for (const row of Object.values(library?.rows || {})) {
     const tr = document.createElement('tr');
-    for (const value of [row.code, row.description, row.unit, number(row.rate), row.currency, row.source, row.effective_date, row.notes]) {
+    tr.append(itemCodeCell(row.code));
+    for (const value of [row.description, row.unit, number(row.rate), row.currency, row.source, row.effective_date, row.notes]) {
       const cell = document.createElement('td'); cell.textContent = String(value ?? ''); tr.append(cell);
     }
     if (Object.hasOwn(overrideFields, row.code)) {
@@ -500,7 +518,8 @@ function renderBOQ(result) {
   body.replaceChildren();
   const line = row => {
     const tr = document.createElement('tr');
-    const values = [row.code, row.description, number(row.net_quantity ?? row.quantity, 3), `${number(row.wastage_percent ?? 0)}%`, number(row.gross_quantity ?? row.quantity, 3), row.unit, number(row.rate), rateBasis(row, result), number(row.amount)];
+    tr.append(itemCodeCell(row.code));
+    const values = [row.description, number(row.net_quantity ?? row.quantity, 3), `${number(row.wastage_percent ?? 0)}%`, number(row.gross_quantity ?? row.quantity, 3), row.unit, number(row.rate), rateBasis(row, result), number(row.amount)];
     for (const value of values) { const td = document.createElement('td'); td.textContent = String(value ?? ''); tr.append(td); }
     body.append(tr);
   };
