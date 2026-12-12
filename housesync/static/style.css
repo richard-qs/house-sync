@@ -501,7 +501,20 @@ input,select{width:100%;min-width:0;border:1px solid #d4dfe0;border-radius:7px;p
 #repricing-result .download-links { flex-wrap: wrap; }
 
 /* Draft purchase orders from the displayed saved BOQ */
-.purchasing-summary{display:flex;align-items:center;flex-wrap:wrap;gap:10px 18px;font-size:var(--size-caption);color:var(--text-2);margin-bottom:12px}.purchasing-summary strong{font-weight:600;color:#4a6b57}.purchasing-instructions{font-size:var(--size-caption);line-height:1.8;color:var(--text-3);margin:14px 0 20px}.purchasing-empty{font-size:var(--size-caption);line-height:1.7;background:#f4f8f0;color:var(--text-3);padding:14px;border-radius:5px;margin:16px 0}.purchasing-table{min-width:780px}.purchasing-table th,.purchasing-table td{text-align:right;font-variant-numeric:tabular-nums}.purchasing-table th:first-child,.purchasing-table td:first-child{text-align:left;min-width:230px;max-width:420px}.purchasing-table td:not(:first-child){white-space:nowrap}.purchasing-table td:first-child strong{color:#476a53;font-size:var(--size-body-sm)}.purchasing-table td p{margin-top:5px;line-height:1.7}.purchasing-table td small{display:block;color:var(--text-3);font-size:var(--size-body-sm);margin-top:7px;overflow-wrap:anywhere}.purchasing-table tfoot th{background:none;text-align:right}.purchasing-table tfoot td{font-weight:600;color:#2d7051}.purchasing-table td:last-child{text-align:left}
+.purchasing-summary{display:flex;align-items:center;flex-wrap:wrap;gap:10px 18px;font-size:var(--size-caption);color:var(--text-2);margin-bottom:12px}.purchasing-summary strong{font-weight:600;color:#4a6b57}.purchasing-instructions{font-size:var(--size-caption);line-height:1.8;color:var(--text-3);margin:14px 0 20px}.purchasing-empty{font-size:var(--size-caption);line-height:1.7;background:#f4f8f0;color:var(--text-3);padding:14px;border-radius:5px;margin:16px 0}.purchasing-table{min-width:780px}.purchasing-table th,.purchasing-table td{text-align:right;font-variant-numeric:tabular-nums}.purchasing-table th:first-child,.purchasing-table td:first-child{text-align:left;min-width:230px;max-width:420px}.purchasing-table td:not(:first-child){white-space:nowrap}.purchasing-table td:first-child strong{color:#476a53;font-size:var(--size-body-sm)}
+.purchasing-table td p {
+  display: inline;
+  margin-inline-start: var(--space-8);
+}
+.purchasing-table td small {
+  display: block;
+  margin-top: var(--space-4);
+  font: var(--type-caption);
+  color: var(--text-3);
+  overflow-wrap: anywhere;
+}
+.purchasing-table td small + small { margin-top: 0; }
+.purchasing-table tfoot th{background:none;text-align:right}.purchasing-table tfoot td{font-weight:600;color:#2d7051}.purchasing-table td:last-child{text-align:left}
 .purchasing-table td .download-link {
   display: inline-flex;
   min-height: 36px;
