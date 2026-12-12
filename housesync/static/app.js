@@ -97,6 +97,9 @@ function addAllowance(kind) {
   if (next > 999999) { errorMessage('No allowance IDs remain.'); return; }
   const item = { id: 'AL' + next, kind, description: kind === 'prime_cost' ? 'Prime cost allowance' : 'Provisional sum allowance', amount: 0, note: '' };
   reservedAllowanceIds.add(item.id); draftAllowances.push(item); renderAllowances(); setDirty();
+  const card = $('#quote-allowances').lastElementChild;
+  card?.scrollIntoView({ block: 'nearest' });
+  card?.querySelector('[data-allowance-field="description"]').focus();
 }
 
 function removeAllowance(id) {
