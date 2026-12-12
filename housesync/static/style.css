@@ -289,7 +289,7 @@ input,select{width:100%;min-width:0;border:1px solid #d4dfe0;border-radius:7px;p
   .override-item .reset-rate { padding-inline: var(--space-4); }
   .override-item input::placeholder { font-size: var(--size-body-sm); }
 }
-.override-library{font-size:var(--size-caption);line-height:1.5;color:var(--text-3)}.rate-details .field{margin-top:16px}.library-fingerprint{font-family:ui-monospace,monospace;font-size:var(--size-caption);line-height:1.7;overflow-wrap:anywhere;color:var(--text-3);margin:6px 0}.library-message{margin:14px 0 20px}.rates-table{min-width:820px}.rates-table th,.rates-table td{text-align:left}.rates-table td:nth-child(2){min-width:150px}.rates-table td:nth-child(6),.rates-table td:nth-child(8){min-width:180px}.rates-table td:nth-child(4){text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.rates-table td:nth-child(7){white-space:nowrap}.boq-table td:nth-child(8){white-space:normal;text-align:left;min-width:180px;font-size:var(--size-body-sm);overflow-wrap:anywhere}.boq-table th:nth-child(8){text-align:left}
+.override-library{font-size:var(--size-caption);line-height:1.5;color:var(--text-3)}.rate-details .field{margin-top:16px}.library-fingerprint{font-family:ui-monospace,monospace;font-size:var(--size-caption);line-height:1.7;overflow-wrap:anywhere;color:var(--text-3);margin:6px 0}.library-message{margin:14px 0 20px}.rates-table{min-width:820px}.rates-table th,.rates-table td{text-align:left}.rates-table td:nth-child(2){min-width:150px}.rates-table td:nth-child(6){min-width:128px}.rates-table td:nth-child(8){min-width:180px}.rates-table td:nth-child(4){text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.rates-table td:nth-child(7){white-space:nowrap}.boq-table td:nth-child(8){white-space:normal;text-align:left;min-width:180px;font-size:var(--size-body-sm);overflow-wrap:anywhere}.boq-table th:nth-child(8){text-align:left}
 
 .library-override-cell{min-width:130px}.library-override-cell input{font-size:var(--size-body);max-width:145px;padding:7px}.library-override-currency{display:block;font-size:var(--size-caption);color:var(--text-3);margin-top:5px}.rates-table th:last-child,.rates-table td:last-child{white-space:nowrap}.rate-effect-split{margin-top:12px}
 
@@ -1087,20 +1087,25 @@ body.busy .download-bar {
   --download-reason: "Building geometry and generating your document set…";
 }
 
+@media (min-width: 741px) and (max-width: 1279px) {
+  .rates-table { min-width: 0; }
+  .rates-table :is(th, td) { padding-inline: var(--space-4); }
+  .rates-table td:nth-child(8), .library-override-cell { min-width: 104px; }
+  .library-override-cell input, .rates-table .reset-rate { padding-inline: var(--space-4); }
+}
+
 @media (min-width: 741px) and (max-width: 1199px) {
   .workspace { padding-inline: var(--space-16); }
   .view-tabs { gap: 2px; }
   .view-tabs .view-tab { padding-inline: 6px; }
   .document-panel { padding: var(--space-16); }
   .document-panel .data-table :is(th, td) { padding-inline: var(--space-4); }
-  .purchasing-table, .change-table, .quote-allowance-table, .rates-table { min-width: 0; }
+  .purchasing-table, .change-table, .quote-allowance-table { min-width: 0; }
   @media (max-width: 1055px) {
     .rates-table td:first-child { min-width: 62px; }
     .rates-table .item-code-part { display: inline; }
   }
   .rates-table td:nth-child(7) { white-space: normal; }
-  .rates-table td:nth-child(8), .library-override-cell { min-width: 104px; }
-  .library-override-cell input, .rates-table .reset-rate { padding-inline: var(--space-4); }
   .rates-table .reset-rate { min-width: 54px; white-space: normal; }
   .purchasing-table td:last-child { white-space: normal; }
   .purchasing-table .download-link { min-width: 92px; }
