@@ -27,10 +27,10 @@
     <aside class="sidebar">
       <form id="house-form">
         <div class="sidebar-fields">
-          <div class="sidebar-heading"><span class="eyebrow">YOUR PROJECT</span><h1>Make it your home.</h1><p>Edit from the plan. Keep every output in step.</p></div>
+          <div class="sidebar-heading"><span class="eyebrow">YOUR PROJECT</span><h1>Design inputs</h1><p>Edit from the plan. Keep every output in step.</p></div>
           <details class="field-section" open>
             <summary>Shell and dimensions</summary>
-            <label class="field">Project name<input id="project-name" name="project_name" maxlength="120" value="My first house" required></label>
+            <label class="field">Project name<input id="project-name" name="project_name" maxlength="120" value="Untitled project" required></label>
             <div class="section-heading"><h2>Dimensions</h2><span>metres</span></div>
             <div class="field-grid">
               <label class="field">Internal length<div class="input-unit"><input id="length" type="number" min="3" max="30" step="0.001" value="10" required><span>m</span></div></label>
@@ -139,7 +139,7 @@
       </form>
     </aside>
     <section class="workspace" aria-label="House design workspace">
-      <div class="workspace-heading"><div><span class="eyebrow">DESIGN WORKSPACE</span><h2 id="project-title">My first house</h2></div><span id="sync-status" class="sync-badge notice notice-warning">Building your first design</span></div>
+      <div class="workspace-heading"><div><h2 id="project-title">Untitled project</h2></div><span id="sync-status" class="sync-badge notice notice-warning">Building your first design</span></div>
       <nav class="view-tabs" aria-label="Project views" role="tablist">
         <button class="view-tab active btn btn-tertiary" id="tab-plan" data-panel="plan" role="tab" aria-selected="true" aria-controls="panel-plan">Plan editor</button>
         <button class="view-tab btn btn-tertiary" id="tab-model" data-panel="model" role="tab" aria-selected="false" aria-controls="panel-model">3D model</button>
@@ -201,7 +201,7 @@
           <p class="document-note">The bundled seed contains illustrative AUD rates, not a tender estimate. User-maintained rates retain their own sources, dates and currency. Blank override fields use the library; zero is explicit. Refreshing does not rewrite saved revision documents.</p>
         </details>
       </div>
-      <div id="panel-spec" class="view-panel document-panel" role="tabpanel" aria-labelledby="tab-spec" hidden><div class="document-heading"><div><h3>Project specification</h3><p>A coordinated technical schedule for your contract documents.</p></div><a data-file="specification_docx" class="secondary-button disabled btn btn-secondary" aria-disabled="true">Download Word ↓</a></div><article class="spec-sheet"><div class="spec-document-label">DRAFT · CONCEPT DESIGN</div><h3 id="spec-title">My first house</h3><p id="spec-revision" class="spec-revision"></p><div id="spec-content"></div></article>
+      <div id="panel-spec" class="view-panel document-panel" role="tabpanel" aria-labelledby="tab-spec" hidden><div class="document-heading"><div><h3>Project specification</h3><p>A coordinated technical schedule for your contract documents.</p></div><a data-file="specification_docx" class="secondary-button disabled btn btn-secondary" aria-disabled="true">Download Word ↓</a></div><article class="spec-sheet"><div class="spec-document-label">DRAFT · CONCEPT DESIGN</div><h3 id="spec-title">Untitled project</h3><p id="spec-revision" class="spec-revision"></p><div id="spec-content"></div></article>
         <details class="fine-print">
           <summary>About these figures</summary>
           <p class="spec-disclaimer">This draft describes the current concept and selected finishes. Complete construction details, engineering design, statutory requirements, and contract terms require project-specific development and review.</p>
@@ -316,7 +316,7 @@
         </details>
       </div>
       <div class="metrics-row" aria-label="Current house quantities"><div class="metric"><span>Clear floor finish area</span><strong id="metric-floor">- <small>m²</small></strong></div><div class="metric"><span>Net painted area before coats</span><strong id="metric-paint">- <small>m²</small></strong></div><div class="metric"><span>Doors &amp; windows</span><strong id="metric-openings">-</strong></div><div class="metric cost-metric"><span>BOQ subtotal</span><strong id="metric-cost">-</strong></div></div>
-      <section class="download-bar" aria-label="Download current documents"><div class="download-meta"><span class="download-heading">Your coordinated document set</span><p id="download-revision" class="badge">Available after the house has been generated.</p></div><div class="download-links"><a data-file="boq_xlsx" class="download-link disabled" aria-disabled="true"><span class="file-icon">XLS</span>BOQ</a><a data-file="specification_pdf" class="download-link disabled" aria-disabled="true"><span class="file-icon">PDF</span>Specification</a><a data-file="drawings_pdf" class="download-link disabled" aria-disabled="true"><span class="file-icon">PDF</span>Drawings</a><a data-file="ifc" class="download-link disabled" aria-disabled="true"><span class="file-icon">IFC</span>Model</a></div></section>
+      <section class="download-bar" aria-label="Download current documents"><div class="download-meta"><span class="download-heading">Document set</span><p id="download-revision" class="badge">Available after the house has been generated.</p></div><div class="download-links"><a data-file="boq_xlsx" class="download-link disabled" aria-disabled="true"><span class="file-icon">XLS</span>BOQ</a><a data-file="specification_pdf" class="download-link disabled" aria-disabled="true"><span class="file-icon">PDF</span>Specification</a><a data-file="drawings_pdf" class="download-link disabled" aria-disabled="true"><span class="file-icon">PDF</span>Drawings</a><a data-file="ifc" class="download-link disabled" aria-disabled="true"><span class="file-icon">IFC</span>Model</a></div></section>
       <footer class="workspace-footer">Concept study · Modelled scope only; rate sources and dates are recorded · All dimensions in generated drawings are in millimetres.</footer>
     </section>
   </main>
