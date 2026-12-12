@@ -1210,6 +1210,17 @@ body.busy .status-dot, body:has(.sync-badge.pending, #save-settings:disabled) .s
   }
   :is(.empty-state, .library-message).is-loading::before { animation: spin 1s linear infinite; }
 }
+@media (min-width: 741px) {
+  #panel-drawings { overflow: clip; }
+  #panel-drawings:not(:has(#drawing-status.empty-state)) .document-heading {
+    position: sticky;
+    top: 56px; /* Below the app header. */
+    z-index: 1;
+    margin-block: calc(-1 * var(--space-8)) var(--space-8);
+    padding-block: var(--space-8);
+    background: var(--surface);
+  }
+}
 #panel-drawings:has(#drawing-status.empty-state) {
   display: grid;
   overflow: clip;
