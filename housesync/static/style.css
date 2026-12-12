@@ -183,7 +183,6 @@ input,select{width:100%;min-width:0;border:1px solid #d4dfe0;border-radius:7px;p
   border: 0;
   border-left: 1px solid var(--line-strong);
   border-radius: 0 var(--radius-control) var(--radius-control) 0;
-  font-size: 20px;
 }
 .viewport-hint, .model-corner-label {
   position: absolute;

@@ -152,7 +152,11 @@
       </nav>
       <div id="panel-plan" class="view-panel plan-panel" role="tabpanel" aria-labelledby="tab-plan"><div id="plan-editor"></div></div>
       <div id="panel-model" class="view-panel model-panel" role="tabpanel" aria-labelledby="tab-model" hidden>
-        <div class="viewport-toolbar"><span id="selected-element" class="element-label">Select an element to inspect</span><div class="viewport-controls"><label><input id="roof-toggle" type="checkbox"> Show roof</label><button id="reset-camera" type="button" title="Reset camera" aria-label="Reset camera" class="btn btn-secondary">↺</button></div></div>
+        <div class="viewport-toolbar"><span id="selected-element" class="element-label">Select an element to inspect</span><div class="viewport-controls"><label><input id="roof-toggle" type="checkbox"> Show roof</label><button id="reset-camera" type="button" title="Reset camera" aria-label="Reset camera" class="btn btn-secondary">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 4v6h6M3 10a9 9 0 1 1 .5 6"/>
+          </svg>
+        </button></div></div>
         <div id="viewport" aria-label="Interactive 3D house model"></div>
         <div id="viewer-message" class="viewer-message empty-state is-loading">Preparing your house model.</div>
         <div class="viewport-hint"><span>Drag to orbit</span><span>Scroll to zoom</span><span>Right-drag to pan</span></div>
