@@ -297,6 +297,21 @@ input,select{width:100%;min-width:0;border:1px solid #d4dfe0;border-radius:7px;p
 .cost-effects { border-bottom: 1px solid var(--line); }
 .cost-effects[open] { padding-bottom: var(--space-12); }
 .cost-effects p{font-size:var(--size-caption);line-height:1.7;color:var(--text-3);margin:10px 0}.cost-effects>div{display:flex;gap:20px;flex-wrap:wrap;font-size:var(--size-caption);color:var(--text-3)}.cost-effects strong{font-weight:600;margin-left:6px;color:var(--text-2)}
+.change-summary-section:has(.no-changes:not([hidden]) + .change-summary:empty) {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--space-4) var(--space-12);
+  margin-bottom: var(--space-16);
+  padding: var(--space-8) var(--space-12);
+  border-radius: var(--radius-control);
+  background: var(--surface-2);
+
+  & h4, & .no-changes { margin: 0; }
+  & .no-changes { padding: 0; background: none; font: var(--type-body-sm); }
+  & .change-summary { display: none; }
+}
+
 .change-report-downloads, .variation-export {
   display: flex;
   align-items: center;
