@@ -108,6 +108,12 @@ input,select{width:100%;min-width:0;border:1px solid #d4dfe0;border-radius:7px;p
   overflow-wrap: anywhere;
   font: var(--type-body-sm);
 }
+.element-label.is-selected {
+  border-inline-start: var(--space-4) solid var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  font-weight: 500;
+}
 .viewport-controls {
   display: flex;
   flex: none;

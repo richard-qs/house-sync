@@ -1212,6 +1212,7 @@ function resetCamera() {
 
 function describeSelectedElement(settings) {
   const part = viewer.selected;
+  $('#selected-element').classList.toggle('is-selected', Boolean(part));
   if (!part) { $('#selected-element').textContent = 'Select an element to inspect'; return; }
   const { id, name, kind, faceSlots, partition } = part.userData;
   let label = name || kind;
@@ -1333,6 +1334,7 @@ function renderModel(mesh) {
   message.classList.remove('is-loading');
   message.textContent = 'No model geometry is available for this revision.';
   message.hidden = Boolean(viewer.parts.length);
+  $('#selected-element').classList.remove('is-selected');
   $('#selected-element').textContent = 'Select an element to inspect';
 }
 
