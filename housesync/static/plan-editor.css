@@ -285,6 +285,7 @@
   paint-order: stroke fill;
 }
 
+.pe-drawing:not(:has(.pe-baseline)) .pe-legend { display: none; }
 .pe-canvas:is(.pe-pan-tool, .pe-add-tool) * { cursor: inherit; }
 .pe-canvas:not(.pe-pan-tool, .pe-add-tool) .pe-dimension {
   cursor: pointer;

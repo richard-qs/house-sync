@@ -559,7 +559,7 @@ export class PlanEditor {
       }
     }
     if (this.baseline && this.root.querySelector('.pe-show-baseline').checked && !same(this.baseline, this.draft)) {
-      const base = this.displaySettings(this.baseline); const ghost = svgNode('g', { 'pointer-events': 'none', opacity: '.85' });
+      const base = this.displaySettings(this.baseline); const ghost = svgNode('g', { class: 'pe-baseline', 'pointer-events': 'none', opacity: '.85' });
       ghost.append(svgNode('rect', { x: -base.wall_thickness_mm / 2, y: -base.width_mm - base.wall_thickness_mm / 2, width: base.length_mm + base.wall_thickness_mm, height: base.width_mm + base.wall_thickness_mm, fill: 'none', stroke: '#bd8b3e', 'stroke-width': 2, 'stroke-dasharray': '7 5', 'vector-effect': 'non-scaling-stroke' }));
       for (const partition of this.partitions(base)) if (Array.isArray(partition.start_mm) && Array.isArray(partition.end_mm)) {
         ghost.append(svgNode('line', { x1: partition.start_mm[0], y1: -partition.start_mm[1], x2: partition.end_mm[0], y2: -partition.end_mm[1], stroke: '#bd8b3e', 'stroke-width': 2, 'stroke-dasharray': '7 5', 'vector-effect': 'non-scaling-stroke' }));
