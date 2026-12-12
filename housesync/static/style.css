@@ -860,6 +860,8 @@ input::placeholder, textarea::placeholder { color: var(--text-3); opacity: 1; }
     outline: 2px solid var(--focus);
     outline-offset: -2px;
   }
+  /* Separate the focus ring from dark fills, including the hover colour. */
+  &.btn-primary:focus-visible { outline-offset: 2px; }
   &:is(:disabled, [aria-disabled="true"], .disabled), &:has(input:disabled) {
     background: var(--btn-fill, transparent);
     color: var(--btn-ink, var(--accent));
