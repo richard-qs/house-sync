@@ -643,6 +643,10 @@ b, strong, th, h1, h2, h3, h4, h5, h6 { font-weight: 600; }
 /* Shared schedule styling; each schedule retains its own column layout. */
 .table-scroll:has(> .data-table) {
   max-block-size: 48vh;
+  /* The local background covers the lower edge cue at the end of the rows. */
+  background:
+    linear-gradient(transparent, var(--surface) 50%) bottom / 100% var(--space-32) no-repeat local,
+    linear-gradient(transparent, rgb(23 49 58 / 8%)) bottom / 100% var(--space-16) no-repeat scroll;
   /* Allow for two header lines, cell padding and the focus ring. */
   scroll-padding-block-start: calc(3 * var(--size-caption) + var(--space-32));
   scroll-padding-block-end: var(--space-8);
