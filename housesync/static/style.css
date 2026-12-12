@@ -830,6 +830,15 @@ input::placeholder, textarea::placeholder { color: var(--text-3); opacity: 1; }
   --btn-line: var(--accent);
 }
 .settings-actions, .allowance-heading > div { flex-wrap: wrap; }
+#inner-brick-hex {
+  height: 40px;
+  padding: var(--space-4);
+  cursor: pointer;
+
+  &::-webkit-color-swatch-wrapper { padding: 0; }
+  &::-webkit-color-swatch { border: 1px solid var(--line-strong); border-radius: 4px; }
+  &::-moz-color-swatch { border: 1px solid var(--line-strong); border-radius: 4px; }
+}
 .paint-presets { gap: var(--space-4); flex-wrap: wrap; }
 .paint-swatch.btn { width: 36px; }
 .paint-swatch::before {
