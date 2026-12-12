@@ -266,10 +266,7 @@ input,select{width:100%;min-width:0;border:1px solid #d4dfe0;border-radius:7px;p
   margin-bottom: 10px;
 }
 
-.allowance-remove {
-  color: var(--danger);
-  margin-top: 3px;
-}
+.allowance-remove { margin-top: 3px; }
 
 .client-quote-export {
   display: flex;
@@ -521,6 +518,10 @@ input::placeholder, textarea::placeholder { color: var(--text-3); opacity: 1; }
 .btn-tertiary, :where(.text-button, .pe-remove) {
   --btn-fill: transparent;
   --btn-ink: var(--accent);
+}
+.allowance-remove, .pe-remove {
+  --btn-ink: var(--danger);
+  --btn-hover: var(--danger-soft);
 }
 
 .btn, .primary-button, .compare-button, .variation-export-button, .secondary-button,
