@@ -113,7 +113,12 @@
   box-shadow: var(--shadow-panel);
 }
 @media (min-width: 1280px) {
-  .pe-inspector { scroll-padding-block-end: 68px; }
+  /* A longer property form should scroll without resizing the drawing. */
+  .pe-layout { min-height: 600px; }
+  .pe-inspector {
+    contain: size;
+    scroll-padding-block-end: 68px;
+  }
   .pe-apply-row {
     position: sticky;
     bottom: calc(-1 * var(--space-12));
