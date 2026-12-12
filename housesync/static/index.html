@@ -209,8 +209,49 @@
       </div>
       <div id="panel-changes" class="view-panel document-panel changes-panel" role="tabpanel" aria-labelledby="tab-changes" hidden>
         <div class="document-heading"><div><h3>Changes &amp; cost</h3><p>Re-price a saved BOQ or compare the cost of two saved designs.</p></div><span class="snapshot-label">SAVED REVISIONS</span></div>
-        <section class="repricing-panel" aria-labelledby="repricing-heading">
-          <h4 id="repricing-heading">Re-price a saved BOQ</h4>
+        <section class="change-step" aria-labelledby="compare-designs-heading">
+          <h4 id="compare-designs-heading" class="compare-designs-heading">Compare saved designs</h4>
+          <div class="comparison-controls">
+            <label class="field"><span><b>A</b> Before</span><select id="compare-before" aria-label="Revision A before"><option value="">Loading saved revisions...</option></select></label>
+            <span class="comparison-arrow" aria-hidden="true">&rarr;</span>
+            <label class="field"><span><b>B</b> After</span><select id="compare-after" aria-label="Revision B after"><option value="">Loading saved revisions...</option></select></label>
+            <button id="compare-button" type="button" class="compare-button btn btn-primary" disabled>Compare revisions</button>
+          </div>
+          <p id="comparison-status" class="comparison-status" aria-live="polite">Save two designs to capture a change from A to B.</p>
+          <p id="comparison-error" class="error-message notice notice-danger" role="alert" hidden></p>
+          <p id="comparison-draft-note" class="comparison-draft-note notice notice-warning" hidden>Current edits have not been saved. This comparison uses the selected saved revisions.</p>
+          <div id="comparison-result" hidden>
+            <div class="comparison-metrics" aria-label="Cost comparison">
+              <div><span>Revision A estimate</span><strong id="compare-cost-before">-</strong></div>
+              <div><span>Revision B estimate</span><strong id="compare-cost-after">-</strong></div>
+              <div class="net-change-metric"><span id="compare-net-label">Net estimate change</span><strong id="compare-cost-delta">-</strong></div>
+            </div>
+            <div class="comparison-credits"><span>Increases <strong id="compare-additions">-</strong></span><span>Savings / omissions <strong id="compare-omissions">-</strong></span><span id="comparison-revisions"></span></div>
+            <section class="change-summary-section"><h4>What changed</h4><p id="comparison-no-changes" class="no-changes" hidden>No design, specification or BOQ changes between these revisions.</p><ul id="comparison-summary" class="change-summary"></ul></section>
+            <section id="comparison-library-section" class="change-summary-section" hidden><h4>Rate library changes</h4><ul id="comparison-library-summary" class="change-summary"></ul></section>
+            <section class="change-cost-section"><div class="change-table-heading"><h4>BOQ cost impact</h4><span>Positive = increase &middot; Negative = saving</span></div><div class="table-scroll"><table class="change-table data-table"><thead><tr><th scope="col">Item &amp; change</th><th scope="col">Quantity A &rarr; B</th><th scope="col">Rate A &rarr; B</th><th scope="col">Cost A</th><th scope="col">Cost B</th><th scope="col">Difference</th></tr></thead><tbody id="comparison-items"></tbody><tfoot><tr><th colspan="5" scope="row">Net estimate change</th><td id="comparison-table-total">-</td></tr></tfoot></table></div></section>
+            <details class="cost-effects"><summary>How the difference is calculated</summary><p>Quantity effect uses the original rate. Rate effect uses the new quantity. Rounding reconciles these effects to the rounded BOQ amounts. Recorded provenance separates library rate changes from design override changes.</p><div><span>Quantity effect <strong id="compare-quantity-effect">-</strong></span><span>Rate effect <strong id="compare-rate-effect">-</strong></span><span>Rounding <strong id="compare-rounding-effect">-</strong></span></div><div class="rate-effect-split"><span>Library rate effect <strong id="compare-library-effect">-</strong></span><span>Override rate effect <strong id="compare-override-effect">-</strong></span><span>Unattributed rate effect <strong id="compare-unattributed-effect">-</strong></span></div></details>
+            <div class="change-report-downloads" aria-label="Download change report"><div><strong>Internal comparison records</strong><span>Revision A and B are recorded in every report.</span></div><div class="download-links"><a data-change-file="changes_xlsx" class="download-link disabled" aria-disabled="true">Internal Excel</a><a data-change-file="changes_csv" class="download-link disabled" aria-disabled="true">Internal CSV</a><a data-change-file="changes_pdf" class="download-link disabled" aria-disabled="true">Internal PDF</a><a data-change-file="changes_json" class="download-link disabled" aria-disabled="true">Internal JSON</a></div></div>
+            <ul id="comparison-notes" class="comparison-notes"></ul>
+          </div>
+          <div class="variation-export" aria-label="Variation order PDF">
+            <div><span class="variation-draft-label">SAVED A-TO-B EXPORTS</span><p id="variation-export-note">Client quote and internal itemised breakdown are separate documents for the selected saved revisions.</p></div>
+            <a id="export-variation-pdf" data-change-file="internal_breakdown_pdf" class="variation-export-button disabled btn btn-secondary" aria-disabled="true" aria-describedby="variation-export-note" tabindex="-1"><span aria-hidden="true">PDF</span> Internal itemised breakdown PDF</a>
+          </div>
+        </section>
+        <section class="change-step" aria-labelledby="client-quote-heading">
+          <h4 id="client-quote-heading">Client variation quote</h4>
+          <div class="client-quote-export"><a id="export-client-quote" data-change-file="client_quote_pdf" data-client-quote="true" class="variation-export-button disabled btn btn-secondary" aria-disabled="true" tabindex="-1">Client variation quote PDF</a><p id="client-quote-export-note">Compare saved AUD revisions to prepare a client quote. Pending edits must be saved first.</p></div>
+          <section id="client-quote-summary" class="client-quote-summary" hidden aria-label="Client variation quote summary">
+            <div class="document-heading"><p id="quote-saved-revisions"></p><span class="snapshot-label">DRAFT</span></div>
+            <p id="quote-reference"></p><p id="quote-builder"></p><p id="quote-description"></p><ul id="quote-scope"></ul>
+            <p id="quote-credit-policy"></p><p id="quote-dates"></p>
+            <dl id="quote-waterfall" class="quote-waterfall"></dl>
+            <h4>PC / PS allowance movements</h4><p id="quote-no-allowances">No allowance movements.</p><div class="table-scroll"><table class="quote-allowance-table data-table"><thead><tr><th>Type / ID</th><th>Description</th><th>A</th><th>B</th><th>Movement</th><th>Note</th></tr></thead><tbody id="quote-allowance-lines"></tbody></table></div>
+          </section>
+        </section>
+        <details class="change-step repricing-panel" aria-labelledby="repricing-heading">
+          <summary><h4 id="repricing-heading">Re-price a saved BOQ</h4></summary>
           <form id="repricing-form" class="repricing-controls">
             <label class="field">Saved AUD revision<select id="repricing-revision" required><option value="">Loading saved revisions…</option></select></label>
             <label class="field">Price as at<input id="repricing-date" type="date" required></label>
@@ -268,43 +309,7 @@
               </div>
             </div>
           </div>
-        </section>
-        <h4 class="compare-designs-heading">Compare saved designs</h4>
-        <div class="comparison-controls">
-          <label class="field"><span><b>A</b> Before</span><select id="compare-before" aria-label="Revision A before"><option value="">Loading saved revisions...</option></select></label>
-          <span class="comparison-arrow" aria-hidden="true">&rarr;</span>
-          <label class="field"><span><b>B</b> After</span><select id="compare-after" aria-label="Revision B after"><option value="">Loading saved revisions...</option></select></label>
-          <button id="compare-button" type="button" class="compare-button btn btn-primary" disabled>Compare revisions</button>
-        </div>
-        <p id="comparison-status" class="comparison-status" aria-live="polite">Save two designs to capture a change from A to B.</p>
-        <p id="comparison-error" class="error-message notice notice-danger" role="alert" hidden></p>
-        <p id="comparison-draft-note" class="comparison-draft-note notice notice-warning" hidden>Current edits have not been saved. This comparison uses the selected saved revisions.</p>
-        <div class="variation-export" aria-label="Variation order PDF">
-          <div><span class="variation-draft-label">SAVED A-TO-B EXPORTS</span><p id="variation-export-note">Client quote and internal itemised breakdown are separate documents for the selected saved revisions.</p></div>
-          <a id="export-variation-pdf" data-change-file="internal_breakdown_pdf" class="variation-export-button disabled btn btn-secondary" aria-disabled="true" aria-describedby="variation-export-note" tabindex="-1"><span aria-hidden="true">PDF</span> Internal itemised breakdown PDF</a>
-        </div>
-        <div class="client-quote-export"><a id="export-client-quote" data-change-file="client_quote_pdf" data-client-quote="true" class="variation-export-button disabled btn btn-secondary" aria-disabled="true" tabindex="-1">Client variation quote PDF</a><p id="client-quote-export-note">Compare saved AUD revisions to prepare a client quote. Pending edits must be saved first.</p></div>
-        <section id="client-quote-summary" class="client-quote-summary" hidden aria-label="Client variation quote summary">
-          <div class="document-heading"><div><h3>Client variation quote</h3><p id="quote-saved-revisions"></p></div><span class="snapshot-label">DRAFT</span></div>
-          <p id="quote-reference"></p><p id="quote-builder"></p><p id="quote-description"></p><ul id="quote-scope"></ul>
-          <p id="quote-credit-policy"></p><p id="quote-dates"></p>
-          <dl id="quote-waterfall" class="quote-waterfall"></dl>
-          <h4>PC / PS allowance movements</h4><p id="quote-no-allowances">No allowance movements.</p><div class="table-scroll"><table class="quote-allowance-table data-table"><thead><tr><th>Type / ID</th><th>Description</th><th>A</th><th>B</th><th>Movement</th><th>Note</th></tr></thead><tbody id="quote-allowance-lines"></tbody></table></div>
-        </section>
-        <div id="comparison-result" hidden>
-          <div class="comparison-metrics" aria-label="Cost comparison">
-            <div><span>Revision A estimate</span><strong id="compare-cost-before">-</strong></div>
-            <div><span>Revision B estimate</span><strong id="compare-cost-after">-</strong></div>
-            <div class="net-change-metric"><span id="compare-net-label">Net estimate change</span><strong id="compare-cost-delta">-</strong></div>
-          </div>
-          <div class="comparison-credits"><span>Increases <strong id="compare-additions">-</strong></span><span>Savings / omissions <strong id="compare-omissions">-</strong></span><span id="comparison-revisions"></span></div>
-          <section class="change-summary-section"><h4>What changed</h4><p id="comparison-no-changes" class="no-changes" hidden>No design, specification or BOQ changes between these revisions.</p><ul id="comparison-summary" class="change-summary"></ul></section>
-          <section id="comparison-library-section" class="change-summary-section" hidden><h4>Rate library changes</h4><ul id="comparison-library-summary" class="change-summary"></ul></section>
-          <section class="change-cost-section"><div class="change-table-heading"><h4>BOQ cost impact</h4><span>Positive = increase &middot; Negative = saving</span></div><div class="table-scroll"><table class="change-table data-table"><thead><tr><th scope="col">Item &amp; change</th><th scope="col">Quantity A &rarr; B</th><th scope="col">Rate A &rarr; B</th><th scope="col">Cost A</th><th scope="col">Cost B</th><th scope="col">Difference</th></tr></thead><tbody id="comparison-items"></tbody><tfoot><tr><th colspan="5" scope="row">Net estimate change</th><td id="comparison-table-total">-</td></tr></tfoot></table></div></section>
-          <details class="cost-effects"><summary>How the difference is calculated</summary><p>Quantity effect uses the original rate. Rate effect uses the new quantity. Rounding reconciles these effects to the rounded BOQ amounts. Recorded provenance separates library rate changes from design override changes.</p><div><span>Quantity effect <strong id="compare-quantity-effect">-</strong></span><span>Rate effect <strong id="compare-rate-effect">-</strong></span><span>Rounding <strong id="compare-rounding-effect">-</strong></span></div><div class="rate-effect-split"><span>Library rate effect <strong id="compare-library-effect">-</strong></span><span>Override rate effect <strong id="compare-override-effect">-</strong></span><span>Unattributed rate effect <strong id="compare-unattributed-effect">-</strong></span></div></details>
-          <div class="change-report-downloads" aria-label="Download change report"><div><strong>Internal comparison records</strong><span>Revision A and B are recorded in every report.</span></div><div class="download-links"><a data-change-file="changes_xlsx" class="download-link disabled" aria-disabled="true">Internal Excel</a><a data-change-file="changes_csv" class="download-link disabled" aria-disabled="true">Internal CSV</a><a data-change-file="changes_pdf" class="download-link disabled" aria-disabled="true">Internal PDF</a><a data-change-file="changes_json" class="download-link disabled" aria-disabled="true">Internal JSON</a></div></div>
-          <ul id="comparison-notes" class="comparison-notes"></ul>
-        </div>
+        </details>
         <details class="fine-print">
           <summary>About these figures</summary>
           <p class="comparison-basis">Estimate difference using the saved BOQs and their recorded unit rates. Demolition, rework, disruption, programme effects, fees and taxes are excluded unless separately priced. This is a cost comparison for review, not an approved contract variation.</p>

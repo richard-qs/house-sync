@@ -228,8 +228,7 @@
   white-space: normal;
 }
 
-.repricing-panel { margin: 0 0 24px; padding: 16px; border: 1px solid var(--line); border-radius: 8px; }
-.repricing-panel h4, .compare-designs-heading { font-size: 13px; font-weight: 600; color: #39574a; margin: 0 0 12px; }
+.repricing-panel h4 { font-size: 13px; font-weight: 600; color: #39574a; margin: 0 0 12px; }
 .repricing-controls, .surcharge-controls { display: flex; flex-wrap: wrap; align-items: end; gap: 10px; }
 .repricing-controls .field, .surcharge-controls .field { flex: 1 1 135px; margin: 0; }
 .repricing-controls .field:first-child { flex-basis: 210px; }
@@ -533,3 +532,33 @@ body.busy .status-dot, body:has(.sync-badge.pending, #save-settings:disabled) .s
   grid-area: 2 / 1 / 3 / -1;
 }
 #drawing-status.empty-state { z-index: 1; justify-self: center; margin: 0; }
+
+.change-step {
+  padding: var(--space-16);
+  margin-bottom: var(--space-16);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-panel);
+  background: var(--surface);
+}
+.change-step > h4, .change-step > summary h4 {
+  margin: 0 0 var(--space-12);
+  color: var(--text);
+  font: var(--type-heading-sm);
+}
+.change-step > summary { cursor: pointer; }
+.change-step > summary h4 { display: inline; margin: 0; }
+.change-step[open] > summary { margin-bottom: var(--space-16); }
+.change-step > :is(.comparison-controls, .client-quote-export) {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.change-step > :is(.client-quote-export, .variation-export) { margin-bottom: 0; }
+.change-step > .client-quote-summary {
+  padding: var(--space-16) 0 0;
+  margin: var(--space-16) 0 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+}
