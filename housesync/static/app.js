@@ -1223,7 +1223,11 @@ function initializeViewer() {
     const ground = new THREE.Mesh(new THREE.PlaneGeometry(160, 160), new THREE.ShadowMaterial({ opacity: .12 })); ground.position.z = -.17; ground.receiveShadow = true; viewer.scene.add(ground);
     viewer.controls = new OrbitControls(viewer.camera, viewer.renderer.domElement);
     viewer.controls.cursorStyle = 'grab';
-    viewer.controls.enableDamping = true; viewer.controls.dampingFactor = .08; viewer.controls.maxPolarAngle = Math.PI / 2 - .02;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const syncDamping = () => { viewer.controls.enableDamping = !reducedMotion.matches; };
+    syncDamping();
+    reducedMotion.addEventListener('change', syncDamping);
+    viewer.controls.dampingFactor = .08; viewer.controls.maxPolarAngle = Math.PI / 2 - .02;
     viewer.controls.minDistance = 2; viewer.controls.maxDistance = 160;
     const resize = () => { const width = viewport.clientWidth, height = viewport.clientHeight; if (width && height) { viewer.renderer.setSize(width, height); viewer.camera.aspect = width / height; viewer.camera.updateProjectionMatrix(); } };
     new ResizeObserver(resize).observe(viewport);
