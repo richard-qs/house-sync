@@ -233,6 +233,7 @@ function syncDrawingPreview(settings) {
     if (image.naturalWidth && image.naturalHeight) {
       image.style.aspectRatio = `auto ${image.naturalWidth} / ${image.naturalHeight}`;
     }
+    $('#drawing-status').classList.toggle('is-draft-preview', !saved);
     image.src = src;
     image.hidden = false;
     image.style.visibility = '';
@@ -559,6 +560,7 @@ function renderSpec(result, draft = null) {
   const settings = normalizeBoqSettings(result.settings);
   const drawing = result.drawing || {};
   $('#spec-title').textContent = draft?.project_name ?? settings.project_name;
+  $('#spec-revision').classList.toggle('is-draft-preview', Boolean(draft));
   $('#spec-revision').textContent = draft
     ? 'Draft finish preview · Choose Update house & documents for the measured schedules and downloads.'
     : `Design revision ${result.revision} · dimensions in millimetres`;

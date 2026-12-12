@@ -219,6 +219,10 @@ input,select{width:100%;min-width:0;border:1px solid #d4dfe0;border-radius:7px;p
   margin-top: var(--space-4);
 }
 .drawing-sheet{background:#f7f8f6;border:1px solid #e2e8e3;border-radius:5px;padding:12px;min-height:200px}.drawing-sheet img{width:100%;height:auto;display:block;background:#fff}.table-scroll{overflow:auto}.boq-table th{font-size:var(--size-body-sm);font-weight:600;color:var(--text-2);background:#f2f6f2}.boq-table td,.boq-table th{text-align:left}.boq-table th:nth-child(n+3),.boq-table td:nth-child(n+3){text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.boq-table td:nth-child(2){min-width:180px}.boq-table tfoot th{background:transparent;text-align:right;color:var(--text-2)}.boq-table tfoot td{font-weight:600;color:#236a5c;white-space:nowrap}.document-note{font-size:var(--size-caption);color:var(--text-3);line-height:1.7;margin-top:17px}.spec-sheet{max-width:720px;margin:0 auto;border:1px solid #e1e7e0;padding:30px 36px;box-shadow:0 3px 14px #142f2306}.spec-document-label{font-size:var(--size-caption);font-weight:600;letter-spacing:1.4px;color:var(--text-2);margin-bottom:15px}
+#drawing-status.is-draft-preview:not(.empty-state), #spec-revision.is-draft-preview {
+  color: var(--cost-up);
+  font-weight: 600;
+}
 .spec-sheet > h3 {
   font-size: 25px;
   letter-spacing: -.6px;
