@@ -347,17 +347,16 @@ input,select{width:100%;min-width:0;border:1px solid #d4dfe0;border-radius:7px;p
   grid-template-columns: minmax(0,1fr) auto;
   gap: 0;
   margin: 20px 0;
-  border: 1px solid #dce6d9;
-  border-radius: 6px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
   overflow: hidden;
 }
 
 .quote-waterfall dt, .quote-waterfall dd {
-  font-size: var(--size-caption);
-  line-height: 1.6;
+  font: var(--type-body-sm);
   margin: 0;
-  padding: 9px 12px;
-  border-bottom: 1px solid #e6ede2;
+  padding: var(--space-8) var(--space-12);
+  border-bottom: 1px solid var(--line);
 }
 
 .quote-waterfall dd {
@@ -367,9 +366,12 @@ input,select{width:100%;min-width:0;border:1px solid #d4dfe0;border-radius:7px;p
 }
 
 .quote-waterfall .quote-total {
-  background: #e9f3e6;
+  padding-block: var(--space-12);
+  border-bottom: 0;
+  background: var(--accent-soft);
+  font-size: var(--size-body);
   font-weight: 600;
-  color: #2e6341;
+  color: var(--accent-strong);
 }
 
 #quote-no-allowances:not([hidden]) + .table-scroll {
