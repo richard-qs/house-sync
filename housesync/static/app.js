@@ -444,7 +444,13 @@ function setRateOverrideValue(code, value) {
 }
 
 function resetRateOverride(code) {
+  // Reset disables the button. Keep keyboard focus in the same row.
+  const button = document.activeElement;
+  const field = button?.matches('.reset-rate:focus-visible')
+    ? button.closest('.rate-field, tr')?.querySelector('input')
+    : null;
   setRateOverrideValue(code, '');
+  field?.focus({ preventScroll: true });
 }
 
 function itemCodeCell(value) {
