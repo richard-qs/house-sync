@@ -159,15 +159,23 @@
         <div class="model-corner-label">SINGLE-STOREY CONCEPT <span id="model-dimensions">10.0 × 8.0 m clear</span></div>
       </div>
       <div id="panel-drawings" class="view-panel document-panel" role="tabpanel" aria-labelledby="tab-drawings" hidden><div class="document-heading"><div><h3>Plans &amp; elevations</h3><p id="drawing-status" role="status">Preparing drawings.</p></div><a data-file="drawings_pdf" class="secondary-button disabled btn btn-secondary" aria-disabled="true">Download PDF ↓</a></div><div class="drawing-sheet"><img id="drawing-preview" hidden alt="Dimensioned floor plan, all four elevations and opening schedule of the current house"></div></div>
-      <div id="panel-boq" class="view-panel document-panel" role="tabpanel" aria-labelledby="tab-boq" hidden><div class="document-heading"><div><h3>Bill of quantities</h3><p>Net quantities, item wastage and gross quantities priced at editable rates.</p></div><a data-file="boq_xlsx" class="secondary-button disabled btn btn-secondary" aria-disabled="true">Download Excel ↓</a></div><div class="table-scroll"><table class="boq-table data-table"><thead><tr><th>Item</th><th>Description</th><th>Net quantity</th><th>Wastage %</th><th>Gross quantity</th><th>Unit</th><th>Rate</th><th>Rate basis</th><th>Amount</th></tr></thead><tbody id="boq-body"></tbody><tfoot><tr><th colspan="8">BOQ subtotal</th><td id="boq-total">—</td></tr></tfoot></table></div><p id="measurement-note" class="document-note"></p></div>
+      <div id="panel-boq" class="view-panel document-panel" role="tabpanel" aria-labelledby="tab-boq" hidden><div class="document-heading"><div><h3>Bill of quantities</h3><p>Net quantities, item wastage and gross quantities priced at editable rates.</p></div><a data-file="boq_xlsx" class="secondary-button disabled btn btn-secondary" aria-disabled="true">Download Excel ↓</a></div><div class="table-scroll"><table class="boq-table data-table"><thead><tr><th>Item</th><th>Description</th><th>Net quantity</th><th>Wastage %</th><th>Gross quantity</th><th>Unit</th><th>Rate</th><th>Rate basis</th><th>Amount</th></tr></thead><tbody id="boq-body"></tbody><tfoot><tr><th colspan="8">BOQ subtotal</th><td id="boq-total">—</td></tr></tfoot></table></div>
+        <details class="fine-print">
+          <summary>About these figures</summary>
+          <p id="measurement-note" class="document-note"></p>
+        </details>
+      </div>
       <div id="panel-purchasing" class="view-panel document-panel purchasing-panel" role="tabpanel" aria-labelledby="tab-purchasing" hidden>
         <div class="document-heading"><div><h3>Draft purchase orders</h3><p>One ready-to-complete PDF for each item in the displayed saved BOQ.</p></div><a id="purchase-orders-all" data-purchase-order-code="all" class="secondary-button disabled btn btn-secondary" aria-disabled="true" aria-describedby="purchasing-status" tabindex="-1">Download all draft POs (ZIP)</a></div>
         <div class="purchasing-summary"><span class="snapshot-label">DRAFT &middot; NOT ISSUED</span><strong id="purchasing-count">0 draft purchase orders</strong><span id="purchasing-revision">No saved revision</span></div>
         <p id="purchasing-status" class="document-note" aria-live="polite">Generate a saved BOQ to prepare draft purchase orders.</p>
-        <p class="purchasing-instructions">Each PDF has the saved BOQ quantity, rate and amount prefilled. Complete the buyer and supplier, delivery dates/address, notes and approval fields in the PDF. No supplier is selected and no order is sent automatically.</p>
         <p id="purchasing-empty" class="purchasing-empty">There are no saved BOQ items to prepare. Generate the house and documents first.</p>
         <div class="table-scroll"><table class="purchasing-table data-table"><thead><tr><th>BOQ item &amp; description</th><th>Gross quantity</th><th>Unit</th><th>Unit rate</th><th>Amount</th><th>Draft order</th></tr></thead><tbody id="purchasing-body"></tbody><tfoot><tr><th colspan="4">Saved BOQ subtotal</th><td id="purchasing-total">&mdash;</td><td></td></tr></tfoot></table></div>
-        <p class="document-note">Draft quantities retain the saved BOQ gross quantities and units, including their coat and wastage allowances. Pack sizes, litres and other purchasing conversions are not inferred. Every draft identifies its source revision.</p>
+        <details class="fine-print">
+          <summary>About these figures</summary>
+          <p class="purchasing-instructions">Each PDF has the saved BOQ quantity, rate and amount prefilled. Complete the buyer and supplier, delivery dates/address, notes and approval fields in the PDF. No supplier is selected and no order is sent automatically.</p>
+          <p class="document-note">Draft quantities retain the saved BOQ gross quantities and units, including their coat and wastage allowances. Pack sizes, litres and other purchasing conversions are not inferred. Every draft identifies its source revision.</p>
+        </details>
       </div>
       <div id="panel-rates" class="view-panel document-panel rates-panel" role="tabpanel" aria-labelledby="tab-rates" hidden>
         <div class="document-heading"><div><h3>Shared rate library</h3><p>Read-only library rates with editable design overrides. Edit the project rates/rates_aud.csv, or the active CSV supplied with --rates, then refresh.</p></div><button id="refresh-rate-library" type="button" class="secondary-button btn btn-secondary">Refresh rate library</button></div>
@@ -181,16 +189,24 @@
             <tr><td>Austral Bricks</td><td><a href="https://www.australbricks.com.au/nsw/product/la-paloma?v=3311" target="_blank" rel="noopener">La Paloma — Miro</a></td><td>9A0370011930001571100</td><td>4.08</td><td>48.5</td></tr>
             <tr><td>Bowral Bricks</td><td><a href="https://www.australbricks.com.au/nsw/product/bowral-300?v=3089" target="_blank" rel="noopener">Bowral 300 — Bowral Blue</a></td><td>280060270460000100150</td><td>5.86</td><td>60</td></tr>
           </tbody></table></div>
-          <p>Catalogue prices are material references. Confirm GST, delivery, availability and the current price with the supplier before ordering. Labour, mortar and wastage require separate allowances. The BOQ prices masonry by volume, so these per-brick prices do not feed into estimates, quotes or purchase orders.</p>
         </details>
         <p id="rate-library-hash" class="library-fingerprint">Current server library has not been loaded.</p>
         <p id="rate-library-saved" class="library-fingerprint">No saved revision loaded.</p>
         <p id="rate-library-difference" class="library-message notice notice-info" aria-live="polite"></p>
         <p id="rate-library-error" class="error-message notice notice-danger" role="alert" hidden></p>
         <div class="table-scroll"><table class="rates-table data-table"><thead><tr><th>Item code</th><th>Description</th><th>Unit</th><th>Library rate</th><th>Currency</th><th>Source</th><th>Effective date</th><th>Notes</th><th>Design override</th><th>Reset</th></tr></thead><tbody id="rate-library-body"></tbody></table></div>
-        <p class="document-note">The bundled seed contains illustrative AUD rates, not a tender estimate. User-maintained rates retain their own sources, dates and currency. Blank override fields use the library; zero is explicit. Refreshing does not rewrite saved revision documents.</p>
+        <details class="fine-print">
+          <summary>About these figures</summary>
+          <p>Catalogue prices are material references. Confirm GST, delivery, availability and the current price with the supplier before ordering. Labour, mortar and wastage require separate allowances. The BOQ prices masonry by volume, so these per-brick prices do not feed into estimates, quotes or purchase orders.</p>
+          <p class="document-note">The bundled seed contains illustrative AUD rates, not a tender estimate. User-maintained rates retain their own sources, dates and currency. Blank override fields use the library; zero is explicit. Refreshing does not rewrite saved revision documents.</p>
+        </details>
       </div>
-      <div id="panel-spec" class="view-panel document-panel" role="tabpanel" aria-labelledby="tab-spec" hidden><div class="document-heading"><div><h3>Project specification</h3><p>A coordinated technical schedule for your contract documents.</p></div><a data-file="specification_docx" class="secondary-button disabled btn btn-secondary" aria-disabled="true">Download Word ↓</a></div><article class="spec-sheet"><div class="spec-document-label">DRAFT · CONCEPT DESIGN</div><h3 id="spec-title">My first house</h3><p id="spec-revision" class="spec-revision"></p><div id="spec-content"></div><p class="spec-disclaimer">This draft describes the current concept and selected finishes. Complete construction details, engineering design, statutory requirements, and contract terms require project-specific development and review.</p></article></div>
+      <div id="panel-spec" class="view-panel document-panel" role="tabpanel" aria-labelledby="tab-spec" hidden><div class="document-heading"><div><h3>Project specification</h3><p>A coordinated technical schedule for your contract documents.</p></div><a data-file="specification_docx" class="secondary-button disabled btn btn-secondary" aria-disabled="true">Download Word ↓</a></div><article class="spec-sheet"><div class="spec-document-label">DRAFT · CONCEPT DESIGN</div><h3 id="spec-title">My first house</h3><p id="spec-revision" class="spec-revision"></p><div id="spec-content"></div></article>
+        <details class="fine-print">
+          <summary>About these figures</summary>
+          <p class="spec-disclaimer">This draft describes the current concept and selected finishes. Complete construction details, engineering design, statutory requirements, and contract terms require project-specific development and review.</p>
+        </details>
+      </div>
       <div id="panel-changes" class="view-panel document-panel changes-panel" role="tabpanel" aria-labelledby="tab-changes" hidden>
         <div class="document-heading"><div><h3>Changes &amp; cost</h3><p>Re-price a saved BOQ or compare the cost of two saved designs.</p></div><span class="snapshot-label">SAVED REVISIONS</span></div>
         <section class="repricing-panel" aria-labelledby="repricing-heading">
@@ -289,7 +305,10 @@
           <div class="change-report-downloads" aria-label="Download change report"><div><strong>Internal comparison records</strong><span>Revision A and B are recorded in every report.</span></div><div class="download-links"><a data-change-file="changes_xlsx" class="download-link disabled" aria-disabled="true">Internal Excel</a><a data-change-file="changes_csv" class="download-link disabled" aria-disabled="true">Internal CSV</a><a data-change-file="changes_pdf" class="download-link disabled" aria-disabled="true">Internal PDF</a><a data-change-file="changes_json" class="download-link disabled" aria-disabled="true">Internal JSON</a></div></div>
           <ul id="comparison-notes" class="comparison-notes"></ul>
         </div>
-        <p class="comparison-basis">Estimate difference using the saved BOQs and their recorded unit rates. Demolition, rework, disruption, programme effects, fees and taxes are excluded unless separately priced. This is a cost comparison for review, not an approved contract variation.</p>
+        <details class="fine-print">
+          <summary>About these figures</summary>
+          <p class="comparison-basis">Estimate difference using the saved BOQs and their recorded unit rates. Demolition, rework, disruption, programme effects, fees and taxes are excluded unless separately priced. This is a cost comparison for review, not an approved contract variation.</p>
+        </details>
       </div>
       <div class="metrics-row" aria-label="Current house quantities"><div class="metric"><span>Clear floor finish area</span><strong id="metric-floor">- <small>m²</small></strong></div><div class="metric"><span>Net painted area before coats</span><strong id="metric-paint">- <small>m²</small></strong></div><div class="metric"><span>Doors &amp; windows</span><strong id="metric-openings">-</strong></div><div class="metric cost-metric"><span>BOQ subtotal</span><strong id="metric-cost">-</strong></div></div>
       <section class="download-bar" aria-label="Download current documents"><div><span class="download-heading">Your coordinated document set</span><p id="download-revision">Available after the house has been generated.</p></div><div class="download-links"><a data-file="boq_xlsx" class="download-link disabled" aria-disabled="true"><span class="file-icon">XLS</span>BOQ</a><a data-file="specification_pdf" class="download-link disabled" aria-disabled="true"><span class="file-icon">PDF</span>Specification</a><a data-file="drawings_pdf" class="download-link disabled" aria-disabled="true"><span class="file-icon">PDF</span>Drawings</a><a data-file="ifc" class="download-link disabled" aria-disabled="true"><span class="file-icon">IFC</span>Model</a></div></section>
