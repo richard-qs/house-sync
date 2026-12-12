@@ -12,9 +12,16 @@
 </head>
 <body>
   <header class="app-header">
-    <a class="brand" href="/" aria-label="House Sync home"><span class="brand-icon" aria-hidden="true">⌂</span><span>house<span class="brand-accent">sync</span></span><span class="alpha-label">EARLY PREVIEW</span></a>
-    <span class="header-caption">One house. A coordinated set of documents.</span>
-    <div id="revision-pill" class="revision-pill"><span class="status-dot"></span><span id="revision-label">Preparing first revision</span></div>
+    <a class="brand" href="/" aria-label="House Sync home">
+      <svg class="brand-icon" aria-hidden="true" viewBox="0 0 32 32" width="32" height="32">
+        <rect width="32" height="32" rx="8" fill="currentColor"/>
+        <path d="M6.5 15.5 16 7.5l9.5 8M9 14v10h5v-6h4v6h5V14" fill="none" stroke="white" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>house<span class="brand-accent">sync</span></span>
+    </a>
+    <span class="alpha-label badge">EARLY PREVIEW</span>
+    <span class="header-caption" hidden>One house. A coordinated set of documents.</span>
+    <div id="revision-pill" class="revision-pill badge"><span class="status-dot"></span><span id="revision-label">Preparing first revision</span></div>
   </header>
   <main class="app-layout">
     <aside class="sidebar">
