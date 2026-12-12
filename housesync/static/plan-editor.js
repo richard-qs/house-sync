@@ -424,7 +424,10 @@ export class PlanEditor {
     this.root.querySelectorAll('[data-tool]').forEach(button => { button.disabled = this.busy; button.setAttribute('aria-pressed', String(button.dataset.tool === this.tool)); });
     this.root.querySelectorAll('[data-action]').forEach(button => {
       const action = button.dataset.action;
+      const historyFocused = (action === 'undo' || action === 'redo') && button.matches(':focus-visible');
       button.disabled = action === 'undo' ? this.busy || !this.history?.canUndo : action === 'redo' ? this.busy || !this.history?.canRedo : action === 'apply' ? this.busy || !this.draft || this.audit().length > 0 : ['fit', 'zoom-in', 'zoom-out'].includes(action) ? !this.draft : this.busy || !this.baseline;
+      // Keep plan shortcuts available at either end of the history.
+      if (historyFocused && button.disabled && !this.busy) this.focus();
     });
     this.root.querySelectorAll('.pe-property-form input,.pe-property-form select,.pe-property-form button').forEach(element => { element.disabled = this.busy || element.dataset.centredDisabled === 'true'; });
     this.svg.classList.toggle('pe-pan-tool', this.tool === 'pan' || this.spaceDown);
