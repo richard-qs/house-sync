@@ -1,6 +1,15 @@
 import { HOSTS, HOST_LABELS, wallFinishColours, cloneSettings, hostLength, openingOffset, openingSegment, pointToOffset, snap, auditPlan, nextOpeningId, describeChanges, DraftHistory, planHosts, hostDirection, nextPartitionId, snapPoint, movePartition, resizePartition, deletePartition as removePartition } from './plan-core.js';
 
 const NS = 'http://www.w3.org/2000/svg';
+const LOADING_HINT = 'Loading the saved plan…';
+const TOOL_HINTS = {
+  select: 'Select an element. Drag openings along their wall or resize using the north and east grips.',
+  pan: 'Drag the plan to pan. Scroll to zoom.',
+  measure: 'Click two points to measure. Escape clears the measurement.',
+  partition: 'Click the start and end of an orthogonal partition. Snap to shell or partition centrelines.',
+  door: 'Click a wall to place a door. Adjust its dimensions in the inspector.',
+  window: 'Click a wall to place a window. Adjust its dimensions in the inspector.',
+};
 let editorCount = 0;
 const copy = value => structuredClone(value);
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
@@ -31,9 +40,18 @@ export class PlanEditor {
     this.uid = 'pe-' + ++editorCount;
     this.root.classList.add('plan-editor'); this.root.tabIndex = 0;
     // Only fixed interface markup is parsed. Project names and element text use textContent.
-    this.root.innerHTML = '<div class="pe-header"><div><span class="pe-kicker">PLAN WORKSPACE</span><h3>Edit the house in plan</h3><p>Select walls and openings. Drag the grips or enter exact dimensions.</p></div><span class="pe-units">MILLIMETRES</span></div><div class="pe-toolbar" role="toolbar" aria-label="Plan drawing tools"><div class="pe-tools"><button type="button" data-tool="select" title="Select and move" aria-pressed="true">Select</button><button type="button" data-tool="pan" title="Pan the plan" aria-pressed="false">Pan</button><button type="button" data-tool="measure" title="Measure between two points" aria-pressed="false">Measure</button><button type="button" data-tool="partition" title="Click two points for an orthogonal partition" aria-pressed="false">+ Partition</button><button type="button" data-tool="door" title="Click a wall to add a door" aria-pressed="false">+ Door</button><button type="button" data-tool="window" title="Click a wall to add a window" aria-pressed="false">+ Window</button></div><div class="pe-view-tools"><button type="button" data-action="undo" title="Undo (Ctrl+Z)">Undo</button><button type="button" data-action="redo" title="Redo (Ctrl+Shift+Z)">Redo</button><button type="button" data-action="zoom-out" title="Zoom out" aria-label="Zoom out">−</button><button type="button" data-action="zoom-in" title="Zoom in" aria-label="Zoom in">+</button><button type="button" data-action="fit">Fit</button></div></div><div class="pe-options"><label>Snap <select class="pe-snap" aria-label="Plan snap spacing"><option value="0">Off</option><option value="10">10 mm</option><option value="50">50 mm</option><option value="100" selected>100 mm</option><option value="500">500 mm</option></select></label><label><input class="pe-show-baseline" type="checkbox" checked> Show saved plan</label><span class="pe-datum-note">Rectangular shell · southwest datum fixed</span></div><div class="pe-layout"><div class="pe-drawing"><svg class="pe-canvas" role="img" tabindex="0" aria-label="Editable house floor plan. Select walls or openings; drag east and north grips to resize."></svg><div class="pe-canvas-status"><span class="pe-pointer">X 0 · Y 0</span><span class="pe-legend"><i></i> Saved revision</span><span>Scroll to zoom · middle-drag to pan</span></div><p class="pe-feedback" aria-live="polite">Loading the saved plan…</p></div><aside class="pe-inspector" aria-label="Plan element properties"><form class="pe-property-form"></form></aside></div><div class="pe-bottom"><section class="pe-audit" aria-label="Geometry checks"><h4>Geometry checks <span class="pe-audit-count"></span></h4><ul class="pe-audit-list"></ul><p>Containment and spacing checks for this model. Engineering and regulatory review are separate.</p></section><section class="pe-review"><h4>Review draft changes <span class="pe-review-revision"></span></h4><ul class="pe-review-list"></ul><div class="pe-review-actions"><button type="button" data-action="review-saved">View saved change & cost</button><button type="button" class="pe-apply" data-action="apply">Update house &amp; documents</button></div><p>The plan is a draft until updated. The model, BOQ, specification and drawings then share one saved revision.</p></section></div>';
+    this.root.innerHTML = '<div class="pe-header"><div><span class="pe-kicker">PLAN WORKSPACE</span><h3>Edit the house in plan</h3><p>Select walls and openings. Drag the grips or enter exact dimensions.</p></div><span class="pe-units">MILLIMETRES</span></div><div class="pe-toolbar" role="toolbar" aria-label="Plan drawing tools"><div class="pe-tools"><button type="button" data-tool="select" title="Select and move" aria-pressed="true" class="btn btn-tertiary">Select</button><button type="button" data-tool="pan" title="Pan the plan" aria-pressed="false" class="btn btn-tertiary">Pan</button><button type="button" data-tool="measure" title="Measure between two points" aria-pressed="false" class="btn btn-tertiary">Measure</button><button type="button" data-tool="partition" title="Click two points for an orthogonal partition" aria-pressed="false" class="btn btn-tertiary">+ Partition</button><button type="button" data-tool="door" title="Click a wall to add a door" aria-pressed="false" class="btn btn-tertiary">+ Door</button><button type="button" data-tool="window" title="Click a wall to add a window" aria-pressed="false" class="btn btn-tertiary">+ Window</button></div><div class="pe-view-tools"><button type="button" data-action="undo" title="Undo (Ctrl+Z)" class="btn btn-tertiary">Undo</button><button type="button" data-action="redo" title="Redo (Ctrl+Shift+Z)" class="btn btn-tertiary">Redo</button><button type="button" data-action="zoom-out" title="Zoom out" aria-label="Zoom out" class="btn btn-tertiary">−</button><button type="button" data-action="zoom-in" title="Zoom in" aria-label="Zoom in" class="btn btn-tertiary">+</button><button type="button" data-action="fit" class="btn btn-tertiary">Fit</button></div></div><div class="pe-options"><label>Snap <select class="pe-snap" aria-label="Plan snap spacing"><option value="0">Off</option><option value="10">10 mm</option><option value="50">50 mm</option><option value="100" selected>100 mm</option><option value="500">500 mm</option></select></label><label><input class="pe-show-baseline" type="checkbox" checked> Show saved plan</label><span class="pe-datum-note">Rectangular shell · southwest datum fixed</span></div><div class="pe-layout"><div class="pe-drawing"><svg class="pe-canvas" role="img" tabindex="0" aria-label="Editable house floor plan. Select walls or openings; drag east and north grips to resize."></svg><div class="pe-canvas-status"><span class="pe-pointer">X 0 · Y 0</span><span class="pe-legend"><i></i> Saved revision</span><span>Scroll to zoom · middle-drag to pan</span></div><p class="pe-feedback" aria-live="polite"></p></div><aside class="pe-inspector" aria-label="Plan element properties"><form class="pe-property-form"></form></aside></div>' +
+      '<p class="pe-small-note pe-shortcuts">' +
+        '<span><kbd>Arrow keys</kbd> move openings or resize east/north spans.</span> ' +
+        '<span><kbd>Ctrl+Z</kbd> undoes; <kbd>Escape</kbd> cancels.</span> ' +
+        '<span><kbd>Alt</kbd>-drag uses 1 mm precision.</span>' +
+      '</p>' +
+      '<div class="pe-bottom"><section class="pe-audit" aria-label="Geometry checks"><h4>Geometry checks <span class="pe-audit-count"></span></h4><ul class="pe-audit-list"></ul><p>Containment and spacing checks for this model. Engineering and regulatory review are separate.</p></section><section class="pe-review"><h4>Review draft changes <span class="pe-review-revision"></span></h4><ul class="pe-review-list"></ul><div class="pe-review-actions"><button type="button" data-action="review-saved" class="btn btn-tertiary">View saved change & cost</button><button type="button" class="pe-apply btn btn-secondary" data-action="apply">Update house &amp; documents</button></div><p>The plan is a draft until updated. The model, BOQ, specification and drawings then share one saved revision.</p></section></div>';
     this.svg = this.root.querySelector('.pe-canvas'); this.inspector = this.root.querySelector('.pe-property-form');
+    // The shortcut strip may be below the viewport when the drawing receives focus.
+    this.svg.setAttribute('aria-description', this.root.querySelector('.pe-shortcuts').textContent);
     this.feedback = this.root.querySelector('.pe-feedback');
+    this.feedback.textContent = LOADING_HINT;
     this.root.querySelectorAll('[data-tool]').forEach(button => button.addEventListener('click', () => this.setTool(button.dataset.tool)));
     this.root.querySelectorAll('[data-action]').forEach(button => button.addEventListener('click', () => this.action(button.dataset.action)));
     this.root.querySelector('.pe-snap').addEventListener('change', event => { this.spacing = Number(event.target.value); this.renderCanvas(); });
@@ -78,6 +96,9 @@ export class PlanEditor {
     if (this.busy && this.gesture) this.cancelGesture(false);
     this.root.setAttribute('aria-busy', String(this.busy));
     this.root.classList.toggle('pe-busy', this.busy);
+    if (!this.busy && this.feedback.textContent === LOADING_HINT) {
+      this.feedback.textContent = TOOL_HINTS[this.tool];
+    }
     this.renderControls();
   }
 
@@ -191,7 +212,7 @@ export class PlanEditor {
   setTool(tool) {
     if (this.busy) return;
     this.cancelGesture(false); this.tool = tool; this.measurement = null; this.partitionStart = null; this.partitionPreview = null;
-    this.feedback.textContent = ({ select: 'Select an element. Drag openings along their wall or resize using the north and east grips.', pan: 'Drag the plan to pan. Scroll to zoom.', measure: 'Click two points to measure. Escape clears the measurement.', partition: 'Click the start and end of an orthogonal partition. Snap to shell or partition centrelines.', door: 'Click a wall to place a door. Adjust its dimensions in the inspector.', window: 'Click a wall to place a window. Adjust its dimensions in the inspector.' })[tool];
+    this.feedback.textContent = TOOL_HINTS[tool];
     this.renderControls(); this.renderCanvas(); this.focus();
   }
 
@@ -250,6 +271,8 @@ export class PlanEditor {
       this.addOpening(this.tool, host, point); return;
     }
     if (kind === 'dimension') {
+      // Keep the browser's subsequent mouse down from refocusing the SVG.
+      event.preventDefault();
       this.selected = { kind: 'wall', id: id === 'length_mm' ? 'W2' : 'W3' }; this.renderInspector(); this.renderCanvas();
       const input = this.inspector.querySelector('[name="' + id + '"]'); input?.focus(); input?.select(); return;
     }
@@ -368,7 +391,13 @@ export class PlanEditor {
   keyDown(event) {
     if (event.target.closest('input,select,textarea,[contenteditable="true"]')) return;
     if (event.code === 'Space') { if (event.target.closest('button,a')) return; event.preventDefault(); this.spaceDown = true; this.renderControls(); return; }
-    if (event.key === 'Escape') { event.preventDefault(); this.cancelGesture(); this.measurement = null; this.partitionStart = null; this.partitionPreview = null; this.tool = 'select'; this.renderControls(); this.renderCanvas(); return; }
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      // An active drag has its own cancellation message.
+      if (this.tool !== 'select' && !this.busy && !this.gesture) this.feedback.textContent = TOOL_HINTS.select;
+      this.cancelGesture(); this.measurement = null; this.partitionStart = null; this.partitionPreview = null;
+      this.tool = 'select'; this.renderControls(); this.renderCanvas(); return;
+    }
     if (this.busy || !this.draft) return;
     if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'z') { event.preventDefault(); this.action(event.shiftKey ? 'redo' : 'undo'); return; }
     if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'y') { event.preventDefault(); this.action('redo'); return; }
@@ -397,7 +426,10 @@ export class PlanEditor {
     this.root.querySelectorAll('[data-tool]').forEach(button => { button.disabled = this.busy; button.setAttribute('aria-pressed', String(button.dataset.tool === this.tool)); });
     this.root.querySelectorAll('[data-action]').forEach(button => {
       const action = button.dataset.action;
+      const historyFocused = (action === 'undo' || action === 'redo') && button.matches(':focus-visible');
       button.disabled = action === 'undo' ? this.busy || !this.history?.canUndo : action === 'redo' ? this.busy || !this.history?.canRedo : action === 'apply' ? this.busy || !this.draft || this.audit().length > 0 : ['fit', 'zoom-in', 'zoom-out'].includes(action) ? !this.draft : this.busy || !this.baseline;
+      // Keep plan shortcuts available at either end of the history.
+      if (historyFocused && button.disabled && !this.busy) this.focus();
     });
     this.root.querySelectorAll('.pe-property-form input,.pe-property-form select,.pe-property-form button').forEach(element => { element.disabled = this.busy || element.dataset.centredDisabled === 'true'; });
     this.svg.classList.toggle('pe-pan-tool', this.tool === 'pan' || this.spaceDown);
@@ -406,7 +438,10 @@ export class PlanEditor {
 
   renderInspector() {
     if (!this.draft) return;
-    const form = this.inspector; form.replaceChildren();
+    const form = this.inspector;
+    const previousSelector = form.querySelector('select');
+    const restoreSelectorFocus = previousSelector === document.activeElement;
+    form.replaceChildren();
     const header = htmlNode('h4', '', 'Plan properties'); form.append(header);
     const selection = htmlNode('label', 'pe-field', 'Selected element'); const select = document.createElement('select'); select.setAttribute('aria-label', 'Selected plan element');
     const empty = new Option('House geometry', ''); select.append(empty);
@@ -417,11 +452,7 @@ export class PlanEditor {
     select.value = this.selected ? this.selected.kind + ':' + this.selected.id : '';
     select.addEventListener('change', () => { const [kind, id] = select.value.split(':'); this.selected = id ? { kind, id } : null; this.renderInspector(); this.renderCanvas(); });
     selection.append(select); form.append(selection);
-    const caption = htmlNode('h5', '', 'House geometry · mm'); form.append(caption);
-    const grid = htmlNode('div', 'pe-field-grid');
-    for (const [field, label, min, max] of [['length_mm', 'Internal length', 3000, 30000], ['width_mm', 'Internal width', 3000, 30000], ['height_mm', 'Wall height', 2400, 5000], ['wall_thickness_mm', 'Wall thickness', 100, 500]]) grid.append(this.numberField(field, label, this.draft[field], min, max));
-    grid.append(this.numberField('min_room_width_mm', 'Minimum clear room width', this.draft.min_room_width_mm ?? 900, 300, 10000));
-    form.append(grid);
+    form.append(htmlNode('p', 'pe-small-note', 'Select elements above for keyboard editing.'));
     if (this.selected?.kind === 'partition') {
       const partition = this.partitions().find(item => item.id === this.selected.id);
       if (partition) {
@@ -462,14 +493,28 @@ export class PlanEditor {
         const offsetInput = offsetField.querySelector('input'); const disableOffset = () => { offsetInput.disabled = checkbox.checked || this.busy; offsetInput.dataset.centredDisabled = String(checkbox.checked); }; checkbox.addEventListener('change', disableOffset); disableOffset();
         form.append(htmlNode('p', 'pe-small-note', 'Start follows the wall direction shown in plan. A fixed start stays fixed when the shell is resized.'));
       }
-    } else if (this.selected?.kind === 'wall') {
+    }
+    const caption = htmlNode('h5', '', 'House geometry · mm'); form.append(caption);
+    const grid = htmlNode('div', 'pe-field-grid');
+    for (const [field, label, min, max] of [['length_mm', 'Internal length', 3000, 30000], ['width_mm', 'Internal width', 3000, 30000], ['height_mm', 'Wall height', 2400, 5000], ['wall_thickness_mm', 'Wall thickness', 100, 500]]) grid.append(this.numberField(field, label, this.draft[field], min, max));
+    grid.append(this.numberField('min_room_width_mm', 'Minimum clear room width', this.draft.min_room_width_mm ?? 900, 300, 10000));
+    form.append(grid);
+    if (this.selected?.kind === 'wall') {
       form.append(htmlNode('p', 'pe-small-note', this.selected.id + ': ' + HOST_LABELS[this.selected.id] + '. Change the house span above. Use the east and north grips to resize the rectangular shell.'));
     }
-    const apply = htmlNode('button', 'pe-property-apply', 'Apply to draft'); apply.type = 'submit'; apply.dataset.action = 'properties'; form.append(apply);
+    const applyRow = htmlNode('div', 'pe-apply-row');
+    const apply = htmlNode('button', 'pe-property-apply', 'Apply to draft');
+    apply.type = 'submit'; apply.dataset.action = 'properties';
+    applyRow.append(apply); form.append(applyRow);
     if (this.selected?.kind === 'partition') { const remove = htmlNode('button', 'pe-remove', 'Remove partition and hosted openings'); remove.type = 'button'; remove.addEventListener('click', () => this.deletePartition()); form.append(remove); }
     if (this.selected?.kind === 'opening') { const remove = htmlNode('button', 'pe-remove', 'Remove opening'); remove.type = 'button'; remove.addEventListener('click', () => this.deleteOpening()); form.append(remove); }
-    form.append(htmlNode('p', 'pe-small-note', 'Select elements above for keyboard editing. Arrow keys move openings or resize east/north spans. Ctrl+Z undoes; Escape cancels. Alt-drag uses 1 mm precision.'));
     this.renderControls();
+    // The element picker is rebuilt along with the selected element's fields.
+    if (restoreSelectorFocus) select.focus({ preventScroll: true });
+    // Show the new selection's fields without losing scroll on same-element updates.
+    if (previousSelector && previousSelector.value !== select.value) {
+      form.closest('.pe-inspector').scrollTop = 0;
+    }
   }
 
   numberField(name, label, value, min, max) {
@@ -479,6 +524,7 @@ export class PlanEditor {
   renderAudit() {
     if (!this.draft) return;
     const issues = this.audit(); const section = this.root.querySelector('.pe-audit'); section.classList.toggle('pe-audit-failed', issues.length > 0);
+    section.classList.toggle('pe-audit-pending', this.layoutPending && issues.length === 1);
     this.root.querySelector('.pe-audit-count').textContent = issues.length ? issues.length + ' to resolve' : 'Passed';
     const list = this.root.querySelector('.pe-audit-list'); list.replaceChildren();
     for (const issue of issues.length ? issues : ['Current geometry and room access checks passed.']) list.append(htmlNode('li', '', issue));
@@ -493,7 +539,7 @@ export class PlanEditor {
   renderCanvas() {
     if (!this.draft) return;
     const settings = this.displaySettings(); const L = settings.length_mm, W = settings.width_mm, t = settings.wall_thickness_mm;
-    const rect = this.svg.getBoundingClientRect(); const unit = this.view.width / (rect.width || 800); const font = 11 * unit;
+    const rect = this.svg.getBoundingClientRect(); const unit = this.view.width / (rect.width || 800); const font = 12 * unit;
     this.svg.replaceChildren(); this.applyView();
     const definitions = svgNode('defs'); const spacing = Math.max(this.spacing || 100, 50, Math.ceil(unit * 8 / 50) * 50);
     const pattern = svgNode('pattern', { id: this.uid + '-grid', width: spacing, height: spacing, patternUnits: 'userSpaceOnUse' });
@@ -510,12 +556,12 @@ export class PlanEditor {
         const [x, y] = room.label_point_mm;
         const group = svgNode('g', { 'data-pe-kind': 'room', 'data-pe-id': room.id, class: 'pe-room-label' });
         group.append(svgNode('text', { x, y: -y, 'text-anchor': 'middle', 'font-size': font * 1.15, fill: '#315c41', 'font-weight': 600 }, room.name));
-        group.append(svgNode('text', { x, y: -y + font * 1.7, 'text-anchor': 'middle', 'font-size': font * .9, fill: '#64806a' }, fmt(room.area_m2, 3) + ' m2'));
+        group.append(svgNode('text', { x, y: -y + font * 1.7, 'text-anchor': 'middle', 'font-size': font, fill: '#64806a' }, fmt(room.area_m2, 3) + ' m2'));
         this.svg.append(group);
       }
     }
     if (this.baseline && this.root.querySelector('.pe-show-baseline').checked && !same(this.baseline, this.draft)) {
-      const base = this.displaySettings(this.baseline); const ghost = svgNode('g', { 'pointer-events': 'none', opacity: '.85' });
+      const base = this.displaySettings(this.baseline); const ghost = svgNode('g', { class: 'pe-baseline', 'pointer-events': 'none', opacity: '.85' });
       ghost.append(svgNode('rect', { x: -base.wall_thickness_mm / 2, y: -base.width_mm - base.wall_thickness_mm / 2, width: base.length_mm + base.wall_thickness_mm, height: base.width_mm + base.wall_thickness_mm, fill: 'none', stroke: '#bd8b3e', 'stroke-width': 2, 'stroke-dasharray': '7 5', 'vector-effect': 'non-scaling-stroke' }));
       for (const partition of this.partitions(base)) if (Array.isArray(partition.start_mm) && Array.isArray(partition.end_mm)) {
         ghost.append(svgNode('line', { x1: partition.start_mm[0], y1: -partition.start_mm[1], x2: partition.end_mm[0], y2: -partition.end_mm[1], stroke: '#bd8b3e', 'stroke-width': 2, 'stroke-dasharray': '7 5', 'vector-effect': 'non-scaling-stroke' }));
@@ -580,13 +626,13 @@ export class PlanEditor {
       }
       group.append(svgNode('line', { x1: segment.start.x + outside.x, y1: -segment.start.y - outside.y, x2: segment.end.x + outside.x, y2: -segment.end.y - outside.y, stroke: 'transparent', 'stroke-width': Math.max(openingThickness, unit * 16), class: 'pe-opening-hit' }));
       const labelOffset = opening.kind === 'door' ? Math.max(350, opening.width_mm * .6) : 350;
-      group.append(svgNode('text', { x: segment.center.x + normal.x * labelOffset, y: -segment.center.y - normal.y * labelOffset, 'text-anchor': 'middle', 'dominant-baseline': 'middle', fill: colour, 'font-size': font, 'font-weight': selected ? 700 : 500 }, opening.id));
+      group.append(svgNode('text', { x: segment.center.x + normal.x * labelOffset, y: -segment.center.y - normal.y * labelOffset, 'text-anchor': 'middle', 'dominant-baseline': 'middle', fill: colour, 'font-size': font, 'font-weight': selected ? 600 : 500 }, opening.id));
       if (selected) group.append(svgNode('circle', { cx: segment.center.x + outside.x, cy: -segment.center.y - outside.y, r: unit * 5, fill: '#fff', stroke: colour, 'stroke-width': 2, 'vector-effect': 'non-scaling-stroke' }));
       this.svg.append(group);
     }
     const label = (x, y, text, attributes = {}) => this.svg.append(svgNode('text', { x, y, 'font-size': font, fill: '#6a8175', 'text-anchor': 'middle', ...attributes }, text));
     if (!this.partitions(settings).length && !this.rooms().length) {
-    label(L / 2, -W / 2 - font * .4, 'CLEAR INTERNAL PLAN', { 'font-size': font * .9, 'letter-spacing': font * .13 });
+    label(L / 2, -W / 2 - font * .4, 'CLEAR INTERNAL PLAN', { 'letter-spacing': font * .13 });
     label(L / 2, -W / 2 + font * 1.3, fmt(L / 1000, 2) + ' × ' + fmt(W / 1000, 2) + ' m', { 'font-size': font * 1.5, fill: '#254d3d' });
     label(L / 2, -W / 2 + font * 3.1, fmt(L * W / 1e6, 2) + ' m² clear floor area');
     }
@@ -600,15 +646,15 @@ export class PlanEditor {
     for (const [id, x, y, title] of [['east', L + t + unit * 18, -W / 2, 'Resize east wall / internal length'], ['north', L / 2, -W - t - unit * 18, 'Resize north wall / internal width'], ['corner', L + t + unit * 18, -W - t - unit * 18, 'Resize length and width']]) {
       const handle = svgNode('rect', { x: x - unit * 6, y: y - unit * 6, width: unit * 12, height: unit * 12, rx: unit * 2, fill: '#fff', stroke: '#0c776b', 'stroke-width': 2, 'vector-effect': 'non-scaling-stroke', 'data-pe-kind': 'resize', 'data-pe-id': id, class: 'pe-resize pe-resize-' + id }); handle.append(svgNode('title', {}, title)); this.svg.append(handle);
     }
-    label(-t - unit * 8, t + unit * 17, '0,0', { 'text-anchor': 'end', 'font-size': font * .85 });
+    label(-t - unit * 8, t + unit * 17, '0,0', { 'text-anchor': 'end' });
     this.svg.append(svgNode('circle', { cx: 0, cy: 0, r: unit * 3, fill: '#194c43', 'pointer-events': 'none' }));
     const northX = this.view.x + this.view.width - unit * 26, northY = this.view.y + unit * 34;
-    this.svg.append(svgNode('path', { d: 'M ' + northX + ' ' + (northY + unit * 15) + ' L ' + northX + ' ' + (northY - unit * 5) + ' M ' + (northX - unit * 4) + ' ' + northY + ' L ' + northX + ' ' + (northY - unit * 5) + ' L ' + (northX + unit * 4) + ' ' + northY, fill: 'none', stroke: '#547265', 'stroke-width': 1.5, 'vector-effect': 'non-scaling-stroke', 'pointer-events': 'none' })); label(northX, northY - unit * 12, 'N', { 'font-size': font * .85 });
+    this.svg.append(svgNode('path', { d: 'M ' + northX + ' ' + (northY + unit * 15) + ' L ' + northX + ' ' + (northY - unit * 5) + ' M ' + (northX - unit * 4) + ' ' + northY + ' L ' + northX + ' ' + (northY - unit * 5) + ' L ' + (northX + unit * 4) + ' ' + northY, fill: 'none', stroke: '#547265', 'stroke-width': 1.5, 'vector-effect': 'non-scaling-stroke', 'pointer-events': 'none' })); label(northX, northY - unit * 12, 'N');
     if (this.measurement?.start) {
       const start = this.measurement.start, end = this.measurement.end || this.measurement.preview;
       if (end) {
         this.svg.append(svgNode('line', { x1: start.x, y1: -start.y, x2: end.x, y2: -end.y, stroke: '#aa6c2b', 'stroke-width': 2, 'stroke-dasharray': '5 4', 'vector-effect': 'non-scaling-stroke', 'pointer-events': 'none' }));
-        label((start.x + end.x) / 2, -(start.y + end.y) / 2 - unit * 10, fmt(Math.hypot(end.x - start.x, end.y - start.y), 1) + ' mm', { fill: '#975e21', 'font-weight': 700, 'pointer-events': 'none' });
+        label((start.x + end.x) / 2, -(start.y + end.y) / 2 - unit * 10, fmt(Math.hypot(end.x - start.x, end.y - start.y), 1) + ' mm', { fill: '#975e21', 'font-weight': 600, 'pointer-events': 'none' });
       }
     }
     this.svg.classList.toggle('pe-invalid', this.audit().length > 0);

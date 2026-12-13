@@ -23,6 +23,8 @@ TEAL = colors.HexColor("#1B6D65")
 PALE = colors.HexColor("#EAF3F7")
 GREY = colors.HexColor("#586973")
 LINE = colors.HexColor("#C9D9DE")
+PLACEHOLDER = colors.HexColor("#98A2A8")
+CLIENT_HEADING_SIZE = 10.5
 
 
 def _text(value: Any, fallback: str = "") -> str:
@@ -107,12 +109,12 @@ class _BrandHeader(Flowable):
         pdf.line(8, y + 56, 66, y + 8)
         pdf.setFillColor(colors.HexColor("#F4F6F8"))
         pdf.rect(13, y + 23, 48, 18, fill=1, stroke=0)
-        pdf.setFillColor(GREY)
+        pdf.setFillColor(PLACEHOLDER)
         pdf.setFont("Helvetica-Bold", 9)
         pdf.drawCentredString(37, y + 29, "LOGO")
         self.name.drawOn(pdf, 92, self.height - self.name_height)
         pdf.setFillColor(INK)
-        pdf.setFont("Helvetica-Bold", 20)
+        pdf.setFont("Helvetica-Bold", 21)
         pdf.drawString(92, 12, "VARIATION QUOTE")
 
 
@@ -124,7 +126,7 @@ class _Acceptance(Flowable):
     def draw(self) -> None:
         pdf: Canvas = self.canv
         pdf.setFillColor(TEAL)
-        pdf.setFont("Helvetica-Bold", 11)
+        pdf.setFont("Helvetica-Bold", CLIENT_HEADING_SIZE)
         pdf.drawString(0, 98, "Acceptance")
         pdf.setFillColor(INK)
         pdf.setFont("Helvetica", 8)
@@ -253,6 +255,9 @@ def client_variation_quote_pdf(public: dict) -> bytes:
     if not isinstance(public, dict) or public.get("currency") != "AUD":
         raise ValueError("Client variation quotes require an AUD public projection")
     styles, width = _styles(), A4[0] - 72
+    styles["heading"].fontSize = CLIENT_HEADING_SIZE
+    if not public.get("builder_name"):
+        styles["builder"].textColor = PLACEHOLDER
     reference = _text(public.get("quote_reference"), "Variation quote")
     totals = public.get("totals")
     if not isinstance(totals, dict):
@@ -294,6 +299,7 @@ def client_variation_quote_pdf(public: dict) -> bytes:
                     for index, (label, value) in enumerate(summary)], [width*.70, width*.30])
     table.setStyle(TableStyle([("BACKGROUND", (0, 2), (-1, 2), PALE), ("BACKGROUND", (0, 7), (-1, 7), colors.HexColor("#E5F0ED")),
                                ("TOPPADDING", (0, 0), (-1, -1), 4), ("BOTTOMPADDING", (0, 0), (-1, -1), 4)]))
+    table.spaceAfter = 12
     story.append(table)
     for key in ("credit_policy", "admin_policy"):
         if public.get(key):

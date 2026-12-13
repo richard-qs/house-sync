@@ -97,11 +97,23 @@ function addAllowance(kind) {
   if (next > 999999) { errorMessage('No allowance IDs remain.'); return; }
   const item = { id: 'AL' + next, kind, description: kind === 'prime_cost' ? 'Prime cost allowance' : 'Provisional sum allowance', amount: 0, note: '' };
   reservedAllowanceIds.add(item.id); draftAllowances.push(item); renderAllowances(); setDirty();
+  const card = $('#quote-allowances').lastElementChild;
+  card?.scrollIntoView({ block: 'nearest' });
+  card?.querySelector('[data-allowance-field="description"]').focus();
 }
 
 function removeAllowance(id) {
   if (state.busy) return;
+  const focusIndex = document.activeElement?.matches('.allowance-remove:focus-visible')
+    ? draftAllowances.findIndex(item => item.id === id)
+    : -1;
   draftAllowances = draftAllowances.filter(item => item.id !== id); renderAllowances(); setDirty();
+  if (focusIndex >= 0) {
+    const list = $('#quote-allowances');
+    const neighbour = list.children[focusIndex] ?? list.lastElementChild;
+    neighbour?.scrollIntoView({ block: 'nearest' });
+    (neighbour?.querySelector('[data-allowance-field="kind"]') ?? $('#add-pc-allowance')).focus();
+  }
 }
 
 for (const entry of document.querySelectorAll('#brick-catalogue-products tr')) {
@@ -192,18 +204,14 @@ function drawingSettings(settings) {
   return Object.fromEntries(fields.map(field => [field, settings[field]]));
 }
 
-function syncDrawingPreview(settings) {
-  const result = state.result;
-  if ($('#panel-drawings').hidden) return;
-  const file = downloadURL(result?.files?.drawings_svg);
-  if (!file) return;
-  const image = $('#drawing-preview');
+function drawingStatus(text, phase) {
   const status = $('#drawing-status');
-  const draft = drawingSettings(settings);
-  const draftKey = stableSettings(draft);
-  const saved = draftKey === stableSettings(drawingSettings(comparableSettings(result.settings)));
-  const key = saved ? result.revision : draftKey;
-  if (drawingPreview.key === key) return;
+  status.textContent = text;
+  status.classList.toggle('empty-state', phase !== 'ready');
+  status.classList.toggle('is-loading', phase === 'loading');
+}
+
+function resetDrawingPreview(key) {
   clearTimeout(drawingPreview.timer);
   drawingPreview.controller?.abort();
   drawingPreview.key = key;
@@ -211,18 +219,59 @@ function syncDrawingPreview(settings) {
     URL.revokeObjectURL(drawingPreview.objectURL);
     drawingPreview.objectURL = null;
   }
+}
+
+function syncDrawingPreview(settings) {
+  const result = state.result;
+  if ($('#panel-drawings').hidden) return;
+  const file = downloadURL(result?.files?.drawings_svg);
+  if (!file) {
+    if (result) {
+      resetDrawingPreview(null);
+      $('#drawing-preview').hidden = true;
+      drawingStatus('No drawing is available for this revision.', 'empty');
+    }
+    return;
+  }
+  const image = $('#drawing-preview');
+  const draft = drawingSettings(settings);
+  const draftKey = stableSettings(draft);
+  const saved = draftKey === stableSettings(drawingSettings(comparableSettings(result.settings)));
+  const key = saved ? result.revision : draftKey;
+  if (drawingPreview.key === key) return;
+  resetDrawingPreview(key);
+  function displayImage(src, caption) {
+    // Reserve the previous sheet's space until the new SVG has its own dimensions.
+    if (image.naturalWidth && image.naturalHeight) {
+      image.style.aspectRatio = `auto ${image.naturalWidth} / ${image.naturalHeight}`;
+    }
+    $('#drawing-status').classList.toggle('is-draft-preview', !saved);
+    image.src = src;
+    image.hidden = false;
+    image.style.visibility = '';
+    if (!image.decode || (image.complete && image.naturalWidth)) {
+      drawingStatus(caption, 'ready');
+      return;
+    }
+    drawingStatus('Preparing drawings.', 'loading');
+    image.decode().then(() => {
+      if (drawingPreview.key === key) drawingStatus(caption, 'ready');
+    }, () => {
+      if (drawingPreview.key !== key) return;
+      image.hidden = true;
+      drawingPreview.key = null;
+      drawingStatus('The drawing could not be displayed.', 'empty');
+    });
+  }
   if (saved) {
     const url = new URL(file);
     url.searchParams.set('revision', result.revision);
-    image.src = url.href;
-    image.hidden = false;
-    image.style.visibility = '';
-    status.textContent = `Drawings from saved revision ${result.revision}.`;
+    displayImage(url.href, `Drawings from saved revision ${result.revision}.`);
     return;
   }
   // Keep the sheet's height while loading so a reader on the rear elevations stays in place.
   image.style.visibility = 'hidden';
-  status.textContent = 'Updating draft drawings…';
+  drawingStatus('Updating draft drawings…', 'loading');
   const controller = new AbortController();
   drawingPreview.controller = controller;
   drawingPreview.timer = setTimeout(async () => {
@@ -236,14 +285,11 @@ function syncDrawingPreview(settings) {
       const svg = await response.blob();
       if (controller.signal.aborted) return;
       drawingPreview.objectURL = URL.createObjectURL(svg);
-      image.src = drawingPreview.objectURL;
-      image.hidden = false;
-      image.style.visibility = '';
-      status.textContent = 'Draft drawings. Update house & documents to save and download this set.';
+      displayImage(drawingPreview.objectURL, 'Draft drawings. Update house & documents to save and download this set.');
     } catch (error) {
       if (controller.signal.aborted) return;
       drawingPreview.key = null;
-      status.textContent = `Draft drawings unavailable. ${error.message}`;
+      drawingStatus(`Draft drawings unavailable. ${error.message}`, 'empty');
     }
   }, 120);
 }
@@ -331,11 +377,15 @@ function renderPurchasing(result) {
   const body = $('#purchasing-body'); body.replaceChildren();
   $('#purchasing-revision').textContent = result?.revision ? `Source revision ${result.revision}` : 'No saved revision';
   $('#purchasing-count').textContent = `${rows.length} draft purchase order${rows.length === 1 ? '' : 's'}`;
-  $('#purchasing-empty').hidden = Boolean(rows.length);
+  const empty = $('#purchasing-empty');
+  empty.hidden = Boolean(rows.length);
+  empty.classList.toggle('is-loading', false);
+  empty.textContent = 'No saved BOQ items are available for purchase orders.';
   $('#purchasing-total').textContent = rows.length ? recordedMoney(result?.totals?.subtotal) : '\u2014';
   $('#purchase-orders-all').dataset.sourceRevision = result?.revision || '';
   for (const row of rows) {
     const tr = document.createElement('tr');
+    tr.classList.toggle('has-rate-override', row.rate_origin === 'override');
     const item = document.createElement('td'); const code = document.createElement('strong'); code.textContent = row.code || 'Item code not recorded'; item.append(code);
     const description = document.createElement('p'); description.textContent = row.description || 'Description not recorded'; item.append(description);
     if (row.group_name) { const scope = document.createElement('small'); scope.textContent = 'Scope: ' + row.group_name; item.append(scope); }
@@ -407,7 +457,30 @@ function setRateOverrideValue(code, value) {
 }
 
 function resetRateOverride(code) {
+  // Reset disables the button. Keep keyboard focus in the same row.
+  const button = document.activeElement;
+  const field = button?.matches('.reset-rate:focus-visible')
+    ? button.closest('.rate-field, tr')?.querySelector('input')
+    : null;
   setRateOverrideValue(code, '');
+  field?.focus({ preventScroll: true });
+}
+
+function itemCodeCell(value) {
+  const cell = document.createElement('td');
+  const code = String(value ?? '');
+  if (!code.includes('_')) {
+    cell.textContent = code;
+    return cell;
+  }
+  // Keep separators in the copied code while allowing breaks between its parts.
+  for (const part of code.split(/(?<=_)/)) {
+    const span = document.createElement('span');
+    span.className = 'item-code-part';
+    span.textContent = part;
+    cell.append(span);
+  }
+  return cell;
 }
 
 function renderRates() {
@@ -418,14 +491,28 @@ function renderRates() {
   $('#rate-library-error').hidden = !rateLibraryState.error;
   $('#rate-library-error').textContent = rateLibraryState.error;
   $('#refresh-rate-library').disabled = rateLibraryState.busy || state.busy;
-  const body = $('#rate-library-body'); body.replaceChildren();
+  $('#refresh-rate-library').setAttribute('aria-busy', String(rateLibraryState.busy));
+  $('#rate-library-difference').classList.toggle('is-loading', rateLibraryState.busy);
+  const body = $('#rate-library-body');
+  // Keep the active editor connected during refresh so even a partial decimal and caret survive.
+  let editing = document.activeElement?.closest('#rate-library-body tr');
+  if (editing) {
+    for (const row of [...body.rows]) if (row !== editing) row.remove();
+  } else body.replaceChildren();
   for (const row of Object.values(library?.rows || {})) {
     const tr = document.createElement('tr');
-    for (const value of [row.code, row.description, row.unit, number(row.rate), row.currency, row.source, row.effective_date, row.notes]) {
+    tr.append(itemCodeCell(row.code));
+    for (const value of [row.description, row.unit, number(row.rate), row.currency, row.source, row.effective_date, row.notes]) {
       const cell = document.createElement('td'); cell.textContent = String(value ?? ''); tr.append(cell);
     }
     if (Object.hasOwn(overrideFields, row.code)) {
       const key = row.code.toLowerCase().replaceAll('_', '-');
+      if (editing?.querySelector('input')?.id === 'rates-override-' + key) {
+        // Replace the library cells only. syncRatePanelOverrides updates the controls below.
+        [...tr.cells].forEach((cell, index) => editing.cells[index].replaceWith(cell));
+        editing = null;
+        continue;
+      }
       const overrideCell = document.createElement('td'); overrideCell.className = 'library-override-cell';
       const input = document.createElement('input'); input.id = 'rates-override-' + key; input.type = 'number'; input.min = '0'; input.max = '1000000'; input.step = 'any'; input.placeholder = 'Use library'; input.value = $(overrideFields[row.code]).value;
       input.setAttribute('aria-label', row.code + ' design override rate'); input.addEventListener('input', () => setRateOverrideValue(row.code, input.value));
@@ -434,12 +521,26 @@ function renderRates() {
       const resetCell = document.createElement('td');
       const button = document.createElement('button'); button.id = 'rates-reset-' + key; button.type = 'button'; button.className = 'reset-rate'; button.textContent = 'Use library'; button.setAttribute('aria-label', 'Reset ' + row.code + ' to library'); button.addEventListener('click', () => resetRateOverride(row.code)); resetCell.append(button); tr.append(resetCell);
     }
-    body.append(tr);
+    if (editing) editing.before(tr);
+    else body.append(tr);
   }
+  editing?.remove(); // The refreshed library no longer includes this row.
   syncRatePanelOverrides();
 }
 
+// Temporarily disabling a button can leave keyboard focus on the page body.
+function rememberButtonFocus(selector) {
+  const button = document.activeElement;
+  const hadFocus = button?.matches(selector + ':focus-visible');
+  return (fallback = null) => {
+    if (!hadFocus || document.activeElement !== document.body) return;
+    const target = button.disabled && fallback ? fallback : button;
+    target.focus({ preventScroll: true });
+  };
+}
+
 async function refreshRateLibrary() {
+  const restoreFocus = rememberButtonFocus('#refresh-rate-library');
   const request = ++rateLibraryState.request;
   rateLibraryState.busy = true; renderRates();
   try {
@@ -454,13 +555,15 @@ async function refreshRateLibrary() {
     if (request === rateLibraryState.request) {
       rateLibraryState.busy = false; renderRates(); updateOverrideHints();
       if (state.result) setDirty(false);
+      restoreFocus();
     }
   }
 }
 
 function rateBasis(row, result) {
   const origin = row.rate_origin || (Object.hasOwn(comparableSettings(result.settings).rate_overrides, row.rate_code ?? row.code) ? 'override' : result.rate_library ? 'library' : 'legacy');
-  return [origin === 'override' ? 'Override' : origin === 'library' ? 'Library' : 'Saved legacy rate', row.rate_source, row.rate_effective_date].filter(Boolean).join(' | ');
+  const text = [origin === 'override' ? 'Override' : origin === 'library' ? 'Library' : 'Saved legacy rate', row.rate_source, row.rate_effective_date].filter(Boolean).join(' | ');
+  return { text, isOverride: origin === 'override' };
 }
 
 function renderBOQ(result) {
@@ -468,11 +571,21 @@ function renderBOQ(result) {
   body.replaceChildren();
   const line = row => {
     const tr = document.createElement('tr');
-    const values = [row.code, row.description, number(row.net_quantity ?? row.quantity, 3), `${number(row.wastage_percent ?? 0)}%`, number(row.gross_quantity ?? row.quantity, 3), row.unit, number(row.rate), rateBasis(row, result), number(row.amount)];
+    tr.append(itemCodeCell(row.code));
+    const basis = rateBasis(row, result);
+    if (basis.isOverride) tr.classList.add('has-rate-override');
+    const values = [row.description, number(row.net_quantity ?? row.quantity, 3), `${number(row.wastage_percent ?? 0)}%`, number(row.gross_quantity ?? row.quantity, 3), row.unit, number(row.rate), basis.text, number(row.amount)];
     for (const value of values) { const td = document.createElement('td'); td.textContent = String(value ?? ''); tr.append(td); }
     body.append(tr);
   };
-  if (result.boq_groups?.length) {
+  if (!result.boq?.length) {
+    const row = document.createElement('tr');
+    const cell = document.createElement('td');
+    cell.colSpan = 9;
+    cell.className = 'empty-state';
+    cell.textContent = 'This revision has no BOQ items.';
+    row.append(cell); body.append(row);
+  } else if (result.boq_groups?.length) {
     const grouped = new Map(result.boq_groups.map(group => [group.id, []]));
     for (const row of result.boq) grouped.get(row.group_id)?.push(row);
     for (const group of result.boq_groups) {
@@ -482,6 +595,7 @@ function renderBOQ(result) {
       tr.append(title); body.append(tr);
       for (const row of grouped.get(group.id) ?? []) line(row);
       const subtotal = document.createElement('tr');
+      subtotal.className = 'table-total';
       const label = document.createElement('th'); label.colSpan = 8; label.textContent = group.name + ' subtotal';
       const value = document.createElement('td'); value.textContent = money(group.subtotal, result.settings.currency);
       subtotal.append(label, value); body.append(subtotal);
@@ -496,6 +610,7 @@ function renderSpec(result, draft = null) {
   const settings = normalizeBoqSettings(result.settings);
   const drawing = result.drawing || {};
   $('#spec-title').textContent = draft?.project_name ?? settings.project_name;
+  $('#spec-revision').classList.toggle('is-draft-preview', Boolean(draft));
   $('#spec-revision').textContent = draft
     ? 'Draft finish preview · Choose Update house & documents for the measured schedules and downloads.'
     : `Design revision ${result.revision} · dimensions in millimetres`;
@@ -547,7 +662,8 @@ function renderSpec(result, draft = null) {
   }
   for (const row of result.boq || []) if (trades.has(row.rate_code || row.code)) {
     const trade = (row.rate_code || row.code).replaceAll('_', ' ').toLowerCase();
-    section(row.group_name ? row.group_name + ' · ' + trade : trade, [row.description, `Net ${number(row.net_quantity, 3)} ${row.unit}; wastage ${number(row.wastage_percent)}%; gross ${number(row.gross_quantity, 3)} ${row.unit}.`]);
+    const detail = section(row.group_name ? row.group_name + ' · ' + trade : trade, [row.description, `Net ${number(row.net_quantity, 3)} ${row.unit}; wastage ${number(row.wastage_percent)}%; gross ${number(row.gross_quantity, 3)} ${row.unit}.`]);
+    detail.classList.add('spec-trade');
   }
   section('04 · Quantities & pricing', [result.measurement_rule || 'Quantities are derived from the compiled house geometry. Paint excludes openings and reveals.', `BOQ values use saved unit rates in ${settings.currency}, with each item recording its rate source and effective date. The subtotal covers only modelled scope. All issued files should retain design revision ${result.revision}.`]);
 }
@@ -717,6 +833,7 @@ async function refreshComparisons(result, previousRevision, fromBuild = false) {
 async function compareSavedRevisions() {
   const pair = comparisonPair();
   if (!pair.before || !pair.after) return;
+  const restoreFocus = rememberButtonFocus('#compare-button');
   const request = ++comparison.request;
   comparison.busy = true;
   $('#comparison-result').hidden = true; $('#client-quote-summary').hidden = true;
@@ -738,7 +855,10 @@ async function compareSavedRevisions() {
     $('#comparison-status').textContent = 'Comparison needs attention.';
     comparisonError(error.message);
   } finally {
-    if (request === comparison.request) { comparison.busy = false; setComparisonDownloads(); }
+    if (request === comparison.request) {
+      comparison.busy = false; setComparisonDownloads();
+      restoreFocus();
+    }
   }
 }
 
@@ -780,9 +900,12 @@ function renderComparison(result) {
     }
     if (item.element_ids?.length) { const ids = document.createElement('small'); ids.textContent = `Elements: ${item.element_ids.join(', ')}`; description.append(ids); }
     if (item.before_rate_origin || item.after_rate_origin) {
-      const provenance = document.createElement('small');
-      provenance.textContent = `Rate A: ${item.before_rate_origin || 'legacy'} | ${item.before_rate_source || 'source not recorded'} | ${item.before_rate_effective_date || 'date not recorded'}. Rate B: ${item.after_rate_origin || 'legacy'} | ${item.after_rate_source || 'source not recorded'} | ${item.after_rate_effective_date || 'date not recorded'}.`;
-      description.append(provenance);
+      const rateA = document.createElement('small');
+      const rateB = document.createElement('small');
+      rateA.className = rateB.className = 'comparison-rate';
+      rateA.textContent = `Rate A: ${item.before_rate_origin || 'legacy'} | ${item.before_rate_source || 'source not recorded'} | ${item.before_rate_effective_date || 'date not recorded'}. `;
+      rateB.textContent = `Rate B: ${item.after_rate_origin || 'legacy'} | ${item.after_rate_source || 'source not recorded'} | ${item.after_rate_effective_date || 'date not recorded'}.`;
+      description.append(rateA, rateB);
     }
     if (item.library_rate_effect !== undefined || item.override_rate_effect !== undefined) {
       const effects = document.createElement('small'); effects.textContent = `Library rate effect ${signedMoney(item.library_rate_effect, currency)}; override rate effect ${signedMoney(item.override_rate_effect, currency)}.`; description.append(effects);
@@ -921,6 +1044,7 @@ async function repriceSavedRevision(event) {
   const asAt = $('#repricing-date').value;
   const before = $('#repricing-before').value;
   if (!revision || !asAt || repricing.busy || repricing.savingOrder || repricing.savingSurcharge) return;
+  const restoreFocus = rememberButtonFocus('#repricing-submit');
   clearRepriceResult('Applying dated rates and preparing draft purchase orders…');
   const request = repricing.request;
   repricing.busy = true;
@@ -940,6 +1064,7 @@ async function repriceSavedRevision(event) {
     if (request === repricing.request) {
       repricing.busy = false;
       setRepriceButton();
+      restoreFocus();
     }
   }
 }
@@ -997,6 +1122,7 @@ async function saveSurcharge(event) {
     type: $('#surcharge-type').value, amount: Number($('#surcharge-amount').value), component: $('#surcharge-component').value,
     scope: { type: scopeType, ...(scopeType === 'library' ? {} : { values }) },
   };
+  const restoreFocus = rememberButtonFocus('#surcharge-submit');
   repricing.savingSurcharge = true;
   $('#surcharge-submit').disabled = true;
   setRepriceButton();
@@ -1014,6 +1140,7 @@ async function saveSurcharge(event) {
     repricing.savingSurcharge = false;
     $('#surcharge-submit').disabled = false;
     setRepriceButton();
+    restoreFocus();
   }
 }
 
@@ -1072,6 +1199,7 @@ async function saveOrderStatus(event) {
   const status = $('#repricing-order-status').value;
   if (!revision || !code || repricing.savingOrder) return;
   const request = ++repricing.orderRequest;
+  const restoreFocus = rememberButtonFocus('#repricing-order-submit');
   repricing.savingOrder = true;
   $('#repricing-order-code').disabled = true;
   repriceError('#repricing-order-error');
@@ -1090,6 +1218,8 @@ async function saveOrderStatus(event) {
     $('#repricing-order-code').disabled = false;
     syncOrderStatus(false);
     setRepriceButton();
+    // Saving successfully leaves the submit button disabled until the status changes.
+    if (request === repricing.orderRequest) restoreFocus($('#repricing-order-status'));
   }
 }
 
@@ -1100,6 +1230,7 @@ async function buildHouse(event) {
   if (planIssues.length) { errorMessage('Plan needs attention: ' + planIssues.join(' ')); showView('plan'); return; }
   errorMessage('');
   const submitted = settingsFromForm();
+  const restoreFocus = rememberButtonFocus(':is(#build-button, .pe-apply)');
   setBusy(true);
   try {
     const result = await fetchJSON('/api/build', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(submitted) });
@@ -1111,7 +1242,25 @@ async function buildHouse(event) {
     $('#form-status').textContent = 'The previous revision is preserved. Check the values and try again.';
     $('#sync-status').textContent = 'Update needs attention';
     $('#sync-status').classList.add('pending');
-  } finally { setBusy(false); }
+  } finally {
+    setBusy(false);
+    restoreFocus();
+  }
+}
+
+const modelEdges = { color: 0x485e55, opacity: .18 };
+const selectedWallEdges = { color: 0x123f3d, opacity: 1 };
+
+function highlightModelPart(part, selected) {
+  part.material.emissive.set(selected ? 0x143d36 : 0x000000);
+  if (part.userData.kind !== 'wall') return;
+
+  // Keep the outline visible on its own wall while retaining occlusion by nearer objects.
+  part.material.polygonOffset = selected;
+  part.material.polygonOffsetFactor = selected ? 1 : 0;
+  part.material.polygonOffsetUnits = selected ? 1 : 0;
+  const edges = part.children.find(child => child.isLineSegments);
+  edges.material.setValues(selected ? selectedWallEdges : modelEdges);
 }
 
 function initializeViewer() {
@@ -1130,12 +1279,18 @@ function initializeViewer() {
     const sun = new THREE.DirectionalLight(0xfff7e7, 3.1);
     sun.position.set(-9, -13, 19); sun.castShadow = true;
     sun.shadow.mapSize.set(2048, 2048); sun.shadow.camera.left = -40; sun.shadow.camera.right = 40; sun.shadow.camera.top = 40; sun.shadow.camera.bottom = -40;
-    sun.shadow.normalBias = .025; viewer.scene.add(sun);
+    // Keep flat wall finishes free of self-shadow stripes at this shadow map resolution.
+    sun.shadow.normalBias = .05; viewer.scene.add(sun);
     const fill = new THREE.DirectionalLight(0xc8e6ee, 1.25); fill.position.set(12, 8, 10); viewer.scene.add(fill);
     const grid = new THREE.GridHelper(150, 150, 0xc5d4cc, 0xdbe5df); grid.rotation.x = Math.PI / 2; grid.position.z = -.20; grid.material.transparent = true; grid.material.opacity = .28; viewer.scene.add(grid);
     const ground = new THREE.Mesh(new THREE.PlaneGeometry(160, 160), new THREE.ShadowMaterial({ opacity: .12 })); ground.position.z = -.17; ground.receiveShadow = true; viewer.scene.add(ground);
     viewer.controls = new OrbitControls(viewer.camera, viewer.renderer.domElement);
-    viewer.controls.enableDamping = true; viewer.controls.dampingFactor = .08; viewer.controls.maxPolarAngle = Math.PI / 2 - .02;
+    viewer.controls.cursorStyle = 'grab';
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const syncDamping = () => { viewer.controls.enableDamping = !reducedMotion.matches; };
+    syncDamping();
+    reducedMotion.addEventListener('change', syncDamping);
+    viewer.controls.dampingFactor = .08; viewer.controls.maxPolarAngle = Math.PI / 2 - .02;
     viewer.controls.minDistance = 2; viewer.controls.maxDistance = 160;
     const resize = () => { const width = viewport.clientWidth, height = viewport.clientHeight; if (width && height) { viewer.renderer.setSize(width, height); viewer.camera.aspect = width / height; viewer.camera.updateProjectionMatrix(); } };
     new ResizeObserver(resize).observe(viewport);
@@ -1147,16 +1302,17 @@ function initializeViewer() {
       const rect = viewport.getBoundingClientRect();
       const ray = new THREE.Raycaster(); ray.setFromCamera(new THREE.Vector2((event.clientX - rect.left) / rect.width * 2 - 1, -(event.clientY - rect.top) / rect.height * 2 + 1), viewer.camera);
       const hit = ray.intersectObjects(viewer.parts.filter(part => part.visible), false)[0];
-      if (viewer.selected) viewer.selected.material.emissive.set(0x000000);
+      if (viewer.selected) highlightModelPart(viewer.selected, false);
       viewer.selected = hit?.object || null;
       viewer.selectedFace = hit?.faceIndex;
-      if (viewer.selected) viewer.selected.material.emissive.set(0x143d36);
+      if (viewer.selected) highlightModelPart(viewer.selected, true);
       describeSelectedElement(settingsFromForm());
     });
     resetCamera();
   } catch (error) {
     viewer.renderer = null;
-    $('#viewer-message').textContent = '3D display is unavailable in this browser. You can still edit the house and use the drawings and documents.';
+    $('#viewer-message').classList.remove('is-loading');
+    $('#viewer-message').textContent = '3D display is unavailable in this browser.';
     console.error('House Sync viewer:', error);
   }
 }
@@ -1171,6 +1327,7 @@ function resetCamera() {
 
 function describeSelectedElement(settings) {
   const part = viewer.selected;
+  $('#selected-element').classList.toggle('is-selected', Boolean(part));
   if (!part) { $('#selected-element').textContent = 'Select an element to inspect'; return; }
   const { id, name, kind, faceSlots, partition } = part.userData;
   let label = name || kind;
@@ -1274,7 +1431,7 @@ function renderModel(mesh) {
     else if (item.kind === 'wall' && (item.internal || item.partition_id)) Object.assign(part.userData, { partition: true, savedColour: item.colour });
     if (isRoom) part.position.z = .003;
     part.castShadow = !isGlass && !isRoom; part.receiveShadow = true;
-    const edges = new THREE.LineSegments(new THREE.EdgesGeometry(geometry, 35), new THREE.LineBasicMaterial({ color: 0x485e55, transparent: true, opacity: .18 })); part.add(edges);
+    const edges = new THREE.LineSegments(new THREE.EdgesGeometry(geometry, 35), new THREE.LineBasicMaterial({ ...modelEdges, transparent: true })); part.add(edges);
     viewer.parts.push(part); viewer.group.add(part);
   }
   viewer.scene.add(viewer.group);
@@ -1288,7 +1445,11 @@ function renderModel(mesh) {
     viewer.controls.target.copy(viewer.target);
     viewer.controls.update();
   }
-  $('#viewer-message').hidden = Boolean(viewer.parts.length);
+  const message = $('#viewer-message');
+  message.classList.remove('is-loading');
+  message.textContent = 'No model geometry is available for this revision.';
+  message.hidden = Boolean(viewer.parts.length);
+  $('#selected-element').classList.remove('is-selected');
   $('#selected-element').textContent = 'Select an element to inspect';
 }
 
@@ -1322,6 +1483,10 @@ document.querySelectorAll('.paint-swatch').forEach(button => button.addEventList
   updateSwatches(); setDirty();
 }));
 function showView(name) {
+  // Reset before the next panel loads so a late drawing cannot anchor the page at its footer.
+  if ($('#panel-' + name).hidden && window.scrollY && getComputedStyle($('.view-tabs')).position === 'sticky') {
+    window.scrollTo(0, 0);
+  }
   document.querySelectorAll('.view-tab').forEach(tab => { const active = tab.dataset.panel === name; tab.classList.toggle('active', active); tab.setAttribute('aria-selected', String(active)); });
   document.querySelectorAll('.view-panel').forEach(panel => { panel.hidden = panel.id !== 'panel-' + name; });
   if (name === 'plan') planEditor?.focus();
@@ -1369,12 +1534,23 @@ planEditor = new PlanEditor($('#plan-editor'), {
   }),
   onChange(settings) { if (state.busy) return; fillForm(settings); setDirty(false); },
   onApply() { void buildHouse(); },
-  onReviewSaved() { showView('changes'); },
+  onReviewSaved() {
+    showView('changes');
+    $('#compare-before').focus();
+  },
 });
 planEditor.setDraft(settingsFromForm(), { resetHistory: true });
 initialFormLoading(true);
 initializeViewer();
 setBusy(true);
 try { resultReceived(await fetchJSON('/api/state'), true); }
-catch (error) { errorMessage(error.message); $('#form-status').textContent = 'Use Update house & documents to try generating your house.'; $('#sync-status').textContent = 'Ready to generate'; }
+catch (error) {
+  errorMessage(error.message);
+  $('#form-status').textContent = 'Use Update house & documents to try generating your house.';
+  $('#sync-status').textContent = 'Ready to generate';
+  for (const message of document.querySelectorAll('.empty-state.is-loading')) {
+    message.classList.remove('is-loading');
+    message.textContent = 'No saved revision is available.';
+  }
+}
 finally { initialFormLoading(false); setBusy(false); }

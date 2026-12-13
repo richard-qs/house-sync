@@ -12,182 +12,270 @@
 </head>
 <body>
   <header class="app-header">
-    <a class="brand" href="/" aria-label="House Sync home"><span class="brand-icon" aria-hidden="true">⌂</span><span>house<span class="brand-accent">sync</span></span><span class="alpha-label">EARLY PREVIEW</span></a>
-    <span class="header-caption">One house. A coordinated set of documents.</span>
-    <div id="revision-pill" class="revision-pill"><span class="status-dot"></span><span id="revision-label">Preparing first revision</span></div>
+    <a class="brand" href="/" aria-label="House Sync home">
+      <svg class="brand-icon" aria-hidden="true" viewBox="0 0 32 32" width="32" height="32">
+        <rect width="32" height="32" rx="8" fill="currentColor"/>
+        <path d="M6.5 15.5 16 7.5l9.5 8M9 14v10h5v-6h4v6h5V14" fill="none" stroke="white" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>house<span class="brand-accent">sync</span></span>
+    </a>
+    <span class="alpha-label badge">EARLY PREVIEW</span>
+    <span class="header-caption" hidden>One house. A coordinated set of documents.</span>
+    <div id="revision-pill" class="revision-pill badge"><span class="status-dot"></span><span id="revision-label">Preparing first revision</span></div>
   </header>
   <main class="app-layout">
     <aside class="sidebar">
-      <div class="sidebar-heading"><span class="eyebrow">YOUR PROJECT</span><h1>Make it your home.</h1><p>Edit from the plan. Keep every output in step.</p></div>
       <form id="house-form">
-        <label class="field">Project name<input id="project-name" name="project_name" maxlength="120" value="My first house" required></label>
-        <div class="section-heading"><h2>Dimensions</h2><span>metres</span></div>
-        <div class="field-grid">
-          <label class="field">Internal length<div class="input-unit"><input id="length" type="number" min="3" max="30" step="0.001" value="10" required><span>m</span></div></label>
-          <label class="field">Internal width<div class="input-unit"><input id="width" type="number" min="3" max="30" step="0.001" value="8" required><span>m</span></div></label>
-          <label class="field">Wall height<div class="input-unit"><input id="height" type="number" min="2.4" max="5" step="0.001" value="3" required><span>m</span></div></label>
-          <label class="field">Wall thickness<div class="input-unit"><input id="thickness" type="number" min="0.1" max="0.5" step="0.001" value="0.2" required><span>m</span></div></label>
+        <div class="sidebar-fields">
+          <div class="sidebar-heading"><span class="eyebrow">YOUR PROJECT</span><h1>Design inputs</h1><p>Edit from the plan. Keep every output in step.</p></div>
+          <details class="field-section" open>
+            <summary>Shell and dimensions</summary>
+            <label class="field">Project name<input id="project-name" name="project_name" maxlength="120" value="Untitled project" required></label>
+            <div class="section-heading"><h2>Dimensions</h2><span>metres</span></div>
+            <div class="field-grid">
+              <label class="field">Internal length<div class="input-unit"><input id="length" type="number" min="3" max="30" step="0.001" value="10" required><span>m</span></div></label>
+              <label class="field">Internal width<div class="input-unit"><input id="width" type="number" min="3" max="30" step="0.001" value="8" required><span>m</span></div></label>
+              <label class="field">Wall height<div class="input-unit"><input id="height" type="number" min="2.4" max="5" step="0.001" value="3" required><span>m</span></div></label>
+              <label class="field">Wall thickness<div class="input-unit"><input id="thickness" type="number" min="0.1" max="0.5" step="0.001" value="0.2" required><span>m</span></div></label>
+            </div>
+            <p class="field-note">Shell dimensions are clear inside the exterior walls. Partitions reduce individual room areas.</p>
+          </details>
+          <details class="field-section" open>
+            <summary>Finishes</summary>
+            <div class="section-heading"><h2>External brick leaf</h2><span>outside</span></div>
+            <label class="field">External finish<select id="exterior-kind"><option value="facebrick">Exposed facebrick</option><option value="rendered_paint">Render and paint</option></select></label>
+            <div class="paint-presets" data-side="outside" role="group" aria-label="External colour presets">
+              <button class="paint-swatch btn btn-tertiary" type="button" data-colour="#AD684F" data-name="Terracotta facebrick" aria-label="Terracotta" title="Terracotta" aria-pressed="false" style="--swatch:#AD684F"></button>
+              <button class="paint-swatch btn btn-tertiary" type="button" data-colour="#C99480" data-name="Rose" aria-label="Rose" title="Rose" aria-pressed="false" style="--swatch:#C99480"></button>
+              <button class="paint-swatch btn btn-tertiary" type="button" data-colour="#D5BD99" data-name="Sandstone" aria-label="Sandstone" title="Sandstone" aria-pressed="false" style="--swatch:#D5BD99"></button>
+              <button class="paint-swatch btn btn-tertiary" type="button" data-colour="#795746" data-name="Umber" aria-label="Umber" title="Umber" aria-pressed="false" style="--swatch:#795746"></button>
+              <button class="paint-swatch btn btn-tertiary" type="button" data-colour="#575656" data-name="Charcoal" aria-label="Charcoal" title="Charcoal" aria-pressed="false" style="--swatch:#575656"></button>
+              <label class="custom-swatch" title="Choose external colour"><input id="exterior-hex" type="color" value="#ad684f" aria-label="Custom external colour"><span aria-hidden="true">+</span></label>
+            </div>
+            <label class="field">External finish description<input id="exterior-name" list="brick-product-names" maxlength="80" value="Terracotta facebrick" required></label>
+            <datalist id="brick-product-names"></datalist>
+            <p class="field-note" id="brick-catalogue-note">The NSW brick names come from the Rates catalogue. Choose a preview colour separately.</p>
+            <div class="section-heading"><h2>Internal brick leaf</h2><span>room side</span></div>
+            <label class="field">Internal finish<select id="inner-leaf-finish"><option value="plaster_paint">Plaster and paint</option><option value="bare_brick">Bare brick, ready for finishes</option></select></label>
+            <div id="bare-brick-controls" hidden>
+              <label class="field">Bare brick colour<input id="inner-brick-hex" type="color" value="#b88465"></label>
+              <p class="field-note">Plaster and paint are omitted from the inner brick leaf. Internal partitions keep their room finishes.</p>
+            </div>
+            <div id="interior-paint-controls">
+            <div class="paint-presets" data-side="inside" role="group" aria-label="Internal paint colour presets">
+              <button class="paint-swatch active btn btn-tertiary" type="button" data-colour="#ADD8E6" data-name="Light blue" title="Light blue" aria-label="Light blue" aria-pressed="true" style="--swatch:#ADD8E6"></button>
+              <button class="paint-swatch btn btn-tertiary" type="button" data-colour="#F3EDE0" data-name="Warm white" title="Warm white" aria-label="Warm white" aria-pressed="false" style="--swatch:#F3EDE0"></button>
+              <button class="paint-swatch btn btn-tertiary" type="button" data-colour="#A7B5A1" data-name="Sage green" title="Sage green" aria-label="Sage green" aria-pressed="false" style="--swatch:#A7B5A1"></button>
+              <button class="paint-swatch btn btn-tertiary" type="button" data-colour="#D5B1A0" data-name="Soft terracotta" title="Soft terracotta" aria-label="Soft terracotta" aria-pressed="false" style="--swatch:#D5B1A0"></button>
+              <button class="paint-swatch btn btn-tertiary" type="button" data-colour="#B6BCC3" data-name="Cool grey" title="Cool grey" aria-label="Cool grey" aria-pressed="false" style="--swatch:#B6BCC3"></button>
+              <label class="custom-swatch" title="Choose custom colour"><input id="paint-hex" type="color" value="#add8e6" aria-label="Custom paint colour"><span aria-hidden="true">+</span></label>
+            </div>
+            <label class="field">Internal paint description<input id="paint-colour" maxlength="80" value="Light blue" required></label>
+            </div>
+            <label class="field" id="paint-coats-field">Paint coats<input id="paint-coats" type="number" min="1" max="10" step="1" value="2" required></label>
+            <p class="field-note" id="paint-coats-note">The coat count applies to all painted faces.</p>
+          </details>
+          <details class="field-section">
+            <summary>Pricing</summary>
+            <details class="rate-details">
+              <summary>Rate overrides <span>blank = library</span></summary>
+              <p class="field-note">The shared CSV supplies rates. Enter an optional design override below, or choose Use library to reset one item. Zero is an explicit override.</p>
+              <label class="field">Design currency<select id="currency"><option selected>AUD</option><option>SGD</option><option>MYR</option><option>USD</option><option>GBP</option></select></label>
+              <p class="field-note">No currency conversion. A design in a different currency from the library needs an override for every item, including doors and windows separately.</p>
+              <div class="override-item"><div class="rate-field"><label for="override-floor">Floor slab / m2</label><input id="override-floor" type="number" min="0" max="1000000" step="any" value="" placeholder="Use library" aria-describedby="library-rate-floor"><button id="reset-floor" type="button" class="reset-rate btn btn-secondary" data-reset-override="FLOOR" disabled>Use library</button></div><p id="library-rate-floor" class="override-library">Library not loaded.</p></div>
+              <div class="override-item"><div class="rate-field"><label for="override-wall">Wall construction / m3</label><input id="override-wall" type="number" min="0" max="1000000" step="any" value="" placeholder="Use library" aria-describedby="library-rate-wall"><button id="reset-wall" type="button" class="reset-rate btn btn-secondary" data-reset-override="WALL" disabled>Use library</button></div><p id="library-rate-wall" class="override-library">Library not loaded.</p></div>
+              <div class="override-item"><div class="rate-field"><label for="override-roof">Roof / m2</label><input id="override-roof" type="number" min="0" max="1000000" step="any" value="" placeholder="Use library" aria-describedby="library-rate-roof"><button id="reset-roof" type="button" class="reset-rate btn btn-secondary" data-reset-override="ROOF" disabled>Use library</button></div><p id="library-rate-roof" class="override-library">Library not loaded.</p></div>
+              <div class="override-item"><div class="rate-field"><label for="override-paint">Paint per coat / m2</label><input id="override-paint" type="number" min="0" max="1000000" step="any" value="" placeholder="Use library" aria-describedby="library-rate-paint"><button id="reset-paint" type="button" class="reset-rate btn btn-secondary" data-reset-override="PAINT" disabled>Use library</button></div><p id="library-rate-paint" class="override-library">Library not loaded.</p></div>
+              <div class="override-item"><div class="rate-field"><label for="override-door">Doors / each</label><input id="override-door" type="number" min="0" max="1000000" step="any" value="" placeholder="Use library" aria-describedby="library-rate-door"><button id="reset-door" type="button" class="reset-rate btn btn-secondary" data-reset-override="DOOR" disabled>Use library</button></div><p id="library-rate-door" class="override-library">Library not loaded.</p></div>
+              <div class="override-item"><div class="rate-field"><label for="override-window">Windows / each</label><input id="override-window" type="number" min="0" max="1000000" step="any" value="" placeholder="Use library" aria-describedby="library-rate-window"><button id="reset-window" type="button" class="reset-rate btn btn-secondary" data-reset-override="WINDOW" disabled>Use library</button></div><p id="library-rate-window" class="override-library">Library not loaded.</p></div>
+              <div class="override-item"><div class="rate-field"><label for="override-floor-finish">Floor finish / m2</label><input id="override-floor-finish" type="number" min="0" max="1000000" step="any" value="" placeholder="Use library" aria-describedby="library-rate-floor-finish"><button id="reset-floor-finish" type="button" class="reset-rate btn btn-secondary" data-reset-override="FLOOR_FINISH" disabled>Use library</button></div><p id="library-rate-floor-finish" class="override-library">Library not loaded.</p></div>
+              <div class="override-item"><div class="rate-field"><label for="override-ceiling">Ceiling / m2</label><input id="override-ceiling" type="number" min="0" max="1000000" step="any" value="" placeholder="Use library" aria-describedby="library-rate-ceiling"><button id="reset-ceiling" type="button" class="reset-rate btn btn-secondary" data-reset-override="CEILING" disabled>Use library</button></div><p id="library-rate-ceiling" class="override-library">Library not loaded.</p></div>
+              <div class="override-item"><div class="rate-field"><label for="override-skirting">Skirting / m</label><input id="override-skirting" type="number" min="0" max="1000000" step="any" value="" placeholder="Use library" aria-describedby="library-rate-skirting"><button id="reset-skirting" type="button" class="reset-rate btn btn-secondary" data-reset-override="SKIRTING" disabled>Use library</button></div><p id="library-rate-skirting" class="override-library">Library not loaded.</p></div>
+              <div class="override-item"><div class="rate-field"><label for="override-internal-plaster">Internal plaster/render / m2</label><input id="override-internal-plaster" type="number" min="0" max="1000000" step="any" value="" placeholder="Use library" aria-describedby="library-rate-internal-plaster"><button id="reset-internal-plaster" type="button" class="reset-rate btn btn-secondary" data-reset-override="INTERNAL_PLASTER" disabled>Use library</button></div><p id="library-rate-internal-plaster" class="override-library">Library not loaded.</p></div>
+              <div class="override-item"><div class="rate-field"><label for="override-external-render">External render / m2</label><input id="override-external-render" type="number" min="0" max="1000000" step="any" value="" placeholder="Use library" aria-describedby="library-rate-external-render"><button id="reset-external-render" type="button" class="reset-rate btn btn-secondary" data-reset-override="EXTERNAL_RENDER" disabled>Use library</button></div><p id="library-rate-external-render" class="override-library">Library not loaded.</p></div>
+              <label class="field">Override source<input id="rate-source" maxlength="240" value="Illustrative AUD rates, not a tender estimate; no supplier quotes" required></label>
+              <label class="field">Override date<input id="rate-date" type="date" value="2026-11-17" required></label>
+            </details>
+            <details class="rate-details">
+              <summary>Item wastage <span>% of net quantity</span></summary>
+              <p class="field-note">Gross = net x (1 + wastage / 100). All amounts price the gross quantity. Paint defaults to 0% because coats are counted separately.</p>
+              <div class="rate-field"><label for="wastage-floor">Floor slab / %</label><input id="wastage-floor" type="number" min="0" max="100" step="any" value="0" required></div>
+              <div class="rate-field"><label for="wastage-wall">Walls / %</label><input id="wastage-wall" type="number" min="0" max="100" step="any" value="0" required></div>
+              <div class="rate-field"><label for="wastage-roof">Roof / %</label><input id="wastage-roof" type="number" min="0" max="100" step="any" value="0" required></div>
+              <div class="rate-field"><label for="wastage-paint">Paint / %</label><input id="wastage-paint" type="number" min="0" max="100" step="any" value="0" required></div>
+              <div class="rate-field"><label for="wastage-door">Doors / %</label><input id="wastage-door" type="number" min="0" max="100" step="any" value="0" required></div>
+              <div class="rate-field"><label for="wastage-window">Windows / %</label><input id="wastage-window" type="number" min="0" max="100" step="any" value="0" required></div>
+              <div class="rate-field"><label for="wastage-floor-finish">Floor finish / %</label><input id="wastage-floor-finish" type="number" min="0" max="100" step="any" value="10" required></div>
+              <div class="rate-field"><label for="wastage-ceiling">Ceiling / %</label><input id="wastage-ceiling" type="number" min="0" max="100" step="any" value="5" required></div>
+              <div class="rate-field"><label for="wastage-skirting">Skirting / %</label><input id="wastage-skirting" type="number" min="0" max="100" step="any" value="10" required></div>
+              <div class="rate-field"><label for="wastage-internal-plaster">Internal plaster/render / %</label><input id="wastage-internal-plaster" type="number" min="0" max="100" step="any" value="5" required></div>
+              <div class="rate-field"><label for="wastage-external-render">External render / %</label><input id="wastage-external-render" type="number" min="0" max="100" step="any" value="5" required></div>
+            </details>
+            <details class="rate-details quote-pricing-editor">
+              <summary>Variation quote pricing <span>revision B</span></summary>
+              <p class="field-note">Save these settings in the new house revision, then compare A to B. The client quote uses B's saved pricing.</p>
+              <label class="field">Builder name<input id="builder-name" maxlength="120" value=""></label>
+              <label class="field">Combined overhead and margin (%)<input id="quote-markup" type="number" min="0" max="1000" step="any" value="20" required></label>
+              <p class="field-note">A markup on cost, combining overhead and margin.</p>
+              <label class="field">Administration fee (AUD)<input id="quote-admin" type="number" min="0" max="1000000" step="0.01" value="0" required></label>
+              <label class="field">GST (%)<input id="quote-gst" type="number" value="10" readonly aria-readonly="true"></label>
+              <label class="field">Credit treatment<select id="quote-credit-treatment"><option value="at_cost">Credit at cost</option><option value="including_margin">Credit including margin</option></select></label>
+              <label class="field">Quote validity (days)<input id="quote-validity" type="number" min="1" max="365" step="1" value="14" required></label>
+              <label class="field">Plain-English client description<textarea id="client-description" rows="3" maxlength="2000" placeholder="Optional description of the requested change"></textarea></label>
+              <div class="allowance-heading"><strong>PC / PS allowances</strong><div><button id="add-pc-allowance" type="button" class="text-button btn btn-tertiary">Add PC</button><button id="add-ps-allowance" type="button" class="text-button btn btn-tertiary">Add PS</button></div></div>
+              <p class="field-note">Separate prime cost and provisional sum lines. Enter only the allowance and note actually agreed for this revision.</p>
+              <p id="allowances-empty" class="field-note">No PC or PS allowances.</p>
+              <div id="quote-allowances"></div>
+            </details>
+          </details>
+          <div class="settings-actions"><button id="save-settings" class="text-button btn btn-tertiary" type="button" disabled>Save design JSON ↓</button><label class="text-button import-label btn btn-tertiary">Open design JSON ↑<input id="load-settings" type="file" accept=".json,application/json"></label></div>
+          <div class="sidebar-footnote"><span class="tiny-house" aria-hidden="true">⌂</span><p>A simple, single-storey concept.<br>Powered by homespec.</p></div>
         </div>
-        <p class="field-note">Shell dimensions are clear inside the exterior walls. Partitions reduce individual room areas.</p>
-        <div class="section-heading"><h2>External brick leaf</h2><span>outside</span></div>
-        <label class="field">External finish<select id="exterior-kind"><option value="facebrick">Exposed facebrick</option><option value="rendered_paint">Render and paint</option></select></label>
-        <div class="paint-presets" data-side="outside" role="group" aria-label="External colour presets">
-          <button class="paint-swatch" type="button" data-colour="#AD684F" data-name="Terracotta facebrick" aria-label="Terracotta" title="Terracotta" aria-pressed="false" style="--swatch:#AD684F"></button>
-          <button class="paint-swatch" type="button" data-colour="#C99480" data-name="Rose" aria-label="Rose" title="Rose" aria-pressed="false" style="--swatch:#C99480"></button>
-          <button class="paint-swatch" type="button" data-colour="#D5BD99" data-name="Sandstone" aria-label="Sandstone" title="Sandstone" aria-pressed="false" style="--swatch:#D5BD99"></button>
-          <button class="paint-swatch" type="button" data-colour="#795746" data-name="Umber" aria-label="Umber" title="Umber" aria-pressed="false" style="--swatch:#795746"></button>
-          <button class="paint-swatch" type="button" data-colour="#575656" data-name="Charcoal" aria-label="Charcoal" title="Charcoal" aria-pressed="false" style="--swatch:#575656"></button>
-          <label class="custom-swatch" title="Choose external colour"><input id="exterior-hex" type="color" value="#ad684f" aria-label="Custom external colour"><span aria-hidden="true">+</span></label>
+        <div class="sidebar-action">
+          <button id="build-button" type="submit" class="primary-button btn btn-primary"><span class="button-icon" aria-hidden="true">↻</span><span id="build-label">Update house &amp; documents</span></button>
+          <p id="form-status" class="form-status" aria-live="polite">Loading your house…</p>
+          <p id="error-message" class="error-message notice notice-danger" role="alert" tabindex="0" hidden></p>
         </div>
-        <label class="field">External finish description<input id="exterior-name" list="brick-product-names" maxlength="80" value="Terracotta facebrick" required></label>
-        <datalist id="brick-product-names"></datalist>
-        <p class="field-note" id="brick-catalogue-note">The NSW brick names come from the Rates catalogue. Choose a preview colour separately.</p>
-        <div class="section-heading"><h2>Internal brick leaf</h2><span>room side</span></div>
-        <label class="field">Internal finish<select id="inner-leaf-finish"><option value="plaster_paint">Plaster and paint</option><option value="bare_brick">Bare brick, ready for finishes</option></select></label>
-        <div id="bare-brick-controls" hidden>
-          <label class="field">Bare brick colour<input id="inner-brick-hex" type="color" value="#b88465"></label>
-          <p class="field-note">Plaster and paint are omitted from the inner brick leaf. Internal partitions keep their room finishes.</p>
-        </div>
-        <div id="interior-paint-controls">
-        <div class="paint-presets" data-side="inside" role="group" aria-label="Internal paint colour presets">
-          <button class="paint-swatch active" type="button" data-colour="#ADD8E6" data-name="Light blue" title="Light blue" aria-label="Light blue" aria-pressed="true" style="--swatch:#ADD8E6"></button>
-          <button class="paint-swatch" type="button" data-colour="#F3EDE0" data-name="Warm white" title="Warm white" aria-label="Warm white" aria-pressed="false" style="--swatch:#F3EDE0"></button>
-          <button class="paint-swatch" type="button" data-colour="#A7B5A1" data-name="Sage green" title="Sage green" aria-label="Sage green" aria-pressed="false" style="--swatch:#A7B5A1"></button>
-          <button class="paint-swatch" type="button" data-colour="#D5B1A0" data-name="Soft terracotta" title="Soft terracotta" aria-label="Soft terracotta" aria-pressed="false" style="--swatch:#D5B1A0"></button>
-          <button class="paint-swatch" type="button" data-colour="#B6BCC3" data-name="Cool grey" title="Cool grey" aria-label="Cool grey" aria-pressed="false" style="--swatch:#B6BCC3"></button>
-          <label class="custom-swatch" title="Choose custom colour"><input id="paint-hex" type="color" value="#add8e6" aria-label="Custom paint colour"><span aria-hidden="true">+</span></label>
-        </div>
-        <label class="field">Internal paint description<input id="paint-colour" maxlength="80" value="Light blue" required></label>
-        </div>
-        <label class="field" id="paint-coats-field">Paint coats<input id="paint-coats" type="number" min="1" max="10" step="1" value="2" required></label>
-        <p class="field-note" id="paint-coats-note">The coat count applies to all painted faces.</p>
-        <details class="rate-details">
-          <summary>Rate overrides <span>blank = library</span></summary>
-          <p class="field-note">The shared CSV supplies rates. Enter an optional design override below, or choose Use library to reset one item. Zero is an explicit override.</p>
-          <label class="field">Design currency<select id="currency"><option selected>AUD</option><option>SGD</option><option>MYR</option><option>USD</option><option>GBP</option></select></label>
-          <p class="field-note">No currency conversion. A design in a different currency from the library needs an override for every item, including doors and windows separately.</p>
-          <div class="override-item"><div class="rate-field"><label for="override-floor">Floor slab / m2</label><input id="override-floor" type="number" min="0" max="1000000" step="any" value="" placeholder="Use library" aria-describedby="library-rate-floor"><button id="reset-floor" type="button" class="reset-rate" data-reset-override="FLOOR" disabled>Use library</button></div><p id="library-rate-floor" class="override-library">Library not loaded.</p></div>
-          <div class="override-item"><div class="rate-field"><label for="override-wall">Wall construction / m3</label><input id="override-wall" type="number" min="0" max="1000000" step="any" value="" placeholder="Use library" aria-describedby="library-rate-wall"><button id="reset-wall" type="button" class="reset-rate" data-reset-override="WALL" disabled>Use library</button></div><p id="library-rate-wall" class="override-library">Library not loaded.</p></div>
-          <div class="override-item"><div class="rate-field"><label for="override-roof">Roof / m2</label><input id="override-roof" type="number" min="0" max="1000000" step="any" value="" placeholder="Use library" aria-describedby="library-rate-roof"><button id="reset-roof" type="button" class="reset-rate" data-reset-override="ROOF" disabled>Use library</button></div><p id="library-rate-roof" class="override-library">Library not loaded.</p></div>
-          <div class="override-item"><div class="rate-field"><label for="override-paint">Paint per coat / m2</label><input id="override-paint" type="number" min="0" max="1000000" step="any" value="" placeholder="Use library" aria-describedby="library-rate-paint"><button id="reset-paint" type="button" class="reset-rate" data-reset-override="PAINT" disabled>Use library</button></div><p id="library-rate-paint" class="override-library">Library not loaded.</p></div>
-          <div class="override-item"><div class="rate-field"><label for="override-door">Doors / each</label><input id="override-door" type="number" min="0" max="1000000" step="any" value="" placeholder="Use library" aria-describedby="library-rate-door"><button id="reset-door" type="button" class="reset-rate" data-reset-override="DOOR" disabled>Use library</button></div><p id="library-rate-door" class="override-library">Library not loaded.</p></div>
-          <div class="override-item"><div class="rate-field"><label for="override-window">Windows / each</label><input id="override-window" type="number" min="0" max="1000000" step="any" value="" placeholder="Use library" aria-describedby="library-rate-window"><button id="reset-window" type="button" class="reset-rate" data-reset-override="WINDOW" disabled>Use library</button></div><p id="library-rate-window" class="override-library">Library not loaded.</p></div>
-          <div class="override-item"><div class="rate-field"><label for="override-floor-finish">Floor finish / m2</label><input id="override-floor-finish" type="number" min="0" max="1000000" step="any" value="" placeholder="Use library" aria-describedby="library-rate-floor-finish"><button id="reset-floor-finish" type="button" class="reset-rate" data-reset-override="FLOOR_FINISH" disabled>Use library</button></div><p id="library-rate-floor-finish" class="override-library">Library not loaded.</p></div>
-          <div class="override-item"><div class="rate-field"><label for="override-ceiling">Ceiling / m2</label><input id="override-ceiling" type="number" min="0" max="1000000" step="any" value="" placeholder="Use library" aria-describedby="library-rate-ceiling"><button id="reset-ceiling" type="button" class="reset-rate" data-reset-override="CEILING" disabled>Use library</button></div><p id="library-rate-ceiling" class="override-library">Library not loaded.</p></div>
-          <div class="override-item"><div class="rate-field"><label for="override-skirting">Skirting / m</label><input id="override-skirting" type="number" min="0" max="1000000" step="any" value="" placeholder="Use library" aria-describedby="library-rate-skirting"><button id="reset-skirting" type="button" class="reset-rate" data-reset-override="SKIRTING" disabled>Use library</button></div><p id="library-rate-skirting" class="override-library">Library not loaded.</p></div>
-          <div class="override-item"><div class="rate-field"><label for="override-internal-plaster">Internal plaster/render / m2</label><input id="override-internal-plaster" type="number" min="0" max="1000000" step="any" value="" placeholder="Use library" aria-describedby="library-rate-internal-plaster"><button id="reset-internal-plaster" type="button" class="reset-rate" data-reset-override="INTERNAL_PLASTER" disabled>Use library</button></div><p id="library-rate-internal-plaster" class="override-library">Library not loaded.</p></div>
-          <div class="override-item"><div class="rate-field"><label for="override-external-render">External render / m2</label><input id="override-external-render" type="number" min="0" max="1000000" step="any" value="" placeholder="Use library" aria-describedby="library-rate-external-render"><button id="reset-external-render" type="button" class="reset-rate" data-reset-override="EXTERNAL_RENDER" disabled>Use library</button></div><p id="library-rate-external-render" class="override-library">Library not loaded.</p></div>
-          <label class="field">Override source<input id="rate-source" maxlength="240" value="Illustrative AUD rates, not a tender estimate; no supplier quotes" required></label>
-          <label class="field">Override date<input id="rate-date" type="date" value="2026-11-17" required></label>
-        </details>
-        <details class="rate-details">
-          <summary>Item wastage <span>% of net quantity</span></summary>
-          <p class="field-note">Gross = net x (1 + wastage / 100). All amounts price the gross quantity. Paint defaults to 0% because coats are counted separately.</p>
-          <div class="rate-field"><label for="wastage-floor">Floor slab / %</label><input id="wastage-floor" type="number" min="0" max="100" step="any" value="0" required></div>
-          <div class="rate-field"><label for="wastage-wall">Walls / %</label><input id="wastage-wall" type="number" min="0" max="100" step="any" value="0" required></div>
-          <div class="rate-field"><label for="wastage-roof">Roof / %</label><input id="wastage-roof" type="number" min="0" max="100" step="any" value="0" required></div>
-          <div class="rate-field"><label for="wastage-paint">Paint / %</label><input id="wastage-paint" type="number" min="0" max="100" step="any" value="0" required></div>
-          <div class="rate-field"><label for="wastage-door">Doors / %</label><input id="wastage-door" type="number" min="0" max="100" step="any" value="0" required></div>
-          <div class="rate-field"><label for="wastage-window">Windows / %</label><input id="wastage-window" type="number" min="0" max="100" step="any" value="0" required></div>
-          <div class="rate-field"><label for="wastage-floor-finish">Floor finish / %</label><input id="wastage-floor-finish" type="number" min="0" max="100" step="any" value="10" required></div>
-          <div class="rate-field"><label for="wastage-ceiling">Ceiling / %</label><input id="wastage-ceiling" type="number" min="0" max="100" step="any" value="5" required></div>
-          <div class="rate-field"><label for="wastage-skirting">Skirting / %</label><input id="wastage-skirting" type="number" min="0" max="100" step="any" value="10" required></div>
-          <div class="rate-field"><label for="wastage-internal-plaster">Internal plaster/render / %</label><input id="wastage-internal-plaster" type="number" min="0" max="100" step="any" value="5" required></div>
-          <div class="rate-field"><label for="wastage-external-render">External render / %</label><input id="wastage-external-render" type="number" min="0" max="100" step="any" value="5" required></div>
-        </details>
-        <details class="rate-details quote-pricing-editor">
-          <summary>Variation quote pricing <span>revision B</span></summary>
-          <p class="field-note">Save these settings in the new house revision, then compare A to B. The client quote uses B's saved pricing.</p>
-          <label class="field">Builder name<input id="builder-name" maxlength="120" value=""></label>
-          <label class="field">Combined overhead and margin (%)<input id="quote-markup" type="number" min="0" max="1000" step="any" value="20" required></label>
-          <p class="field-note">A markup on cost, combining overhead and margin.</p>
-          <label class="field">Administration fee (AUD)<input id="quote-admin" type="number" min="0" max="1000000" step="0.01" value="0" required></label>
-          <label class="field">GST (%)<input id="quote-gst" type="number" value="10" readonly aria-readonly="true"></label>
-          <label class="field">Credit treatment<select id="quote-credit-treatment"><option value="at_cost">Credit at cost</option><option value="including_margin">Credit including margin</option></select></label>
-          <label class="field">Quote validity (days)<input id="quote-validity" type="number" min="1" max="365" step="1" value="14" required></label>
-          <label class="field">Plain-English client description<textarea id="client-description" rows="3" maxlength="2000" placeholder="Optional description of the requested change"></textarea></label>
-          <div class="allowance-heading"><strong>PC / PS allowances</strong><div><button id="add-pc-allowance" type="button" class="text-button">Add PC</button><button id="add-ps-allowance" type="button" class="text-button">Add PS</button></div></div>
-          <p class="field-note">Separate prime cost and provisional sum lines. Enter only the allowance and note actually agreed for this revision.</p>
-          <p id="allowances-empty" class="field-note">No PC or PS allowances.</p>
-          <div id="quote-allowances"></div>
-        </details>
-        <button id="build-button" type="submit" class="primary-button"><span class="button-icon" aria-hidden="true">↻</span><span id="build-label">Update house &amp; documents</span></button>
-        <p id="form-status" class="form-status" aria-live="polite">Loading your house…</p>
-        <p id="error-message" class="error-message" role="alert" hidden></p>
       </form>
-      <div class="settings-actions"><button id="save-settings" class="text-button" type="button" disabled>Save design JSON ↓</button><label class="text-button import-label">Open design JSON ↑<input id="load-settings" type="file" accept=".json,application/json"></label></div>
-      <div class="sidebar-footnote"><span class="tiny-house" aria-hidden="true">⌂</span><p>A simple, single-storey concept.<br>Powered by homespec.</p></div>
     </aside>
     <section class="workspace" aria-label="House design workspace">
-      <div class="workspace-heading"><div><span class="eyebrow">DESIGN WORKSPACE</span><h2 id="project-title">My first house</h2></div><span id="sync-status" class="sync-badge">Building your first design</span></div>
+      <div class="workspace-heading"><div><h2 id="project-title">Untitled project</h2></div><span id="sync-status" class="sync-badge notice notice-warning">Building your first design</span></div>
       <nav class="view-tabs" aria-label="Project views" role="tablist">
-        <button class="view-tab active" id="tab-plan" data-panel="plan" role="tab" aria-selected="true" aria-controls="panel-plan">Plan editor</button>
-        <button class="view-tab" id="tab-model" data-panel="model" role="tab" aria-selected="false" aria-controls="panel-model">3D model</button>
-        <button class="view-tab" id="tab-drawings" data-panel="drawings" role="tab" aria-selected="false" aria-controls="panel-drawings">Drawings</button>
-        <button class="view-tab" id="tab-boq" data-panel="boq" role="tab" aria-selected="false" aria-controls="panel-boq">Bill of quantities</button>
-        <button class="view-tab" id="tab-purchasing" data-panel="purchasing" role="tab" aria-selected="false" aria-controls="panel-purchasing">Purchasing</button>
-        <button class="view-tab" id="tab-rates" data-panel="rates" role="tab" aria-selected="false" aria-controls="panel-rates">Rates</button>
-        <button class="view-tab" id="tab-spec" data-panel="spec" role="tab" aria-selected="false" aria-controls="panel-spec">Specification</button>
-        <button class="view-tab" id="tab-changes" data-panel="changes" role="tab" aria-selected="false" aria-controls="panel-changes">Changes &amp; cost <span id="change-ready-dot" class="change-ready-dot" hidden></span></button>
+        <button class="view-tab active btn btn-tertiary" id="tab-plan" data-panel="plan" role="tab" aria-selected="true" aria-controls="panel-plan">Plan editor</button>
+        <button class="view-tab btn btn-tertiary" id="tab-model" data-panel="model" role="tab" aria-selected="false" aria-controls="panel-model">3D model</button>
+        <button class="view-tab btn btn-tertiary" id="tab-drawings" data-panel="drawings" role="tab" aria-selected="false" aria-controls="panel-drawings">Drawings</button>
+        <button class="view-tab btn btn-tertiary" id="tab-spec" data-panel="spec" role="tab" aria-selected="false" aria-controls="panel-spec">Specification</button>
+        <button class="view-tab tab-group-start btn btn-tertiary" id="tab-boq" data-panel="boq" role="tab" aria-selected="false" aria-controls="panel-boq">Bill of quantities</button>
+        <button class="view-tab btn btn-tertiary" id="tab-changes" data-panel="changes" role="tab" aria-selected="false" aria-controls="panel-changes">Changes &amp; cost <span id="change-ready-dot" class="change-ready-dot" hidden></span></button>
+        <button class="view-tab btn btn-tertiary" id="tab-rates" data-panel="rates" role="tab" aria-selected="false" aria-controls="panel-rates">Rates</button>
+        <button class="view-tab tab-group-start btn btn-tertiary" id="tab-purchasing" data-panel="purchasing" role="tab" aria-selected="false" aria-controls="panel-purchasing">Purchasing</button>
       </nav>
       <div id="panel-plan" class="view-panel plan-panel" role="tabpanel" aria-labelledby="tab-plan"><div id="plan-editor"></div></div>
       <div id="panel-model" class="view-panel model-panel" role="tabpanel" aria-labelledby="tab-model" hidden>
-        <div class="viewport-toolbar"><span id="selected-element" class="element-label">Select an element to inspect</span><div class="viewport-controls"><label><input id="roof-toggle" type="checkbox"> Show roof</label><button id="reset-camera" type="button" title="Reset camera" aria-label="Reset camera">↺</button></div></div>
+        <div class="viewport-toolbar"><span id="selected-element" class="element-label">Select an element to inspect</span><div class="viewport-controls"><label><input id="roof-toggle" type="checkbox"> Show roof</label><button id="reset-camera" type="button" title="Reset camera" aria-label="Reset camera" class="btn btn-secondary">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 4v6h6M3 10a9 9 0 1 1 .5 6"/>
+          </svg>
+        </button></div></div>
         <div id="viewport" aria-label="Interactive 3D house model"></div>
-        <div id="viewer-message" class="viewer-message">Preparing your house model…</div>
+        <div id="viewer-message" class="viewer-message empty-state is-loading">Preparing your house model.</div>
         <div class="viewport-hint"><span>Drag to orbit</span><span>Scroll to zoom</span><span>Right-drag to pan</span></div>
         <div class="model-corner-label">SINGLE-STOREY CONCEPT <span id="model-dimensions">10.0 × 8.0 m clear</span></div>
       </div>
-      <div id="panel-drawings" class="view-panel document-panel" role="tabpanel" aria-labelledby="tab-drawings" hidden><div class="document-heading"><div><h3>Plans &amp; elevations</h3><p id="drawing-status" role="status">Preparing drawings.</p></div><a data-file="drawings_pdf" class="secondary-button disabled" aria-disabled="true">Download PDF ↓</a></div><div class="drawing-sheet"><img id="drawing-preview" hidden alt="Dimensioned floor plan, all four elevations and opening schedule of the current house"></div></div>
-      <div id="panel-boq" class="view-panel document-panel" role="tabpanel" aria-labelledby="tab-boq" hidden><div class="document-heading"><div><h3>Bill of quantities</h3><p>Net quantities, item wastage and gross quantities priced at editable rates.</p></div><a data-file="boq_xlsx" class="secondary-button disabled" aria-disabled="true">Download Excel ↓</a></div><div class="table-scroll"><table class="boq-table"><thead><tr><th>Item</th><th>Description</th><th>Net quantity</th><th>Wastage %</th><th>Gross quantity</th><th>Unit</th><th>Rate</th><th>Rate basis</th><th>Amount</th></tr></thead><tbody id="boq-body"></tbody><tfoot><tr><th colspan="8">BOQ subtotal</th><td id="boq-total">—</td></tr></tfoot></table></div><p id="measurement-note" class="document-note"></p></div>
+      <div id="panel-drawings" class="view-panel document-panel" role="tabpanel" aria-labelledby="tab-drawings" hidden><div class="document-heading"><div><h3>Plans &amp; elevations</h3><p id="drawing-status" class="empty-state is-loading" role="status">Preparing drawings.</p></div><a data-file="drawings_pdf" class="secondary-button disabled btn btn-secondary" aria-disabled="true">Download PDF ↓</a></div><div class="drawing-sheet"><img id="drawing-preview" hidden alt="Dimensioned floor plan, all four elevations and opening schedule of the current house"></div></div>
+      <div id="panel-boq" class="view-panel document-panel" role="tabpanel" aria-labelledby="tab-boq" hidden><div class="document-heading"><div><h3>Bill of quantities</h3><p>Net quantities, item wastage and gross quantities priced at editable rates.</p></div><a data-file="boq_xlsx" class="secondary-button disabled btn btn-secondary" aria-disabled="true">Download Excel ↓</a></div><div class="table-scroll" tabindex="0" role="region" aria-labelledby="tab-boq"><table class="boq-table data-table"><thead><tr><th>Item</th><th>Description</th><th>Net quantity</th><th>Wastage %</th><th>Gross quantity</th><th>Unit</th><th>Rate</th><th>Rate basis</th><th>Amount</th></tr></thead><tbody id="boq-body"><tr><td colspan="9" class="empty-state is-loading">Preparing the bill of quantities.</td></tr></tbody><tfoot><tr><th colspan="8">BOQ subtotal</th><td id="boq-total">—</td></tr></tfoot></table></div>
+        <details class="fine-print">
+          <summary>About these figures</summary>
+          <p id="measurement-note" class="document-note"></p>
+        </details>
+      </div>
       <div id="panel-purchasing" class="view-panel document-panel purchasing-panel" role="tabpanel" aria-labelledby="tab-purchasing" hidden>
-        <div class="document-heading"><div><h3>Draft purchase orders</h3><p>One ready-to-complete PDF for each item in the displayed saved BOQ.</p></div><a id="purchase-orders-all" data-purchase-order-code="all" class="secondary-button disabled" aria-disabled="true" aria-describedby="purchasing-status" tabindex="-1">Download all draft POs (ZIP)</a></div>
+        <div class="document-heading"><div><h3>Draft purchase orders</h3><p>One ready-to-complete PDF for each item in the displayed saved BOQ.</p></div><a id="purchase-orders-all" data-purchase-order-code="all" class="secondary-button disabled btn btn-secondary" aria-disabled="true" aria-describedby="purchasing-status" tabindex="-1">Download all draft POs (ZIP)</a></div>
         <div class="purchasing-summary"><span class="snapshot-label">DRAFT &middot; NOT ISSUED</span><strong id="purchasing-count">0 draft purchase orders</strong><span id="purchasing-revision">No saved revision</span></div>
         <p id="purchasing-status" class="document-note" aria-live="polite">Generate a saved BOQ to prepare draft purchase orders.</p>
-        <p class="purchasing-instructions">Each PDF has the saved BOQ quantity, rate and amount prefilled. Complete the buyer and supplier, delivery dates/address, notes and approval fields in the PDF. No supplier is selected and no order is sent automatically.</p>
-        <p id="purchasing-empty" class="purchasing-empty">There are no saved BOQ items to prepare. Generate the house and documents first.</p>
-        <div class="table-scroll"><table class="purchasing-table"><thead><tr><th>BOQ item &amp; description</th><th>Gross quantity</th><th>Unit</th><th>Unit rate</th><th>Amount</th><th>Draft order</th></tr></thead><tbody id="purchasing-body"></tbody><tfoot><tr><th colspan="4">Saved BOQ subtotal</th><td id="purchasing-total">&mdash;</td><td></td></tr></tfoot></table></div>
-        <p class="document-note">Draft quantities retain the saved BOQ gross quantities and units, including their coat and wastage allowances. Pack sizes, litres and other purchasing conversions are not inferred. Every draft identifies its source revision.</p>
+        <p id="purchasing-empty" class="purchasing-empty empty-state is-loading">Preparing draft purchase orders.</p>
+        <div class="table-scroll"><table class="purchasing-table data-table"><thead><tr><th>BOQ item &amp; description</th><th>Gross quantity</th><th>Unit</th><th>Unit rate</th><th>Amount</th><th>Draft order</th></tr></thead><tbody id="purchasing-body"></tbody><tfoot><tr><th colspan="4">Saved BOQ subtotal</th><td id="purchasing-total">&mdash;</td><td></td></tr></tfoot></table></div>
+        <details class="fine-print">
+          <summary>About these figures</summary>
+          <p class="purchasing-instructions">Each PDF has the saved BOQ quantity, rate and amount prefilled. Complete the buyer and supplier, delivery dates/address, notes and approval fields in the PDF. No supplier is selected and no order is sent automatically.</p>
+          <p class="document-note">Draft quantities retain the saved BOQ gross quantities and units, including their coat and wastage allowances. Pack sizes, litres and other purchasing conversions are not inferred. Every draft identifies its source revision.</p>
+        </details>
       </div>
       <div id="panel-rates" class="view-panel document-panel rates-panel" role="tabpanel" aria-labelledby="tab-rates" hidden>
-        <div class="document-heading"><div><h3>Shared rate library</h3><p>Read-only library rates with editable design overrides. Edit the project rates/rates_aud.csv, or the active CSV supplied with --rates, then refresh.</p></div><button id="refresh-rate-library" type="button" class="secondary-button">Refresh rate library</button></div>
+        <div class="document-heading"><div><h3>Shared rate library</h3><p>Read-only library rates with editable design overrides. Edit the project rates/rates_aud.csv, or the active CSV supplied with --rates, then refresh.</p></div><button id="refresh-rate-library" type="button" class="secondary-button btn btn-secondary">Refresh rate library</button></div>
         <details class="cost-effects" id="nsw-brick-catalogue">
           <summary>NSW brick catalogue · five material price examples</summary>
           <p>Source: <a href="https://www.australbricks.com.au/nsw/products?f%5B0%5D=rtype%3Abricks&amp;f%5B1%5D=rtype%3Aconcrete_bricks" target="_blank" rel="noopener">Austral Bricks NSW catalogue</a>. Reviewed 21 November 2026 using indexed supplier pages. Each product link identifies the exact colour and SKU. The supplier lists prices per brick and coverage in bricks per square metre.</p>
-          <div class="table-scroll"><table class="rates-table"><thead><tr><th>Brand</th><th>Range and colour (supplier page)</th><th>SKU</th><th>AUD per brick</th><th>Bricks per m²</th></tr></thead><tbody id="brick-catalogue-products">
+          <div class="table-scroll"><table class="rates-table data-table"><thead><tr><th>Brand</th><th>Range and colour (supplier page)</th><th>SKU</th><th>AUD per brick</th><th>Bricks per m²</th></tr></thead><tbody id="brick-catalogue-products">
             <tr><td>Austral Bricks</td><td><a href="https://www.australbricks.com.au/nsw/product/everyday-life?v=3234" target="_blank" rel="noopener">Everyday Life — Escape NSW</a></td><td>220250011140000301100</td><td>2.06</td><td>48.5</td></tr>
             <tr><td>Daniel Robertson</td><td><a href="https://www.australbricks.com.au/nsw/product/hawthorn?v=3249" target="_blank" rel="noopener">Hawthorn — Black</a></td><td>710330011480000336100</td><td>3.44</td><td>48.5</td></tr>
             <tr><td>Austral Bricks</td><td><a href="https://www.australbricks.com.au/nsw/product/san-selmo-classico?v=3496" target="_blank" rel="noopener">San Selmo Classico — Original</a></td><td>9B0580012200002422100</td><td>3.91</td><td>48.5</td></tr>
             <tr><td>Austral Bricks</td><td><a href="https://www.australbricks.com.au/nsw/product/la-paloma?v=3311" target="_blank" rel="noopener">La Paloma — Miro</a></td><td>9A0370011930001571100</td><td>4.08</td><td>48.5</td></tr>
             <tr><td>Bowral Bricks</td><td><a href="https://www.australbricks.com.au/nsw/product/bowral-300?v=3089" target="_blank" rel="noopener">Bowral 300 — Bowral Blue</a></td><td>280060270460000100150</td><td>5.86</td><td>60</td></tr>
           </tbody></table></div>
-          <p>Catalogue prices are material references. Confirm GST, delivery, availability and the current price with the supplier before ordering. Labour, mortar and wastage require separate allowances. The BOQ prices masonry by volume, so these per-brick prices do not feed into estimates, quotes or purchase orders.</p>
         </details>
-        <p id="rate-library-hash" class="library-fingerprint">Current server library has not been loaded.</p>
-        <p id="rate-library-saved" class="library-fingerprint">No saved revision loaded.</p>
-        <p id="rate-library-difference" class="library-message" aria-live="polite"></p>
-        <p id="rate-library-error" class="error-message" role="alert" hidden></p>
-        <div class="table-scroll"><table class="rates-table"><thead><tr><th>Item code</th><th>Description</th><th>Unit</th><th>Library rate</th><th>Currency</th><th>Source</th><th>Effective date</th><th>Notes</th><th>Design override</th><th>Reset</th></tr></thead><tbody id="rate-library-body"></tbody></table></div>
-        <p class="document-note">The bundled seed contains illustrative AUD rates, not a tender estimate. User-maintained rates retain their own sources, dates and currency. Blank override fields use the library; zero is explicit. Refreshing does not rewrite saved revision documents.</p>
+        <p id="rate-library-difference" class="library-message notice notice-info" aria-live="polite"></p>
+        <p id="rate-library-error" class="error-message notice notice-danger" role="alert" hidden></p>
+        <div class="table-scroll"><table class="rates-table data-table"><thead><tr><th>Item code</th><th>Description</th><th>Unit</th><th>Library rate</th><th>Currency</th><th>Source</th><th>Effective date</th><th>Notes</th><th>Design override</th><th>Reset</th></tr></thead><tbody id="rate-library-body"></tbody></table></div>
+        <details class="fine-print">
+          <summary>About these figures</summary>
+          <p id="rate-library-hash" class="library-fingerprint">Current server library has not been loaded.</p>
+          <p id="rate-library-saved" class="library-fingerprint">No saved revision loaded.</p>
+          <p>Catalogue prices are material references. Confirm GST, delivery, availability and the current price with the supplier before ordering. Labour, mortar and wastage require separate allowances. The BOQ prices masonry by volume, so these per-brick prices do not feed into estimates, quotes or purchase orders.</p>
+          <p class="document-note">The bundled seed contains illustrative AUD rates, not a tender estimate. User-maintained rates retain their own sources, dates and currency. Blank override fields use the library; zero is explicit. Refreshing does not rewrite saved revision documents.</p>
+        </details>
       </div>
-      <div id="panel-spec" class="view-panel document-panel" role="tabpanel" aria-labelledby="tab-spec" hidden><div class="document-heading"><div><h3>Project specification</h3><p>A coordinated technical schedule for your contract documents.</p></div><a data-file="specification_docx" class="secondary-button disabled" aria-disabled="true">Download Word ↓</a></div><article class="spec-sheet"><div class="spec-document-label">DRAFT · CONCEPT DESIGN</div><h3 id="spec-title">My first house</h3><p id="spec-revision" class="spec-revision"></p><div id="spec-content"></div><p class="spec-disclaimer">This draft describes the current concept and selected finishes. Complete construction details, engineering design, statutory requirements, and contract terms require project-specific development and review.</p></article></div>
+      <div id="panel-spec" class="view-panel document-panel" role="tabpanel" aria-labelledby="tab-spec" hidden><div class="document-heading"><div><h3>Project specification</h3><p>A coordinated technical schedule for your contract documents.</p></div><a data-file="specification_docx" class="secondary-button disabled btn btn-secondary" aria-disabled="true">Download Word ↓</a></div><article class="spec-sheet"><div class="spec-document-label">DRAFT · CONCEPT DESIGN</div><h3 id="spec-title">Untitled project</h3><p id="spec-revision" class="spec-revision"></p><div id="spec-content"></div></article>
+        <details class="fine-print">
+          <summary>About these figures</summary>
+          <p class="spec-disclaimer">This draft describes the current concept and selected finishes. Complete construction details, engineering design, statutory requirements, and contract terms require project-specific development and review.</p>
+        </details>
+      </div>
       <div id="panel-changes" class="view-panel document-panel changes-panel" role="tabpanel" aria-labelledby="tab-changes" hidden>
         <div class="document-heading"><div><h3>Changes &amp; cost</h3><p>Re-price a saved BOQ or compare the cost of two saved designs.</p></div><span class="snapshot-label">SAVED REVISIONS</span></div>
-        <section class="repricing-panel" aria-labelledby="repricing-heading">
-          <h4 id="repricing-heading">Re-price a saved BOQ</h4>
+        <section class="change-step" aria-labelledby="compare-designs-heading">
+          <h4 id="compare-designs-heading" class="compare-designs-heading">Compare saved designs</h4>
+          <div class="comparison-controls">
+            <label class="field"><span><b>A</b> Before</span><select id="compare-before" aria-label="Revision A before"><option value="">Loading saved revisions...</option></select></label>
+            <span class="comparison-arrow" aria-hidden="true">&rarr;</span>
+            <label class="field"><span><b>B</b> After</span><select id="compare-after" aria-label="Revision B after"><option value="">Loading saved revisions...</option></select></label>
+            <button id="compare-button" type="button" class="compare-button btn btn-primary" disabled>Compare revisions</button>
+          </div>
+          <p id="comparison-status" class="comparison-status" aria-live="polite">Save two designs to capture a change from A to B.</p>
+          <p id="comparison-error" class="error-message notice notice-danger" role="alert" hidden></p>
+          <p id="comparison-draft-note" class="comparison-draft-note notice notice-warning" hidden>Current edits have not been saved. This comparison uses the selected saved revisions.</p>
+          <div id="comparison-result" hidden>
+            <div class="comparison-metrics" aria-label="Cost comparison">
+              <div><span>Revision A estimate</span><strong id="compare-cost-before">-</strong></div>
+              <div><span>Revision B estimate</span><strong id="compare-cost-after">-</strong></div>
+              <div class="net-change-metric"><span id="compare-net-label">Net estimate change</span><strong id="compare-cost-delta">-</strong></div>
+            </div>
+            <div class="comparison-credits"><span>Increases <strong id="compare-additions">-</strong></span><span>Savings / omissions <strong id="compare-omissions">-</strong></span><span id="comparison-revisions"></span></div>
+            <section class="change-summary-section"><h4>What changed</h4><p id="comparison-no-changes" class="no-changes" hidden>No design, specification or BOQ changes between these revisions.</p><ul id="comparison-summary" class="change-summary"></ul></section>
+            <section id="comparison-library-section" class="change-summary-section" hidden><h4>Rate library changes</h4><ul id="comparison-library-summary" class="change-summary"></ul></section>
+            <section class="change-cost-section"><div class="change-table-heading"><h4>BOQ cost impact</h4><span>Positive = increase &middot; Negative = saving</span></div><div class="table-scroll"><table class="change-table data-table"><thead><tr><th scope="col">Item &amp; change</th><th scope="col">Quantity A &rarr; B</th><th scope="col">Rate A &rarr; B</th><th scope="col">Cost A</th><th scope="col">Cost B</th><th scope="col">Difference</th></tr></thead><tbody id="comparison-items"></tbody><tfoot><tr><th colspan="5" scope="row">Net estimate change</th><td id="comparison-table-total">-</td></tr></tfoot></table></div></section>
+            <details class="cost-effects">
+              <summary>How the difference is calculated</summary>
+              <p>Quantity effect uses the original rate. Rate effect uses the new quantity. Rounding reconciles these effects to the rounded BOQ amounts. Recorded provenance separates library rate changes from design override changes.</p>
+              <div><span>Quantity effect <strong id="compare-quantity-effect">-</strong></span><span>Rate effect <strong id="compare-rate-effect">-</strong></span><span>Rounding <strong id="compare-rounding-effect">-</strong></span></div>
+              <div class="rate-effect-split"><span>Library rate effect <strong id="compare-library-effect">-</strong></span><span>Override rate effect <strong id="compare-override-effect">-</strong></span><span>Unattributed rate effect <strong id="compare-unattributed-effect">-</strong></span></div>
+              <ul id="comparison-notes" class="comparison-notes"></ul>
+            </details>
+            <div class="change-report-downloads" aria-label="Download change report"><div><strong>Internal comparison records</strong><span>Revision A and B are recorded in every report.</span></div><div class="download-links"><a data-change-file="changes_xlsx" class="download-link disabled" aria-disabled="true">Internal Excel</a><a data-change-file="changes_csv" class="download-link disabled" aria-disabled="true">Internal CSV</a><a data-change-file="changes_pdf" class="download-link disabled" aria-disabled="true">Internal PDF</a><a data-change-file="changes_json" class="download-link disabled" aria-disabled="true">Internal JSON</a></div></div>
+          </div>
+          <div class="variation-export" aria-label="Variation order PDF">
+            <div><span class="variation-draft-label">SAVED A-TO-B EXPORTS</span><p id="variation-export-note">Client quote and internal itemised breakdown are separate documents for the selected saved revisions.</p></div>
+            <a id="export-variation-pdf" data-change-file="internal_breakdown_pdf" class="variation-export-button disabled btn btn-secondary" aria-disabled="true" aria-describedby="variation-export-note" tabindex="-1"><span aria-hidden="true">PDF</span> Internal itemised breakdown PDF</a>
+          </div>
+        </section>
+        <section class="change-step" aria-labelledby="client-quote-heading">
+          <h4 id="client-quote-heading">Client variation quote</h4>
+          <div class="client-quote-export"><a id="export-client-quote" data-change-file="client_quote_pdf" data-client-quote="true" class="variation-export-button disabled btn btn-secondary" aria-disabled="true" tabindex="-1">Client variation quote PDF</a><p id="client-quote-export-note">Compare saved AUD revisions to prepare a client quote. Pending edits must be saved first.</p></div>
+          <section id="client-quote-summary" class="client-quote-summary" hidden aria-label="Client variation quote summary">
+            <div class="document-heading"><p id="quote-saved-revisions"></p><span class="snapshot-label">DRAFT</span></div>
+            <div class="quote-context">
+              <p id="quote-reference"></p><p id="quote-builder"></p><p id="quote-description"></p><ul id="quote-scope"></ul>
+              <p id="quote-credit-policy"></p><p id="quote-dates"></p>
+            </div>
+            <dl id="quote-waterfall" class="quote-waterfall"></dl>
+            <h4>PC / PS allowance movements</h4><p id="quote-no-allowances">No allowance movements.</p><div class="table-scroll"><table class="quote-allowance-table data-table"><thead><tr><th>Type / ID</th><th>Description</th><th>A</th><th>B</th><th>Movement</th><th>Note</th></tr></thead><tbody id="quote-allowance-lines"></tbody></table></div>
+          </section>
+        </section>
+        <details class="change-step repricing-panel" aria-labelledby="repricing-heading">
+          <summary><h4 id="repricing-heading">Re-price a saved BOQ</h4></summary>
           <form id="repricing-form" class="repricing-controls">
             <label class="field">Saved AUD revision<select id="repricing-revision" required><option value="">Loading saved revisions…</option></select></label>
             <label class="field">Price as at<input id="repricing-date" type="date" required></label>
             <label class="field">Compare with date <span class="field-note">Leave blank to use saved BOQ rates.</span><input id="repricing-before" type="date"></label>
-            <button id="repricing-submit" class="compare-button" disabled>Re-price and prepare POs</button>
+            <button id="repricing-submit" class="compare-button btn btn-primary" disabled>Re-price and prepare POs</button>
           </form>
           <p id="repricing-status" class="comparison-status" role="status">Choose a date to check current costs against the saved BOQ. Values exclude GST.</p>
-          <p id="repricing-error" class="error-message" role="alert" hidden></p>
+          <p id="repricing-error" class="error-message notice notice-danger" role="alert" hidden></p>
           <details id="surcharge-settings" class="repricing-details">
             <summary>Surcharge history and new surcharges</summary>
             <p class="field-note">A surcharge applies only to its selected component, from its start date through its end date. Surcharges apply in the order listed.</p>
             <p id="surcharge-list-status" class="comparison-status" role="status"></p>
-            <ol id="surcharge-list" class="surcharge-list"></ol>
+            <ol id="surcharge-list" class="surcharge-list" tabindex="0" aria-label="Surcharge history"></ol>
             <form id="surcharge-form" class="surcharge-controls">
               <label class="field">Surcharge name<input id="surcharge-name" maxlength="120" required placeholder="e.g. Fuel levy Dec 2026"></label>
               <label class="field">Effective from<input id="surcharge-from" type="date" required></label>
@@ -197,10 +285,10 @@
               <label class="field">Component<select id="surcharge-component"><option value="freight">Freight</option><option value="material">Material</option><option value="labour">Labour</option><option value="plant">Plant / equipment</option><option value="base">Unsplit rate</option></select></label>
               <label class="field">Scope<select id="surcharge-scope"><option value="library">Whole library</option><option value="trade">Trade</option><option value="supplier">Supplier</option><option value="material_category">Material category</option><option value="rate_codes">Rate codes</option></select></label>
               <label id="surcharge-values-field" class="field" hidden>Scope values (comma-separated)<input id="surcharge-values" disabled></label>
-              <button id="surcharge-submit" class="compare-button">Add surcharge</button>
+              <button id="surcharge-submit" class="compare-button btn btn-secondary">Add surcharge</button>
             </form>
             <p id="surcharge-save-status" class="comparison-status" role="status"></p>
-            <p id="surcharge-error" class="error-message" role="alert" hidden></p>
+            <p id="surcharge-error" class="error-message notice notice-danger" role="alert" hidden></p>
           </details>
           <details id="repricing-order-settings" class="repricing-details">
             <summary>Record purchase order status</summary>
@@ -208,10 +296,10 @@
             <form id="repricing-order-form" class="repricing-controls">
               <label class="field">Saved BOQ item<select id="repricing-order-code" required><option value="">Choose a saved revision</option></select></label>
               <label class="field">Order status<select id="repricing-order-status" disabled><option value="draft">Draft</option><option value="issued">Issued</option><option value="accepted">Accepted</option></select></label>
-              <button id="repricing-order-submit" class="compare-button" disabled>Save order status</button>
+              <button id="repricing-order-submit" class="compare-button btn btn-secondary" disabled>Save order status</button>
             </form>
             <p id="repricing-order-status-note" class="comparison-status" role="status"></p>
-            <p id="repricing-order-error" class="error-message" role="alert" hidden></p>
+            <p id="repricing-order-error" class="error-message notice notice-danger" role="alert" hidden></p>
           </details>
           <div id="repricing-result" hidden>
             <div class="comparison-metrics" aria-label="Re-priced BOQ subtotals excluding GST">
@@ -219,11 +307,11 @@
               <div><span>Re-priced BOQ subtotal</span><strong id="repricing-new">–</strong></div>
               <div><span>Difference excluding GST</span><strong id="repricing-delta">–</strong></div>
             </div>
-            <div class="table-scroll"><table class="change-table repricing-table"><thead><tr><th scope="col">BOQ item</th><th scope="col">Quantity</th><th scope="col">Old rate</th><th scope="col">New rate</th><th scope="col">Difference</th><th scope="col">Rate changes and surcharges</th></tr></thead><tbody id="repricing-lines"></tbody></table></div>
+            <div class="table-scroll"><table class="change-table repricing-table data-table"><thead><tr><th scope="col">BOQ item</th><th scope="col">Quantity</th><th scope="col">Old rate</th><th scope="col">New rate</th><th scope="col">Difference</th><th scope="col">Rate changes and surcharges</th></tr></thead><tbody id="repricing-lines"></tbody></table></div>
             <details class="repricing-details">
               <summary>Totals by trade and supplier</summary>
-              <div class="table-scroll"><table class="change-table repricing-groups"><thead><tr><th scope="col">Trade</th><th scope="col">Old amount</th><th scope="col">New amount</th><th scope="col">Difference</th></tr></thead><tbody id="repricing-by-trade"></tbody></table></div>
-              <div class="table-scroll"><table class="change-table repricing-groups"><thead><tr><th scope="col">Supplier</th><th scope="col">Old amount</th><th scope="col">New amount</th><th scope="col">Difference</th></tr></thead><tbody id="repricing-by-supplier"></tbody></table></div>
+              <div class="table-scroll"><table class="change-table repricing-groups data-table"><thead><tr><th scope="col">Trade</th><th scope="col">Old amount</th><th scope="col">New amount</th><th scope="col">Difference</th></tr></thead><tbody id="repricing-by-trade"></tbody></table></div>
+              <div class="table-scroll"><table class="change-table repricing-groups data-table"><thead><tr><th scope="col">Supplier</th><th scope="col">Old amount</th><th scope="col">New amount</th><th scope="col">Difference</th></tr></thead><tbody id="repricing-by-supplier"></tbody></table></div>
             </details>
             <div class="change-report-downloads" aria-label="Download re-pricing report and purchase orders">
               <div><strong>Re-pricing exports</strong><span id="repricing-order-counts"></span><span id="repricing-order-basis" hidden>PO differences use the amounts from the saved revision.</span></div>
@@ -232,47 +320,14 @@
               </div>
             </div>
           </div>
-        </section>
-        <h4 class="compare-designs-heading">Compare saved designs</h4>
-        <div class="comparison-controls">
-          <label class="field"><span><b>A</b> Before</span><select id="compare-before" aria-label="Revision A before"><option value="">Loading saved revisions...</option></select></label>
-          <span class="comparison-arrow" aria-hidden="true">&rarr;</span>
-          <label class="field"><span><b>B</b> After</span><select id="compare-after" aria-label="Revision B after"><option value="">Loading saved revisions...</option></select></label>
-          <button id="compare-button" type="button" class="compare-button" disabled>Compare revisions</button>
-        </div>
-        <p id="comparison-status" class="comparison-status" aria-live="polite">Save two designs to capture a change from A to B.</p>
-        <p id="comparison-error" class="error-message" role="alert" hidden></p>
-        <p id="comparison-draft-note" class="comparison-draft-note" hidden>Current edits have not been saved. This comparison uses the selected saved revisions.</p>
-        <div class="variation-export" aria-label="Variation order PDF">
-          <div><span class="variation-draft-label">SAVED A-TO-B EXPORTS</span><p id="variation-export-note">Client quote and internal itemised breakdown are separate documents for the selected saved revisions.</p></div>
-          <a id="export-variation-pdf" data-change-file="internal_breakdown_pdf" class="variation-export-button disabled" aria-disabled="true" aria-describedby="variation-export-note" tabindex="-1"><span aria-hidden="true">PDF</span> Internal itemised breakdown PDF</a>
-        </div>
-        <div class="client-quote-export"><a id="export-client-quote" data-change-file="client_quote_pdf" data-client-quote="true" class="variation-export-button disabled" aria-disabled="true" tabindex="-1">Client variation quote PDF</a><p id="client-quote-export-note">Compare saved AUD revisions to prepare a client quote. Pending edits must be saved first.</p></div>
-        <section id="client-quote-summary" class="client-quote-summary" hidden aria-label="Client variation quote summary">
-          <div class="document-heading"><div><h3>Client variation quote</h3><p id="quote-saved-revisions"></p></div><span class="snapshot-label">DRAFT</span></div>
-          <p id="quote-reference"></p><p id="quote-builder"></p><p id="quote-description"></p><ul id="quote-scope"></ul>
-          <p id="quote-credit-policy"></p><p id="quote-dates"></p>
-          <dl id="quote-waterfall" class="quote-waterfall"></dl>
-          <h4>PC / PS allowance movements</h4><p id="quote-no-allowances">No allowance movements.</p><div class="table-scroll"><table class="quote-allowance-table"><thead><tr><th>Type / ID</th><th>Description</th><th>A</th><th>B</th><th>Movement</th><th>Note</th></tr></thead><tbody id="quote-allowance-lines"></tbody></table></div>
-        </section>
-        <div id="comparison-result" hidden>
-          <div class="comparison-metrics" aria-label="Cost comparison">
-            <div><span>Revision A estimate</span><strong id="compare-cost-before">-</strong></div>
-            <div><span>Revision B estimate</span><strong id="compare-cost-after">-</strong></div>
-            <div class="net-change-metric"><span id="compare-net-label">Net estimate change</span><strong id="compare-cost-delta">-</strong></div>
-          </div>
-          <div class="comparison-credits"><span>Increases <strong id="compare-additions">-</strong></span><span>Savings / omissions <strong id="compare-omissions">-</strong></span><span id="comparison-revisions"></span></div>
-          <section class="change-summary-section"><h4>What changed</h4><p id="comparison-no-changes" class="no-changes" hidden>No design, specification or BOQ changes between these revisions.</p><ul id="comparison-summary" class="change-summary"></ul></section>
-          <section id="comparison-library-section" class="change-summary-section" hidden><h4>Rate library changes</h4><ul id="comparison-library-summary" class="change-summary"></ul></section>
-          <section class="change-cost-section"><div class="change-table-heading"><h4>BOQ cost impact</h4><span>Positive = increase &middot; Negative = saving</span></div><div class="table-scroll"><table class="change-table"><thead><tr><th scope="col">Item &amp; change</th><th scope="col">Quantity A &rarr; B</th><th scope="col">Rate A &rarr; B</th><th scope="col">Cost A</th><th scope="col">Cost B</th><th scope="col">Difference</th></tr></thead><tbody id="comparison-items"></tbody><tfoot><tr><th colspan="5" scope="row">Net estimate change</th><td id="comparison-table-total">-</td></tr></tfoot></table></div></section>
-          <details class="cost-effects"><summary>How the difference is calculated</summary><p>Quantity effect uses the original rate. Rate effect uses the new quantity. Rounding reconciles these effects to the rounded BOQ amounts. Recorded provenance separates library rate changes from design override changes.</p><div><span>Quantity effect <strong id="compare-quantity-effect">-</strong></span><span>Rate effect <strong id="compare-rate-effect">-</strong></span><span>Rounding <strong id="compare-rounding-effect">-</strong></span></div><div class="rate-effect-split"><span>Library rate effect <strong id="compare-library-effect">-</strong></span><span>Override rate effect <strong id="compare-override-effect">-</strong></span><span>Unattributed rate effect <strong id="compare-unattributed-effect">-</strong></span></div></details>
-          <div class="change-report-downloads" aria-label="Download change report"><div><strong>Internal comparison records</strong><span>Revision A and B are recorded in every report.</span></div><div class="download-links"><a data-change-file="changes_xlsx" class="download-link disabled" aria-disabled="true">Internal Excel</a><a data-change-file="changes_csv" class="download-link disabled" aria-disabled="true">Internal CSV</a><a data-change-file="changes_pdf" class="download-link disabled" aria-disabled="true">Internal PDF</a><a data-change-file="changes_json" class="download-link disabled" aria-disabled="true">Internal JSON</a></div></div>
-          <ul id="comparison-notes" class="comparison-notes"></ul>
-        </div>
-        <p class="comparison-basis">Estimate difference using the saved BOQs and their recorded unit rates. Demolition, rework, disruption, programme effects, fees and taxes are excluded unless separately priced. This is a cost comparison for review, not an approved contract variation.</p>
+        </details>
+        <details class="fine-print">
+          <summary>About these figures</summary>
+          <p class="comparison-basis">Estimate difference using the saved BOQs and their recorded unit rates. Demolition, rework, disruption, programme effects, fees and taxes are excluded unless separately priced. This is a cost comparison for review, not an approved contract variation.</p>
+        </details>
       </div>
       <div class="metrics-row" aria-label="Current house quantities"><div class="metric"><span>Clear floor finish area</span><strong id="metric-floor">- <small>m²</small></strong></div><div class="metric"><span>Net painted area before coats</span><strong id="metric-paint">- <small>m²</small></strong></div><div class="metric"><span>Doors &amp; windows</span><strong id="metric-openings">-</strong></div><div class="metric cost-metric"><span>BOQ subtotal</span><strong id="metric-cost">-</strong></div></div>
-      <section class="download-bar" aria-label="Download current documents"><div><span class="download-heading">Your coordinated document set</span><p id="download-revision">Available after the house has been generated.</p></div><div class="download-links"><a data-file="boq_xlsx" class="download-link disabled" aria-disabled="true"><span class="file-icon">XLS</span>BOQ</a><a data-file="specification_pdf" class="download-link disabled" aria-disabled="true"><span class="file-icon">PDF</span>Specification</a><a data-file="drawings_pdf" class="download-link disabled" aria-disabled="true"><span class="file-icon">PDF</span>Drawings</a><a data-file="ifc" class="download-link disabled" aria-disabled="true"><span class="file-icon">IFC</span>Model</a></div></section>
+      <section class="download-bar" aria-label="Download current documents"><div class="download-meta"><span class="download-heading">Document set</span><p id="download-revision" class="badge">Available after the house has been generated.</p></div><div class="download-links"><a data-file="boq_xlsx" class="download-link disabled" aria-disabled="true"><span class="file-icon">XLS</span>BOQ</a><a data-file="specification_pdf" class="download-link disabled" aria-disabled="true"><span class="file-icon">PDF</span>Specification</a><a data-file="drawings_pdf" class="download-link disabled" aria-disabled="true"><span class="file-icon">PDF</span>Drawings</a><a data-file="ifc" class="download-link disabled" aria-disabled="true"><span class="file-icon">IFC</span>Model</a></div></section>
       <footer class="workspace-footer">Concept study · Modelled scope only; rate sources and dates are recorded · All dimensions in generated drawings are in millimetres.</footer>
     </section>
   </main>
