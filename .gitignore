@@ -1,5 +1,6 @@
 .venv/
 out/
+out/ui-shots/
 assets/*
 !assets/manifest.json
 __pycache__/

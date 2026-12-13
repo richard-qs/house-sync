@@ -23,6 +23,15 @@ rendering tests; `HOMESPEC_BLENDER` selects an executable. Locally, tests marked
 `blender` skip when Blender is unavailable. `pytest -m 'not blender'` is useful
 for a focused compiler run, but does not replace the Blender job.
 
+## UI screenshots
+
+Run `npm ci` and `npx playwright install --only-shell chromium` to set up the
+screenshot browser. Start House-Sync with `uv run python -m housesync.server`.
+In a second terminal, run `npm run ui:shots -- --label before` from the repo
+root. Once the local revision is ready, the script saves a full-page PNG of each
+tab at 1280 × 800 and 1920 × 1080 to `out/ui-shots/before/`. Use another label
+such as `after` to keep a second set.
+
 ## Keep the boundaries intact
 
 - Exporters consume the IR and its recorded geometry. They do not consult the
